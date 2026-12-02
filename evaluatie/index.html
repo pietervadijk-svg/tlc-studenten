@@ -4,69 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#005AA7">
 <title>Evaluatie · TLC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{--blauw:#005AA7;--lichtblauw:#6FB3DF;--oranje:#F39200;--tekst:#1c2733;--grijs:#5d6b7a;--lijn:#dde5ee;--bg:#f3f7fb;--rood:#c8372d;--groen:#1f8a4c}
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--tekst);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
-  header{background:var(--blauw);color:#fff;padding:18px 20px 22px;position:relative;overflow:hidden}
-  header::after{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 46px 46px 0;border-color:transparent var(--oranje) transparent transparent}
-  header .klein{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-  header h1{margin:6px 0 0;font-size:22px;font-weight:800;line-height:1.2;padding-right:30px}
-  .voortgang{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:14px;overflow:hidden}
-  .voortgang i{display:block;height:100%;width:0;background:var(--oranje);transition:width .3s}
-  main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
-  .kaart{background:#fff;border-radius:14px;padding:18px 16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,40,80,.08);border-left:5px solid var(--lichtblauw);scroll-margin-top:16px}
-  .kaart.mist{border-left-color:var(--rood);box-shadow:0 0 0 2px rgba(200,55,45,.25)}
-  .kaart.klaar{border-left-color:var(--blauw)}
-  .vraag{font-weight:700;font-size:17px;margin:0 0 12px}
-  .verplicht{color:var(--oranje);font-weight:800}
+  :root{--blauw:#005AA7;--donker:#003f78;--lichtblauw:#6FB3DF;--oranje:#F39200;--tekst:#1c2733;--grijs:#5d6b7a;--lijn:#dde5ee;--rood:#c8372d}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:Montserrat,system-ui,sans-serif;color:var(--tekst);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%;
+    background:radial-gradient(circle at 85% -10%,#2f86d1 0,transparent 55%),radial-gradient(circle at -10% 110%,#0b4f91 0,transparent 50%),var(--blauw);
+    min-height:100%;display:flex;flex-direction:column;overflow-x:hidden}
+  .hoek{position:fixed;right:0;top:0;width:0;height:0;border-style:solid;border-width:0 56px 56px 0;border-color:transparent var(--oranje) transparent transparent;z-index:3}
+  .bel{position:fixed;border-radius:50%;background:rgba(255,255,255,.06);z-index:0;pointer-events:none}
+  header{position:relative;z-index:2;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 6px}
+  header .klein{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8;padding-right:40px}
+  header .titel{font-size:14px;font-weight:700;margin-top:2px;opacity:.95;padding-right:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .segmenten{display:flex;gap:4px;margin-top:12px}
+  .segmenten i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
+  .segmenten i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+  .segmenten i.klaar::after{transform:scaleX(1)}
+  .segmenten i.nu::after{transform:scaleX(1);background:var(--oranje)}
+  main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;max-width:560px;width:100%;margin:0 auto;padding:10px 14px calc(110px + env(safe-area-inset-bottom))}
+  .podium{flex:1;display:flex;align-items:center;position:relative}
+  .kaart{width:100%;background:#fff;border-radius:24px;padding:26px 20px 22px;box-shadow:0 18px 40px rgba(0,20,50,.28);position:relative}
+  .kaart.in-r{animation:inR .38s cubic-bezier(.2,.8,.2,1)}
+  .kaart.in-l{animation:inL .38s cubic-bezier(.2,.8,.2,1)}
+  .kaart.schud{animation:schud .4s}
+  @keyframes inR{from{opacity:0;transform:translateX(40px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes inL{from{opacity:0;transform:translateX(-40px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes schud{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  .nr{display:inline-block;font-size:12px;font-weight:800;color:var(--oranje);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  .vraag{font-weight:800;font-size:21px;line-height:1.3;margin:0 0 18px}
+  .verplicht{color:var(--oranje)}
   .info{font-size:14px;color:var(--grijs)}
-  .anoniem{display:flex;gap:10px;align-items:flex-start;background:#e9f3fb;border-radius:12px;padding:12px 14px;font-size:14px;color:#174a73;margin-bottom:14px}
+  /* schaal */
   .schaal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-  .schaal button{border:2px solid var(--lijn);background:#fff;border-radius:12px;padding:10px 0 8px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px}
-  .schaal button span{font-size:26px;line-height:1}
-  .schaal button b{font-size:13px;color:var(--grijs)}
-  .schaal button.aan{border-color:var(--blauw);background:#e6f0f9}
-  .schaal button.aan b{color:var(--blauw)}
-  .labels{display:flex;justify-content:space-between;font-size:12px;color:var(--grijs);margin-top:6px;gap:10px}
+  .schaal button{border:0;background:#f2f6fa;border-radius:16px;padding:12px 0 10px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s,background .2s,box-shadow .2s}
+  .schaal button span{font-size:34px;line-height:1;transition:transform .25s cubic-bezier(.3,1.8,.5,1);filter:grayscale(.15)}
+  .schaal button b{font-size:12px;color:var(--grijs)}
+  .schaal button:active{transform:scale(.94)}
+  .schaal button.aan{box-shadow:0 0 0 3px var(--kleur) inset;background:color-mix(in srgb,var(--kleur) 14%,#fff)}
+  .schaal button.aan span{transform:scale(1.35) rotate(-6deg);filter:none}
+  .schaal button.aan b{color:var(--tekst)}
+  .gekozen{text-align:center;font-weight:800;margin-top:14px;min-height:22px;font-size:16px;color:var(--blauw)}
+  .labels{display:flex;justify-content:space-between;font-size:12px;color:var(--grijs);margin-top:8px;gap:10px;font-weight:600}
   .labels span:last-child{text-align:right}
-  .cijfers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-  .cijfers button{border:2px solid var(--lijn);background:#fff;border-radius:10px;font:inherit;font-weight:700;font-size:18px;height:48px;cursor:pointer}
-  .cijfers button.aan{border-color:var(--blauw);background:var(--blauw);color:#fff}
-  .opties{display:flex;flex-direction:column;gap:8px}
-  .opties label{display:flex;align-items:center;gap:12px;border:2px solid var(--lijn);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:500}
-  .opties input{width:20px;height:20px;accent-color:var(--blauw);flex:none}
-  .opties label.aan{border-color:var(--blauw);background:#e6f0f9}
-  textarea,input[type=text],select{width:100%;font:inherit;border:2px solid var(--lijn);border-radius:12px;padding:12px 14px;background:#fff;color:var(--tekst)}
-  textarea{min-height:110px;resize:vertical}
-  textarea:focus,input:focus,select:focus{outline:none;border-color:var(--blauw)}
+  /* cijfer */
+  .cijfers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .cijfers button{border:0;background:#f2f6fa;border-radius:14px;font:inherit;font-weight:800;font-size:20px;height:54px;cursor:pointer;transition:transform .15s,background .2s,color .2s}
+  .cijfers button:active{transform:scale(.92)}
+  .cijfers button.aan{background:var(--kleur);color:#fff;transform:scale(1.08)}
+  .groot-cijfer{text-align:center;font-size:44px;font-weight:900;height:56px;margin-top:6px;color:var(--blauw)}
+  /* keuze */
+  .opties{display:flex;flex-direction:column;gap:9px}
+  .opties label{display:flex;align-items:center;gap:12px;background:#f2f6fa;border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer;font-weight:600;transition:background .2s,border-color .2s,transform .1s}
+  .opties label:active{transform:scale(.98)}
+  .opties input{position:absolute;opacity:0;pointer-events:none}
+  .opties .bol{width:24px;height:24px;border-radius:50%;border:2px solid #b9c7d6;flex:none;display:grid;place-items:center;transition:all .2s;font-size:14px;color:#fff;font-weight:900}
+  .opties.multi .bol{border-radius:7px}
+  .opties label.aan{background:#e6f0f9;border-color:var(--blauw)}
+  .opties label.aan .bol{background:var(--blauw);border-color:var(--blauw)}
+  .opties label.aan .bol::after{content:"✓"}
+  textarea,select{width:100%;font:inherit;border:2px solid var(--lijn);border-radius:16px;padding:14px 16px;background:#f8fafc;color:var(--tekst)}
+  textarea{min-height:140px;resize:vertical}
+  select{font-weight:700;font-size:17px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--blauw) 50%),linear-gradient(135deg,var(--blauw) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+  textarea:focus,select:focus{outline:none;border-color:var(--blauw);background:#fff}
   .teller{text-align:right;font-size:12px;color:var(--grijs);margin-top:4px}
-  .balk{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--lijn);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
-  .balk .bin{max-width:640px;margin:0 auto;display:flex;gap:12px;align-items:center}
-  .knop{border:0;background:var(--oranje);color:#fff;font:inherit;font-weight:800;font-size:17px;border-radius:12px;padding:15px 20px;cursor:pointer;flex:1}
+  .melding{color:var(--rood);font-size:14px;font-weight:700;margin-top:12px;min-height:20px;text-align:center}
+  /* balk */
+  .balk{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,40,90,.55),transparent)}
+  .balk .bin{max-width:560px;margin:0 auto;display:flex;gap:10px}
+  .knop{border:0;background:var(--oranje);color:#fff;font:inherit;font-weight:800;font-size:17px;border-radius:16px;padding:16px 20px;cursor:pointer;flex:1;box-shadow:0 8px 20px rgba(243,146,0,.35);transition:transform .1s,opacity .2s}
+  .knop:active{transform:scale(.97)}
   .knop:disabled{opacity:.6}
-  .knop.blauw{background:var(--blauw)}
-  .melding{color:var(--rood);font-size:14px;font-weight:600;margin-top:8px}
-  .midden{text-align:center;padding:40px 10px}
-  .midden .groot{font-size:64px;line-height:1}
-  .midden h2{font-size:24px;margin:16px 0 8px}
-  .code-invoer{font-size:28px;font-weight:800;letter-spacing:.25em;text-align:center;text-transform:uppercase}
+  .knop.terug{flex:0 0 58px;background:rgba(255,255,255,.18);box-shadow:none;font-size:22px;padding:0}
+  .knop.wit{background:#fff;color:var(--blauw);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  /* welkom / bedankt */
+  .welkom{color:#fff;text-align:center;padding:10px 6px}
+  .welkom .emoji{font-size:72px;line-height:1;display:inline-block;animation:zwaai 1.6s ease-in-out infinite;transform-origin:70% 80%}
+  @keyframes zwaai{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
+  .welkom h1{font-size:28px;font-weight:900;line-height:1.15;margin:16px 0 10px}
+  .welkom p{opacity:.9;margin:0 auto 18px;max-width:420px}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  .chips span{background:rgba(255,255,255,.16);border-radius:30px;padding:8px 14px;font-size:14px;font-weight:700}
+  .code-invoer{font-size:30px;font-weight:900;letter-spacing:.25em;text-align:center;text-transform:uppercase;width:100%;border:0;border-radius:16px;padding:16px;margin-top:6px;color:var(--blauw)}
+  .code-invoer:focus{outline:3px solid var(--oranje)}
   .verborgen{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .laden{color:var(--grijs);text-align:center;padding:60px 0}
+  .laden{color:#fff;text-align:center;padding:80px 0;opacity:.85}
+  .puls{display:inline-block;width:12px;height:12px;border-radius:50%;background:#fff;margin:0 3px;animation:puls 1s infinite}
+  .puls:nth-child(2){animation-delay:.15s}.puls:nth-child(3){animation-delay:.3s}
+  @keyframes puls{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (max-height:640px){.vraag{font-size:18px;margin-bottom:12px}.schaal button span{font-size:28px}.kaart{padding:20px 16px}}
 </style>
 </head>
 <body>
+<div class="hoek"></div>
+<div class="bel" style="width:260px;height:260px;right:-90px;top:30%"></div>
+<div class="bel" style="width:180px;height:180px;left:-70px;top:8%"></div>
 <header>
   <div class="klein">Travel &amp; Leisure College · Evaluatie</div>
-  <h1 id="kop">Even je mening</h1>
-  <div class="voortgang" id="voortgangWrap" hidden><i id="voortgang"></i></div>
+  <div class="titel" id="kop"></div>
+  <div class="segmenten" id="segmenten" hidden></div>
 </header>
-<main id="app"><div class="laden">Laden…</div></main>
-<div class="balk" id="balk" hidden><div class="bin"><button class="knop" id="verstuur">Versturen</button></div></div>
+<main id="app"><div class="laden"><span class="puls"></span><span class="puls"></span><span class="puls"></span></div></main>
+<div class="balk" id="balk" hidden><div class="bin">
+  <button class="knop terug" id="terug" aria-label="Vorige vraag">←</button>
+  <button class="knop" id="verder">Volgende</button>
+</div></div>
+<input type="text" class="verborgen" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<canvas id="confetti" hidden></canvas>
 
 <script>
 // ====== Instelling ======
@@ -74,12 +123,16 @@ const API = 'https://evaluaties-api.tlctools.nl/api/e/';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
-let ev = null, antwoorden = {}, groep = params.get('g') || '';
+let ev = null, antwoorden = {}, groep = params.get('g') || '', stappen = [], stap = 0, bezig = false;
 
-const GEZICHTEN = ['😞','🙁','😐','🙂','😄'];
+const SMILEYS = ['😣','🙁','😐','🙂','🤩'];
+const KLEUR5 = ['#d9453b','#ef8a3a','#9aa6b2','#4aa3df','#1f8a4c'];
+const kleur10 = n => n <= 4 ? '#d9453b' : n === 5 ? '#ef8a3a' : n <= 7 ? '#4aa3df' : '#1f8a4c';
+const CIJFER_TEKST = n => n <= 3 ? 'Oei 😬' : n <= 5 ? 'Kan beter 🤔' : n <= 7 ? 'Prima 👍' : n <= 9 ? 'Top! 🔥' : 'Perfect! 🏆';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function opslagLees(k){ try { return localStorage.getItem(k); } catch { return null; } }
 function opslagZet(k,v){ try { localStorage.setItem(k,v); } catch {} }
+const tril = () => { try { navigator.vibrate && navigator.vibrate(8); } catch {} };
 
 const DEMO = {
   id:'demo', code:'DEMO01', titel:'Evaluatie module (voorbeeld)', omschrijving:'Dit is een voorbeeld. Je antwoorden worden niet verstuurd.',
@@ -97,7 +150,7 @@ start();
 
 async function start(){
   const code = (params.get('c') || params.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if (params.get('demo') === '1') { ev = DEMO; return toon(); }
+  if (params.get('demo') === '1') { ev = DEMO; return welkom(); }
   if (!code) return codeScherm();
   try {
     const r = await fetch(API + encodeURIComponent(code));
@@ -105,23 +158,22 @@ async function start(){
     if (!r.ok) return codeScherm(d.fout || 'Deze code werkt niet.', code);
     ev = d;
     if (opslagLees('ev_klaar_' + ev.id)) return alKlaar();
-    toon();
+    welkom();
   } catch {
     codeScherm('Geen verbinding. Probeer het zo nog eens.', code);
   }
 }
 
 function codeScherm(fout, waarde){
-  document.getElementById('kop').textContent = 'Even je mening';
   document.getElementById('balk').hidden = true;
-  app.innerHTML = `
-    <div class="kaart klaar">
-      <p class="vraag">Vul de code in die je docent laat zien</p>
-      <input type="text" class="code-invoer" id="code" maxlength="6" autocomplete="off" autocapitalize="characters" value="${esc(waarde||'')}" placeholder="ABC123">
-      ${fout ? `<div class="melding">${esc(fout)}</div>` : ''}
-      <button class="knop blauw" style="width:100%;margin-top:14px" id="ga">Starten</button>
-    </div>
-    <div class="anoniem"><span>🔒</span><span>Je vult anoniem in. We slaan geen naam, mailadres of IP-adres op.</span></div>`;
+  app.innerHTML = `<div class="podium"><div class="welkom" style="width:100%">
+    <div class="emoji">👋</div>
+    <h1>Even je mening</h1>
+    <p>Vul de code in die je docent laat zien.</p>
+    <input type="text" class="code-invoer" id="code" maxlength="6" autocomplete="off" autocapitalize="characters" inputmode="text" value="${esc(waarde||'')}" placeholder="ABC123">
+    <div class="melding" style="color:#ffd0c9">${esc(fout||'')}</div>
+    <button class="knop" style="width:100%;margin-top:6px" id="ga">Starten</button>
+  </div></div>`;
   const inp = document.getElementById('code');
   const ga = () => { const c = inp.value.toUpperCase().replace(/[^A-Z0-9]/g,''); if (c) location.search = '?c=' + c + (groep ? '&g=' + encodeURIComponent(groep) : ''); };
   document.getElementById('ga').onclick = ga;
@@ -130,103 +182,161 @@ function codeScherm(fout, waarde){
 
 function alKlaar(){
   document.getElementById('kop').textContent = ev.titel;
-  app.innerHTML = `<div class="midden"><div class="groot">✅</div><h2>Je hebt deze evaluatie al ingevuld</h2><p class="info">Bedankt voor je mening!</p></div>`;
+  app.innerHTML = `<div class="podium"><div class="welkom" style="width:100%"><div class="emoji" style="animation:none">✅</div><h1>Je hebt deze evaluatie al ingevuld</h1><p>Bedankt voor je mening!</p></div></div>`;
 }
 
-function toon(){
+function welkom(){
+  document.getElementById('kop').textContent = '';
+  // Stappen opbouwen: (klas) + vragen
+  stappen = [];
+  if (ev.groepen && ev.groepen.length) { if (!ev.groepen.includes(groep)) groep = ''; stappen.push({ type:'groep' }); }
+  ev.vragen.forEach(v => stappen.push(v));
+  const minuten = Math.max(1, Math.round(ev.vragen.length * 12 / 60));
+  app.innerHTML = `<div class="podium"><div class="welkom" style="width:100%">
+    <div class="emoji">👋</div>
+    <h1>${esc(ev.titel)}</h1>
+    ${ev.omschrijving ? `<p>${esc(ev.omschrijving).replace(/\n/g,'<br>')}</p>` : '<p>Wat vond jij ervan? Jouw mening helpt ons om het beter te maken.</p>'}
+    <div class="chips"><span>⏱ ± ${minuten} ${minuten===1?'minuut':'minuten'}</span><span>🔒 Anoniem</span><span>📝 ${ev.vragen.length} ${ev.vragen.length===1?'vraag':'vragen'}</span></div>
+    <p style="font-size:13px;opacity:.75;margin-top:14px">We slaan geen naam, mailadres of IP-adres op. Je docent ziet alleen de uitkomsten van de hele groep.</p>
+  </div></div>`;
+  const balk = document.getElementById('balk');
+  balk.hidden = false;
+  document.getElementById('terug').hidden = true;
+  const verder = document.getElementById('verder');
+  verder.textContent = 'Start 🚀';
+  verder.className = 'knop';
+  verder.onclick = () => { document.getElementById('terug').hidden = false; tekenSegmenten(); toonStap(0, 'r'); };
+}
+
+function tekenSegmenten(){
+  const s = document.getElementById('segmenten');
+  s.hidden = false;
+  s.innerHTML = stappen.map(() => '<i></i>').join('');
   document.getElementById('kop').textContent = ev.titel;
-  document.getElementById('voortgangWrap').hidden = false;
-  document.getElementById('balk').hidden = false;
-  let h = '';
-  if (ev.omschrijving) h += `<p class="info" style="margin:4px 2px 14px">${esc(ev.omschrijving).replace(/\n/g,'<br>')}</p>`;
-  h += `<div class="anoniem"><span>🔒</span><span>Anoniem: we slaan geen naam, mailadres of IP-adres op. Je docent ziet alleen de uitkomsten van de hele groep.</span></div>`;
-  if (ev.groepen && ev.groepen.length) {
-    if (!ev.groepen.includes(groep)) groep = '';
-    h += `<div class="kaart ${groep?'klaar':''}" id="k_groep"><p class="vraag">In welke klas of groep zit je? <span class="verplicht">*</span></p>
-      <select id="groep"><option value="">Kies…</option>${ev.groepen.map(g=>`<option ${g===groep?'selected':''}>${esc(g)}</option>`).join('')}</select></div>`;
-  }
-  ev.vragen.forEach((v,i) => { h += vraagHtml(v,i); });
-  h += `<input type="text" class="verborgen" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">`;
-  h += `<div id="fout" class="melding" style="text-align:center"></div>`;
-  app.innerHTML = h;
-
-  const gs = document.getElementById('groep');
-  if (gs) gs.onchange = () => { groep = gs.value; document.getElementById('k_groep').classList.toggle('klaar', !!groep); document.getElementById('k_groep').classList.remove('mist'); werkVoortgang(); };
-
-  app.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
-    const id = b.dataset.v, val = Number(b.dataset.w);
-    antwoorden[id] = val;
-    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('aan', x === b));
-    markeer(id);
-  }));
-  app.querySelectorAll('input[data-keuze]').forEach(inp => inp.addEventListener('change', () => {
-    const id = inp.dataset.keuze, v = ev.vragen.find(q => q.id === id);
-    const alle = [...app.querySelectorAll(`input[data-keuze="${id}"]`)];
-    alle.forEach(x => x.parentElement.classList.toggle('aan', x.checked));
-    if (v.type === 'keuze') antwoorden[id] = inp.value;
-    else antwoorden[id] = alle.filter(x => x.checked).map(x => x.value);
-    markeer(id);
-  }));
-  app.querySelectorAll('textarea[data-open]').forEach(t => t.addEventListener('input', () => {
-    antwoorden[t.dataset.open] = t.value;
-    t.nextElementSibling.textContent = t.value.length + ' / 1000';
-    markeer(t.dataset.open);
-  }));
-  document.getElementById('verstuur').onclick = verstuur;
-  werkVoortgang();
+}
+function werkSegmenten(){
+  [...document.querySelectorAll('#segmenten i')].forEach((el, i) => {
+    el.className = i === stap ? 'nu' : (beantwoord(stappen[i]) ? 'klaar' : '');
+  });
 }
 
-function vraagHtml(v,i){
-  const ster = v.verplicht ? ' <span class="verplicht">*</span>' : '';
-  let body = '';
-  if (v.type === 'schaal') {
-    body = `<div class="schaal">${[1,2,3,4,5].map(n=>`<button type="button" data-v="${v.id}" data-w="${n}" aria-label="${n}"><span>${GEZICHTEN[n-1]}</span><b>${n}</b></button>`).join('')}</div>
-      <div class="labels"><span>${esc(v.laag||'Helemaal oneens')}</span><span>${esc(v.hoog||'Helemaal eens')}</span></div>`;
-  } else if (v.type === 'cijfer') {
-    body = `<div class="cijfers">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-v="${v.id}" data-w="${n}">${n}</button>`).join('')}</div>`;
-  } else if (v.type === 'keuze' || v.type === 'meerkeuze') {
-    const t = v.type === 'keuze' ? 'radio' : 'checkbox';
-    body = (v.type==='meerkeuze'?'<p class="info" style="margin:-6px 0 10px">Je mag meer antwoorden kiezen.</p>':'') +
-      `<div class="opties">${v.opties.map(o=>`<label><input type="${t}" name="${v.id}" value="${esc(o)}" data-keuze="${v.id}"> ${esc(o)}</label>`).join('')}</div>`;
-  } else {
-    body = `<textarea data-open="${v.id}" maxlength="1000" placeholder="Typ hier je antwoord…"></textarea><div class="teller">0 / 1000</div>`;
-  }
-  return `<div class="kaart" id="k_${v.id}"><p class="vraag">${i+1}. ${esc(v.tekst)}${ster}</p>${body}</div>`;
-}
-
-function beantwoord(v){
-  const a = antwoorden[v.id];
+function beantwoord(s){
+  if (!s) return false;
+  if (s.type === 'groep') return !!groep;
+  const a = antwoorden[s.id];
   if (a === undefined || a === null) return false;
   if (Array.isArray(a)) return a.length > 0;
   return String(a).trim() !== '';
 }
-function markeer(id){
-  const v = ev.vragen.find(q => q.id === id);
-  const k = document.getElementById('k_'+id);
-  k.classList.toggle('klaar', beantwoord(v));
-  if (beantwoord(v)) k.classList.remove('mist');
-  werkVoortgang();
+const verplicht = s => s.type === 'groep' || !!s.verplicht;
+
+function toonStap(i, richting){
+  stap = i;
+  const s = stappen[i];
+  const vraagNr = ev.groepen?.length ? i : i + 1;
+  let h = '';
+  if (s.type === 'groep') {
+    h = `<span class="nr">Even voorstellen</span><p class="vraag">In welke klas of groep zit je? <span class="verplicht">*</span></p>
+      <select id="groep"><option value="">Kies je klas…</option>${ev.groepen.map(g=>`<option ${g===groep?'selected':''}>${esc(g)}</option>`).join('')}</select>`;
+  } else {
+    h = `<span class="nr">Vraag ${vraagNr} van ${ev.vragen.length}${s.verplicht?'':' · niet verplicht'}</span><p class="vraag">${esc(s.tekst)}${s.verplicht?' <span class="verplicht">*</span>':''}</p>` + vraagBody(s);
+  }
+  app.innerHTML = `<div class="podium"><div class="kaart in-${richting}" id="kaart">${h}<div class="melding" id="fout"></div></div></div>`;
+  koppel(s);
+  werkSegmenten();
+  document.getElementById('terug').disabled = false;
+  document.getElementById('terug').onclick = () => i === 0 ? welkom() : toonStap(i - 1, 'l');
+  const verder = document.getElementById('verder');
+  const laatste = i === stappen.length - 1;
+  verder.textContent = laatste ? 'Versturen ✨' : (verplicht(s) || beantwoord(s) ? 'Volgende' : 'Overslaan');
+  verder.onclick = () => volgende();
 }
-function werkVoortgang(){
-  const totaal = ev.vragen.length + (ev.groepen?.length ? 1 : 0);
-  const klaar = ev.vragen.filter(beantwoord).length + (ev.groepen?.length && groep ? 1 : 0);
-  document.getElementById('voortgang').style.width = Math.round(klaar / totaal * 100) + '%';
+
+function vraagBody(v){
+  const a = antwoorden[v.id];
+  if (v.type === 'schaal') {
+    return `<div class="schaal">${[1,2,3,4,5].map(n=>`<button type="button" class="${a===n?'aan':''}" style="--kleur:${KLEUR5[n-1]}" data-w="${n}" aria-label="${n}"><span>${SMILEYS[n-1]}</span><b>${n}</b></button>`).join('')}</div>
+      <div class="labels"><span>${esc(v.laag||'Helemaal oneens')}</span><span>${esc(v.hoog||'Helemaal eens')}</span></div>
+      <div class="gekozen" id="gekozen"></div>`;
+  }
+  if (v.type === 'cijfer') {
+    return `<div class="cijfers">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" class="${a===n?'aan':''}" style="--kleur:${kleur10(n)}" data-w="${n}">${n}</button>`).join('')}</div>
+      <div class="gekozen" id="gekozen">${a ? CIJFER_TEKST(a) : ''}</div>`;
+  }
+  if (v.type === 'keuze' || v.type === 'meerkeuze') {
+    const multi = v.type === 'meerkeuze';
+    const gekozen = multi ? (a || []) : [a];
+    return (multi ? '<p class="info" style="margin:-8px 0 12px">Kies er zoveel als je wilt.</p>' : '') +
+      `<div class="opties ${multi?'multi':''}">${v.opties.map(o=>`<label class="${gekozen.includes(o)?'aan':''}"><input type="${multi?'checkbox':'radio'}" name="o" value="${esc(o)}" ${gekozen.includes(o)?'checked':''}><span class="bol"></span>${esc(o)}</label>`).join('')}</div>`;
+  }
+  return `<textarea id="open" maxlength="1000" placeholder="Typ hier je antwoord…">${esc(a||'')}</textarea><div class="teller">${(a||'').length} / 1000</div>`;
+}
+
+function naKeuze(s){
+  werkSegmenten();
+  document.getElementById('fout').textContent = '';
+  const verder = document.getElementById('verder');
+  if (stap < stappen.length - 1) verder.textContent = 'Volgende';
+}
+function autoDoor(){
+  clearTimeout(autoDoor.t);
+  autoDoor.t = setTimeout(() => { if (stap < stappen.length - 1) volgende(); }, 520);
+}
+
+function koppel(s){
+  const kaart = document.getElementById('kaart');
+  if (s.type === 'groep') {
+    const sel = document.getElementById('groep');
+    sel.onchange = () => { groep = sel.value; naKeuze(s); if (groep) autoDoor(); };
+    return;
+  }
+  if (s.type === 'open') {
+    const t = kaart.querySelector('textarea');
+    t.oninput = () => { antwoorden[s.id] = t.value; t.nextElementSibling.textContent = t.value.length + ' / 1000'; naKeuze(s); };
+    return;
+  }
+  kaart.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
+    const w = Number(b.dataset.w);
+    antwoorden[s.id] = w; tril();
+    kaart.querySelectorAll('[data-w]').forEach(x => x.classList.toggle('aan', x === b));
+    const g = document.getElementById('gekozen');
+    if (s.type === 'schaal') { g.textContent = w <= 2 ? (s.laag || 'Oneens') : w >= 4 ? (s.hoog || 'Eens') : 'Neutraal'; g.style.color = KLEUR5[w-1]; }
+    else { g.textContent = CIJFER_TEKST(w); g.style.color = kleur10(w); }
+    naKeuze(s); autoDoor();
+  });
+  kaart.querySelectorAll('input[name="o"]').forEach(inp => inp.onchange = () => {
+    tril();
+    const alle = [...kaart.querySelectorAll('input[name="o"]')];
+    alle.forEach(x => x.parentElement.classList.toggle('aan', x.checked));
+    if (s.type === 'keuze') { antwoorden[s.id] = inp.value; naKeuze(s); autoDoor(); }
+    else { antwoorden[s.id] = alle.filter(x => x.checked).map(x => x.value); naKeuze(s); }
+  });
+}
+
+function volgende(){
+  clearTimeout(autoDoor.t);
+  const s = stappen[stap];
+  if (verplicht(s) && !beantwoord(s)) {
+    const k = document.getElementById('kaart');
+    k.classList.remove('in-r','in-l','schud'); void k.offsetWidth; k.classList.add('schud');
+    document.getElementById('fout').textContent = s.type === 'groep' ? 'Kies eerst je klas.' : 'Deze vraag is verplicht.';
+    tril();
+    return;
+  }
+  if (stap < stappen.length - 1) return toonStap(stap + 1, 'r');
+  verstuur();
 }
 
 async function verstuur(){
-  const fout = document.getElementById('fout');
-  fout.textContent = '';
-  let eerste = null;
-  if (ev.groepen?.length && !groep) { const k = document.getElementById('k_groep'); k.classList.add('mist'); eerste = k; }
-  for (const v of ev.vragen) {
-    if (v.verplicht && !beantwoord(v)) { const k = document.getElementById('k_'+v.id); k.classList.add('mist'); eerste = eerste || k; }
-  }
-  if (eerste) { fout.textContent = 'Vul de rood gemarkeerde vragen nog in.'; eerste.scrollIntoView({behavior:'smooth'}); return; }
-  if (!ev.vragen.some(beantwoord)) { fout.textContent = 'Je hebt nog niets ingevuld.'; return; }
-
+  if (bezig) return;
+  // Controle: alle verplichte vragen ingevuld?
+  const mist = stappen.findIndex(s => verplicht(s) && !beantwoord(s));
+  if (mist >= 0) { toonStap(mist, 'l'); document.getElementById('fout').textContent = 'Deze vraag moet je nog invullen.'; return; }
+  if (!ev.vragen.some(beantwoord)) { document.getElementById('fout').textContent = 'Je hebt nog niets ingevuld.'; return; }
   if (ev.id === 'demo') return bedankt();
 
-  const knop = document.getElementById('verstuur');
+  bezig = true;
+  const knop = document.getElementById('verder');
   knop.disabled = true; knop.textContent = 'Bezig…';
   try {
     const r = await fetch(API + encodeURIComponent(ev.code), {
@@ -235,24 +345,48 @@ async function verstuur(){
     });
     const d = await r.json();
     if (!r.ok) {
-      fout.textContent = d.fout || 'Versturen lukte niet.';
-      if (d.vraag) document.getElementById('k_'+d.vraag)?.classList.add('mist');
-      knop.disabled = false; knop.textContent = 'Versturen';
+      bezig = false; knop.disabled = false; knop.textContent = 'Versturen ✨';
+      const idx = d.vraag ? stappen.findIndex(s => s.id === d.vraag) : -1;
+      if (idx >= 0) toonStap(idx, 'l');
+      document.getElementById('fout').textContent = d.fout || 'Versturen lukte niet.';
       return;
     }
     opslagZet('ev_klaar_' + ev.id, '1');
     bedankt();
   } catch {
-    fout.textContent = 'Geen verbinding. Je antwoorden staan er nog; probeer het opnieuw.';
-    knop.disabled = false; knop.textContent = 'Versturen';
+    bezig = false; knop.disabled = false; knop.textContent = 'Versturen ✨';
+    document.getElementById('fout').textContent = 'Geen verbinding. Je antwoorden staan er nog; probeer het opnieuw.';
   }
 }
 
 function bedankt(){
   document.getElementById('balk').hidden = true;
-  document.getElementById('voortgang').style.width = '100%';
-  app.innerHTML = `<div class="midden"><div class="groot">🎉</div><h2>Bedankt!</h2><p class="info">Je antwoorden zijn anoniem verstuurd.<br>Je kunt dit venster sluiten.</p></div>`;
+  document.querySelectorAll('#segmenten i').forEach(i => i.className = 'klaar');
+  app.innerHTML = `<div class="podium"><div class="welkom" style="width:100%">
+    <div class="emoji" style="animation:none;font-size:84px">🎉</div>
+    <h1>Dankjewel!</h1>
+    <p>Jouw mening is anoniem verstuurd en helpt ons echt verder.</p>
+    <p style="font-size:14px;opacity:.75">Je kunt dit venster nu sluiten.</p>
+  </div></div>`;
   scrollTo(0,0);
+  confetti();
+}
+
+function confetti(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.getElementById('confetti'); c.hidden = false;
+  const ctx = c.getContext('2d'); const dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const kleuren = ['#F39200','#6FB3DF','#ffffff','#FFD166','#1f8a4c'];
+  const deeltjes = Array.from({length:140}, () => ({ x: innerWidth/2 + (Math.random()-.5)*80, y: innerHeight*.45, vx:(Math.random()-.5)*14, vy: -Math.random()*14-4,
+    r: Math.random()*6+4, k: kleuren[Math.floor(Math.random()*kleuren.length)], h: Math.random()*Math.PI, vh:(Math.random()-.5)*.3 }));
+  let t = 0;
+  (function teken(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    deeltjes.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.h += p.vh;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.h); ctx.fillStyle = p.k; ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); ctx.restore(); });
+    if (++t < 200) requestAnimationFrame(teken); else c.hidden = true;
+  })();
 }
 </script>
 </body>
