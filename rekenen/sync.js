@@ -1,0 +1,302 @@
+/* ============================================================
+   sync.js — koppelt rekenenmetBDONK aan de database
+   - laadt bij het openen de voortgang van de server
+   - slaat elke wijziging automatisch op (na 2 seconden)
+   - voegt een knop "Ranglijst" toe
+   Laden in <head> van rekenen/index.html:  <script src="sync.js"></script>
+   Alles wat het spel bewaart met de prefix "rekenen:" gaat mee.
+   ============================================================ */
+(function () {
+  "use strict";
+  var SP = "rekenen:";
+  var API = "/rekenen/api";
+  var K_SYNC = SP + "_sync";     // tijdstip laatste synchronisatie met server
+  var K_DIRTY = SP + "_dirty";   // er zijn lokale wijzigingen die nog niet op de server staan
+  var GUARD = "rekenen-sync-herladen";
+  var ls = window.localStorage;
+  var proto = Storage.prototype;
+  var origSet = proto.setItem, origRemove = proto.removeItem, origClear = proto.clear;
+
+  var actief = false;      // pas na het laden van de server opslaan
+  var bezig = false, nogmaals = false, timer = null, versie = 0;
+
+  // ---------- helpers ----------
+  function isSpel(k) { return typeof k === "string" && k.indexOf(SP) === 0 && k.charAt(SP.length) !== "_"; }
+  function lsGet(k) { try { return ls.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { origSet.call(ls, k, v); } catch (e) {} }
+  function lsDel(k) { try { origRemove.call(ls, k); } catch (e) {} }
+  function stamp() { return +lsGet(K_SYNC) || 0; }
+  function dirty() { return lsGet(K_DIRTY) === "1"; }
+
+  function lokaleData() {
+    var o = {};
+    try {
+      for (var i = 0; i < ls.length; i++) {
+        var k = ls.key(i);
+        if (isSpel(k)) o[k.slice(SP.length)] = ls.getItem(k);
+      }
+    } catch (e) {}
+    return o;
+  }
+  function aantal(o) { return Object.keys(o || {}).length; }
+
+  // zelfde berekening als de server: verdiend = saldo + uitgegeven
+  function score(d) {
+    function lees(k, def) { try { return d[k] === undefined ? def : JSON.parse(d[k]); } catch (e) { return def; } }
+    var s = Number(lees("munten", 0)) || 0;
+    var b = lees("betaald", {}); if (b && typeof b === "object") for (var x in b) s += Number(b[x]) || 0;
+    var bo = lees("bonnen", []); if (Array.isArray(bo)) bo.forEach(function (v) { s += Number(v && v.kosten) || 0; });
+    return Math.round(s);
+  }
+
+  function zetServerData(data) {
+    // eigen spelsleutels weghalen en servergegevens terugzetten
+    var weg = [];
+    for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (isSpel(k)) weg.push(k); }
+    weg.forEach(lsDel);
+    for (var key in data) lsSet(SP + key, data[key]);
+  }
+
+  function herlaad() {
+    try { if (sessionStorage.getItem(GUARD)) return false; sessionStorage.setItem(GUARD, "1"); } catch (e) {}
+    location.reload();
+    return true;
+  }
+
+  // ---------- opslag van het spel volgen ----------
+  proto.setItem = function (k, v) {
+    origSet.call(this, k, v);
+    if (this === ls && isSpel(k)) gewijzigd();
+  };
+  proto.removeItem = function (k) {
+    origRemove.call(this, k);
+    if (this === ls && isSpel(k)) gewijzigd();
+  };
+  proto.clear = function () {
+    origClear.call(this);
+    if (this === ls) gewijzigd();
+  };
+
+  function gewijzigd() {
+    versie++;
+    lsSet(K_DIRTY, "1");
+    if (!actief) return;
+    clearTimeout(timer);
+    timer = setTimeout(opslaan, 2000);
+  }
+
+  // ---------- naar de server ----------
+  function opslaan(force) {
+    if (!actief) return;
+    if (bezig) { nogmaals = true; return; }
+    bezig = true;
+    var mijnVersie = versie;
+    var body = JSON.stringify({ data: lokaleData(), basis: stamp(), force: force === true });
+    fetch(API + "/voortgang", {
+      method: "PUT", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" }, body: body
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; });
+    }).then(function (res) {
+      bezig = false;
+      if (res.status === 200) {
+        lsSet(K_SYNC, String(res.j.updated_at));
+        if (versie === mijnVersie) lsSet(K_DIRTY, "0");
+        status("opgeslagen");
+      } else if (res.status === 409) {
+        // ander apparaat heeft nieuwere gegevens
+        return conflict(res.j.server_score);
+      } else if (res.status === 401) {
+        actief = false; status("niet ingelogd");
+      } else {
+        status("fout");
+      }
+      if (nogmaals) { nogmaals = false; opslaan(); }
+    }).catch(function () { bezig = false; status("offline"); });
+  }
+
+  function conflict(serverScore) {
+    var lokaal = score(lokaleData());
+    if (lokaal >= (serverScore || 0)) return opslaan(true);
+    return laadVanServer(true);
+  }
+
+  // bij weggaan nog snel opslaan
+  function snelOpslaan() {
+    if (!actief || !dirty()) return;
+    var body = JSON.stringify({ data: lokaleData(), basis: stamp() });
+    if (body.length > 60000) return; // te groot voor keepalive; wordt bij volgende keer opgeslagen
+    try {
+      fetch(API + "/voortgang", {
+        method: "PUT", credentials: "same-origin", keepalive: true,
+        headers: { "Content-Type": "application/json" }, body: body
+      });
+    } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") snelOpslaan(); });
+  window.addEventListener("pagehide", snelOpslaan);
+
+  // ---------- bij openen: server laden ----------
+  function laadVanServer(naConflict) {
+    return fetch(API + "/voortgang", { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (s) {
+        var lokaal = lokaleData();
+        var serverHeeft = s.data && aantal(s.data) > 0;
+
+        if (!serverHeeft) {
+          // eerste keer: bestaande voortgang uit deze browser meenemen
+          actief = true;
+          if (aantal(lokaal) > 0) opslaan(true);
+          return klaar();
+        }
+        if (naConflict || s.updated_at > stamp()) {
+          if (!naConflict && dirty() && score(lokaal) > (s.score || 0)) {
+            // in deze browser verder gekomen dan op de server
+            actief = true; opslaan(true); return klaar();
+          }
+          zetServerData(s.data);
+          lsSet(K_SYNC, String(s.updated_at));
+          lsSet(K_DIRTY, "0");
+          if (herlaad()) return;
+        }
+        actief = true;
+        if (dirty()) opslaan();
+        klaar();
+      })
+      .catch(function () { actief = false; status("offline"); klaar(); });
+  }
+
+  // ---------- laadscherm ----------
+  var sluier;
+  function toonSluier() {
+    sluier = document.createElement("div");
+    sluier.id = "rsync-sluier";
+    sluier.innerHTML = '<div>Voortgang laden…</div>';
+    document.documentElement.appendChild(sluier);
+    setTimeout(klaar, 5000); // nooit langer dan 5 seconden blokkeren
+  }
+  function klaar() {
+    try { sessionStorage.removeItem(GUARD); } catch (e) {}
+    if (sluier && sluier.parentNode) sluier.parentNode.removeChild(sluier);
+    sluier = null;
+  }
+
+  // ---------- ranglijst ----------
+  var knop, paneel, statusTekst = "";
+  function status(t) { statusTekst = t; if (knop) knop.title = "Voortgang: " + t; }
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  function maakKnop() {
+    knop = document.createElement("button");
+    knop.id = "rsync-knop";
+    knop.type = "button";
+    knop.innerHTML = '<span aria-hidden="true">🏆</span> Ranglijst';
+    knop.addEventListener("click", openRanglijst);
+    document.body.appendChild(knop);
+    status(statusTekst || "laden");
+  }
+
+  function openRanglijst() {
+    if (actief && dirty()) opslaan();
+    sluitRanglijst();
+    paneel = document.createElement("div");
+    paneel.id = "rsync-paneel";
+    paneel.innerHTML = '<div class="rs-kaart" role="dialog" aria-label="Ranglijst">' +
+      '<button class="rs-x" type="button" aria-label="Sluiten">×</button>' +
+      '<p class="rs-eye">rekenenmetBDONK</p><h2>Ranglijst</h2>' +
+      '<div class="rs-inhoud">Laden…</div></div>';
+    paneel.addEventListener("click", function (e) { if (e.target === paneel || e.target.classList.contains("rs-x")) sluitRanglijst(); });
+    document.body.appendChild(paneel);
+    // even wachten zodat de laatste munten zijn opgeslagen
+    setTimeout(vulRanglijst, actief && dirty() ? 1200 : 0);
+  }
+  function sluitRanglijst() { if (paneel && paneel.parentNode) paneel.parentNode.removeChild(paneel); paneel = null; }
+
+  function vulRanglijst() {
+    if (!paneel) return;
+    var vak = paneel.querySelector(".rs-inhoud");
+    fetch(API + "/ranglijst", { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (d) {
+        var m = d.mijn || {};
+        var rijen = (d.top || []).map(function (r) {
+          var ik = m.spelnaam && r.naam === m.spelnaam;
+          return '<li class="' + (ik ? "rs-ik" : "") + '"><span class="rs-plek">' + r.plek + '</span><span class="rs-naam">' + esc(r.naam) + '</span><span class="rs-score">' + r.score + '</span></li>';
+        }).join("");
+        var mijnRegel = m.spelnaam
+          ? (m.plek ? 'Jij staat op plek <b>' + m.plek + '</b> van ' + d.spelers + ' met <b>' + m.score + '</b> munten verdiend.'
+                    : 'Verdien munten om in de ranglijst te komen.')
+          : 'Je staat nog niet in de ranglijst. Kies een spelnaam om mee te doen.';
+        vak.innerHTML =
+          '<p class="rs-mijn">' + mijnRegel + '</p>' +
+          (rijen ? '<ol class="rs-lijst">' + rijen + '</ol>' : '<p class="rs-leeg">Nog niemand in de ranglijst. Wees de eerste!</p>') +
+          '<form class="rs-form"><label for="rs-naam">Jouw spelnaam <small>(zichtbaar voor andere studenten — gebruik geen achternaam)</small></label>' +
+          '<div class="rs-rij"><input id="rs-naam" maxlength="20" placeholder="bijv. Rekenkoning" value="' + esc(m.spelnaam || "") + '">' +
+          '<button type="submit">Opslaan</button></div>' +
+          (m.spelnaam ? '<button type="button" class="rs-uit">Niet meer in de ranglijst</button>' : '') +
+          '<p class="rs-melding" aria-live="polite"></p></form>' +
+          '<p class="rs-uitleg">De ranglijst telt alle munten die je hebt verdiend, ook als je ze in de webshop hebt uitgegeven.</p>';
+        var form = vak.querySelector(".rs-form");
+        form.addEventListener("submit", function (e) { e.preventDefault(); zetNaam(vak.querySelector("#rs-naam").value); });
+        var uit = vak.querySelector(".rs-uit");
+        if (uit) uit.addEventListener("click", function () { zetNaam(""); });
+      })
+      .catch(function () { vak.innerHTML = '<p class="rs-leeg">De ranglijst kon niet worden geladen. Probeer het later opnieuw.</p>'; });
+  }
+
+  function zetNaam(naam) {
+    var melding = paneel && paneel.querySelector(".rs-melding");
+    fetch(API + "/spelnaam", {
+      method: "PUT", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify({ spelnaam: naam })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) { if (melding) melding.textContent = res.j.fout || "Dat lukte niet."; return; }
+        vulRanglijst();
+      })
+      .catch(function () { if (melding) melding.textContent = "Dat lukte niet. Probeer het opnieuw."; });
+  }
+
+  // ---------- stijl ----------
+  function stijl() {
+    var css = document.createElement("style");
+    css.textContent =
+      '#rsync-sluier{position:fixed;inset:0;z-index:99999;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font:600 16px Montserrat,system-ui,sans-serif;color:#1d1d1b}' +
+      '#rsync-knop{position:fixed;left:16px;bottom:16px;z-index:9000;border:0;border-radius:999px;padding:11px 18px;background:#F39200;color:#fff;font:700 15px Montserrat,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}' +
+      '#rsync-knop:hover{filter:brightness(.95)}' +
+      '#rsync-paneel{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}' +
+      '#rsync-paneel .rs-kaart{position:relative;background:#fff;border-radius:16px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:24px 22px;font:15px/1.45 Montserrat,system-ui,sans-serif;color:#1d1d1b}' +
+      '#rsync-paneel h2{margin:0 0 10px;font-size:24px}' +
+      '#rsync-paneel .rs-eye{margin:0;color:#F39200;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}' +
+      '#rsync-paneel .rs-x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:28px;cursor:pointer;color:#666}' +
+      '#rsync-paneel .rs-mijn{background:#fff4e5;border-radius:10px;padding:10px 12px}' +
+      '#rsync-paneel .rs-lijst{list-style:none;margin:12px 0;padding:0}' +
+      '#rsync-paneel .rs-lijst li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px}' +
+      '#rsync-paneel .rs-lijst li:nth-child(odd){background:#f6f6f4}' +
+      '#rsync-paneel .rs-lijst li.rs-ik{background:#ffe2b8;font-weight:700}' +
+      '#rsync-paneel .rs-plek{width:26px;font-weight:800;color:#F39200}' +
+      '#rsync-paneel .rs-naam{flex:1}' +
+      '#rsync-paneel .rs-score{font-weight:700}' +
+      '#rsync-paneel .rs-form{margin-top:14px;border-top:1px solid #eee;padding-top:12px}' +
+      '#rsync-paneel label{font-weight:700;display:block;margin-bottom:6px}' +
+      '#rsync-paneel label small{font-weight:400;color:#666}' +
+      '#rsync-paneel .rs-rij{display:flex;gap:8px}' +
+      '#rsync-paneel input{flex:1;font:inherit;padding:10px 12px;border:2px solid #ddd;border-radius:10px}' +
+      '#rsync-paneel .rs-rij button{border:0;border-radius:10px;padding:0 16px;background:#1d1d1b;color:#fff;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer}' +
+      '#rsync-paneel .rs-uit{margin-top:8px;border:0;background:none;color:#666;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px;padding:0}' +
+      '#rsync-paneel .rs-melding{color:#b00020;min-height:1em;margin:6px 0 0}' +
+      '#rsync-paneel .rs-uitleg,#rsync-paneel .rs-leeg{color:#666;font-size:13px}' +
+      '@media print{#rsync-knop{display:none}}';
+    document.head.appendChild(css);
+  }
+
+  // ---------- start ----------
+  stijl();
+  try { if (sessionStorage.getItem(GUARD)) { /* net herladen na laden van server */ } } catch (e) {}
+  toonSluier();
+  laadVanServer(false);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", maakKnop);
+  else maakKnop();
+})();

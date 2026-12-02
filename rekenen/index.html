@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<script src="sync.js"></script><!-- koppeling met database (inlog, munten, ranglijst): laten staan bij updates -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rekenenmetBDONK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -261,6 +262,33 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
 .mbtit{margin:6px 0;font-weight:800;font-size:clamp(28px,7vw,44px);line-height:1.1;color:#005AA7}.mbwin.z .mbtit{color:#6b3fa0}.mbwin.l .mbtit{background:linear-gradient(135deg,#F39200,#c98a00);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mbsub{margin:4px 0;color:var(--muted)}.mbwin .btn{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.mbov.in .mbbig svg,.mbov.burst .mbconf i,.mbov.burst .mbbody,.mbov.win .mbwin{animation:none}.mblid{transition:none}}
+.wtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;border-bottom:2px solid var(--line)}
+.wtabs button{font:inherit;font-weight:700;font-size:15px;background:none;border:0;padding:10px 14px;color:var(--muted);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.wtabs button[aria-selected=true]{color:#005AA7;border-bottom-color:#005AA7}.wtabs button:focus-visible{outline:3px solid #6FB3DF}
+.wtabs button.gold[aria-selected=true]{color:#b86600;border-bottom-color:#F39200}
+.deals{border:2px dashed #F39200;background:#fff7ea;border-radius:12px;padding:12px 14px;margin:0 0 14px}.deals b.dh{display:block;color:#b86600;margin-bottom:6px}
+.deals .dl{display:flex;flex-wrap:wrap;gap:8px}.deals button{font:inherit;font-size:14px;border:1px solid #f3c27a;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}.deals button span{font-weight:800;color:#c8102e}
+.dtag{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:#c8102e;border-radius:999px;padding:2px 8px;margin-left:4px}
+.dealq b,.wspas b,.wsgoal b{display:inline}.dealq{width:100%;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px;font-size:14px}.dealq p{margin:0 0 6px}.dealq input{max-width:90px}.dealq .row{gap:6px;margin-top:6px}
+.wsec{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}.wsec button{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:#005AA7;text-decoration:underline;cursor:pointer;padding:2px 0}
+.wspas,.wsgoal{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px}.wspas{background:#e8f2fb;border-left:4px solid #005AA7}.wsgoal{background:#fff7ea;border-left:4px solid #F39200}
+.wspas .row,.wsgoal .row{gap:6px;margin-top:6px}.wsgoal .pbar{margin:6px 0}
+@media(max-width:560px){.wsitems{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wit{padding:8px}.wpv{height:104px}.wtabs button{padding:8px 9px;font-size:14px}}
+.ttrow{margin-top:10px;gap:10px;align-items:center}.tmodal{align-items:flex-start;overflow-y:auto;padding:4vh 12px}.tbox{max-width:760px;width:100%;margin:0 auto;text-align:left}.tbox .exq{margin:10px 0 14px}
+.tthead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.ttclock{font-weight:800;color:#005AA7;font-variant-numeric:tabular-nums}
+.ttres td.ok{color:#2f8f5b;font-weight:700}.ttres td.nok{color:#c8102e;font-weight:700}.ttscore{font-size:46px;font-weight:800;color:#005AA7;line-height:1}
+.vgk textarea{width:100%;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0;word-break:break-all}
+.rkb{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:#b86600;background:#fff7ea;border:1px solid #f3c27a;border-radius:999px;padding:4px 10px}.rkb.ok{color:#2f8f5b;background:#e9f6ee;border-color:#a8dcb9;font-weight:700}
+.walker.ride .wfig{animation:none!important}.walker.ride.in .wfig,.walker.ride.out .wfig{animation:ridebob .5s ease-in-out infinite!important}@keyframes ridebob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.feestov{z-index:400}.fstage{position:relative;display:grid;grid-template-columns:minmax(150px,240px) minmax(0,380px);gap:18px;align-items:center;width:min(94vw,680px)}
+.fava{height:min(60vh,360px);display:flex;justify-content:center;align-items:flex-end}.fava svg{height:100%;width:auto;overflow:visible}
+.fwin{background:#fff;border-radius:18px;padding:26px 24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);border-top:8px solid #F39200;position:relative;animation:mbin .5s cubic-bezier(.2,1.4,.4,1)}
+.fwin:before{content:"";position:absolute;left:-14px;top:46%;border:10px solid transparent;border-right-color:#fff;border-left:0;width:0;height:0}
+.ftit{margin:4px 0 8px;font-weight:800;font-size:clamp(26px,5vw,38px);line-height:1.1;color:#005AA7}.fmsg{margin:0 0 6px;font-weight:700;font-size:17px}.fsub{margin:0;color:var(--muted)}
+.feestov .mbconf{left:50%;top:40%}
+@media(max-width:600px){.fstage{grid-template-columns:1fr;justify-items:center}.fava{height:34vh}.fwin:before{display:none}}
+.dots{display:inline-flex;gap:4px;margin-right:4px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:inline-block}.dots i.on{background:#F39200}
+.dz{transform-origin:50% 100%;will-change:transform;height:100%;width:100%;display:flex;justify-content:center}.dz svg{height:100%;width:auto;max-width:100%;overflow:visible}
 .bon.used{opacity:.6;border-style:solid;border-color:var(--line);background:var(--soft)}
 .cpk{margin:18px 0 6px;border-left-color:var(--or);background:var(--orsoft)}
 .btn.buy{background:#F39200;color:#1d2733}
@@ -304,6 +332,9 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
 @media(max-width:860px){.rgrid,.ex{grid-template-columns:minmax(0,1fr)}.think{position:static}.gtop{grid-template-columns:auto minmax(0,1fr)}.gact{grid-column:1/-1;align-items:start}.hprog{margin-right:0}}
 @media(max-width:520px){.offers{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr);gap:10px}.st button{padding:8px 8px;font-size:13px}.sq{grid-template-columns:repeat(3,52px)}.sq i{width:52px;height:52px}.hero::after{width:60px;height:60px}.sep{display:none}}
 .nav{position:sticky;top:0;z-index:20}
+.nav .pill{display:inline-flex;align-items:center;gap:6px}.nav .ni{display:none}
+@media(max-width:640px){.nav{padding:6px 8px}.nin{flex-wrap:nowrap;gap:3px}.nav .pill{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:6px 1px;font-size:9.5px;line-height:1.1;border-radius:12px;text-align:center}.nav .ni{display:block;height:20px}.nav .nl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nav .cicon{flex:0 0 auto;width:38px;height:42px;padding:0}
+ .nav #tO .nl{font-size:0}.nav #tO .nl::after{content:'Overzicht';font-size:9.5px}.nav #tR .nl{font-size:0}.nav #tR .nl::after{content:'Raadsels';font-size:9.5px}.nav #tL .nl{font-size:0}.nav #tL .nl::after{content:'Doelen';font-size:9.5px}.nav #tB .nl{font-size:0}.nav #tB .nl::after{content:'Terug';font-size:9.5px}}
 .calc{position:fixed;top:84px;right:max(16px,calc((100vw - 1240px)/2));width:310px;z-index:30;padding:16px;box-shadow:0 14px 36px rgba(16,40,70,.25)}
 .chd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;touch-action:none;user-select:none}
 .chd b{font-weight:800;font-size:18px}
@@ -327,13 +358,14 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
   <div><p class="kick" id="kick">Albeda · Rekenen</p><h1><b>rekenen</b>metBDONK</h1><p class="sub serif">Opwarmen, oefenen en je leerdoelen bijhouden</p></div>
   <a class="wal" id="wal" href="#webshop" aria-label="Mijn munten en avatar"><span class="wava" id="wava"></span><span><span class="wl">Mijn munten</span><span class="wn"><svg class="coin" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F39200"/><text x="12" y="16.5" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#fff">M</text></svg><b>0</b></span></span></a>
 </div></header>
-<nav class="nav"><div class="nin"><a class="pill" href="#start" id="tB" hidden>← Niveaus</a><a class="pill" href="#start" id="tL">Leerdoelen</a><a class="pill" href="#raadsel" id="tR">Rekenraadsels</a><a class="pill" href="#overzicht" id="tO">Mijn overzicht</a><a class="pill shopb" href="#webshop" id="tW">Webshop</a><button class="cicon" id="calcb" aria-expanded="false" aria-controls="calc" aria-label="Rekenmachine" title="Rekenmachine"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><rect x="7" y="5.5" width="10" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01M8 20h.01M12 20h4"/></svg></button></div></nav>
+<nav class="nav"><div class="nin"><a class="pill" href="#start" id="tB" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="nl" id="tBl">Niveaus</span></a><a class="pill" href="#start" id="tL"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="nl">Leerdoelen</span></a><a class="pill" href="#raadsel" id="tR"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg></span><span class="nl">Rekenraadsels</span></a><a class="pill" href="#overzicht" id="tO"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="nl">Mijn overzicht</span></a><a class="pill shopb" href="#webshop" id="tW"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><span class="nl">Webshop</span></a><button class="cicon" id="calcb" aria-expanded="false" aria-controls="calc" aria-label="Rekenmachine" title="Rekenmachine"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><rect x="7" y="5.5" width="10" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01M8 20h.01M12 20h4"/></svg></button></div></nav>
 <div class="card o calc" id="calc" role="dialog" aria-label="Rekenmachine" hidden>
   <div class="chd" id="chd"><b>Rekenmachine</b><button class="cx" id="cx" aria-label="Sluit rekenmachine">×</button></div>
   <div class="cdisp"><div id="chist"></div><output id="cout" aria-live="polite">0</output></div>
   <div class="keys" id="keys"><button type="button" class="fn" data-k="c" aria-label="Wissen">C</button><button type="button" class="fn" data-k="b" aria-label="Terug">⌫</button><button type="button" class="op" data-k="%" aria-label="Procent">%</button><button type="button" class="op" data-k="/" aria-label="Gedeeld door">÷</button><button type="button" class="" data-k="7" aria-label="7">7</button><button type="button" class="" data-k="8" aria-label="8">8</button><button type="button" class="" data-k="9" aria-label="9">9</button><button type="button" class="op" data-k="*" aria-label="Keer">×</button><button type="button" class="" data-k="4" aria-label="4">4</button><button type="button" class="" data-k="5" aria-label="5">5</button><button type="button" class="" data-k="6" aria-label="6">6</button><button type="button" class="op" data-k="-" aria-label="Min">−</button><button type="button" class="" data-k="1" aria-label="1">1</button><button type="button" class="" data-k="2" aria-label="2">2</button><button type="button" class="" data-k="3" aria-label="3">3</button><button type="button" class="op" data-k="+" aria-label="Plus">+</button><button type="button" class="fn" data-k="(" aria-label="(">(</button><button type="button" class="" data-k="0" aria-label="0">0</button><button type="button" class="" data-k="." aria-label=",">,</button><button type="button" class="fn" data-k=")" aria-label=")">)</button><button type="button" class="eq" data-k="=" aria-label="Is">=</button></div>
 </div>
-<div class="pmodal" id="proof" hidden role="dialog" aria-modal="true" aria-labelledby="ph"><div class="card pbox"><p class="eye">Ik kan het!</p><h2 id="ph"><b>Bewijs</b> het dan!</h2><p id="pt">Maak de oefenvraag goed en verdien 10 munten.</p><button class="btn" id="pgo">Laat de oefenvraag zien</button></div></div>
+<div class="pmodal tmodal" id="toets" hidden role="dialog" aria-modal="true" aria-labelledby="tth"><div class="card tbox" id="ttin"></div></div>
+<div class="pmodal" id="proof" hidden role="dialog" aria-modal="true" aria-labelledby="ph"><div class="card pbox"><p class="eye">Ik kan het!</p><h2 id="ph"><b>Bewijs</b> het dan!</h2><p id="pt">Maak 3 oefenvragen achter elkaar goed en verdien 10 munten.</p><button class="btn" id="pgo">Laat de eerste vraag zien</button></div></div>
 <div class="pmodal" id="bodyc" hidden role="dialog" aria-modal="true" aria-labelledby="bch"><div class="card pbox bbox"><p class="eye">Webshop</p><h2 id="bch"><b>Kies</b> je avatar</h2><p>Je kunt dit later altijd gratis veranderen bij Avatar.</p><div class="bopts"></div></div></div>
 <div class="walker" id="walker" hidden aria-live="polite"><div class="wbub" id="wbub"><b>Wist je dat…</b><span id="wtxt"></span><button class="wx" id="wx" aria-label="Sluit weetje">×</button></div><div class="wfig" id="wfig"></div></div>
 <main>
@@ -369,11 +401,13 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
 <section id="pW" hidden>
   <div class="wsg">
     <div class="card o wsl"><p class="eye">Webshop</p><h2><b>Mijn</b> avatar</h2>
-      <div class="wsava" id="wsava"></div><p class="wstit" id="wstit" hidden></p>
+      <div class="wsava" id="wsava"></div><p class="wstit" id="wstit" hidden></p><div class="wspas" id="wspas" hidden></div><div class="wsgoal" id="wsgoal" hidden></div>
       <div class="wsbal"><svg class="coin" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F39200"/><text x="12" y="16.5" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#fff">M</text></svg><b id="wsbal">0</b><span>munten</span></div>
       <p class="note">Verdien munten door leerdoelen te bewijzen: zet een leerdoel op <b>Ik kan het!</b> en maak de oefenvraag goed (+10). Elke extra goede oefenvraag levert +2 op.</p></div>
     <div class="card wsr"><p class="eye">Kies en koop</p><h2><b>Maak</b> je eigen look</h2>
-      <div class="row" id="wscat" style="margin:14px 0"></div>
+      <div class="wtabs" id="wstabs" role="tablist" aria-label="Onderdelen van de webshop"></div>
+      <div class="row" id="wscat" style="margin:10px 0 14px"></div>
+      <div class="deals" id="wsdeals" hidden></div>
       <div class="kort" id="wsmsg" hidden></div>
       <div class="wsitems" id="wsitems"></div></div>
   </div>
@@ -388,6 +422,10 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
     
     <details class="ovd"><summary>Toon alle leerdoelen</summary><div id="ovg"></div></details>
     <div class="kort cpk"><b>Code invoeren</b><p style="margin:4px 0 10px">Heb je een code van je docent gekregen? Vul die hier in en ontvang je munten.</p><ul class="note" style="margin:0 0 10px;padding-left:18px"><li>Checkpoint gehaald: <b>100 munten</b></li><li>Eindtoets van een domein voldoende: <b>200 munten</b></li><li>Pluim van je docent: <b>50 munten</b></li></ul><div class="row"><input id="cpin" autocomplete="off" placeholder="Bijv. PR-C1-AB3CD" aria-label="Code van je docent" style="font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-transform:uppercase;min-width:0;width:280px"><button class="btn sm" id="cpgo">Code invoeren</button></div><p class="note" id="cpmsg" style="margin:8px 0 0"></p><div id="cplist"></div></div>
+    <div class="kort vgk"><b>Voortgang bewaren</b><p style="margin:4px 0 8px">Werk je op een andere laptop of computer? Maak dan een code van je voortgang. Plak die code op de andere laptop. Dan heb je al je munten, spullen en leerdoelen weer terug.</p>
+      <button class="btn sm" id="vgmk">Maak mijn code</button>
+      <div id="vgout" hidden><textarea id="vgcode" readonly rows="3" aria-label="Jouw voortgangscode"></textarea><div class="row"><button class="btn sm" id="vgcp">Kopieer de code</button><span class="note" id="vgmsg" role="status"></span></div><p class="note">Tip: mail de code naar jezelf of zet hem in een notitie. Maak een nieuwe code als je verder bent gekomen.</p></div>
+      <details class="ovd" style="margin-top:10px"><summary>Code terugzetten</summary><textarea id="vgin" rows="3" placeholder="Plak hier je code" aria-label="Voortgangscode plakken"></textarea><button class="btn sm" id="vgzet">Zet mijn voortgang terug</button><p class="note" id="vgres" role="status"></p></details></div>
     <details class="ovd"><summary>Voor de docent</summary><p class="note" style="margin:4px 0 8px">Vul de docentcode in om 200 munten toe te voegen in deze browser.</p><div class="row"><input id="dcode" type="password" autocomplete="off" aria-label="Docentcode" style="font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)"><button class="btn sm" id="dgo">Voeg 200 munten toe</button></div><p class="note" id="dmsg"></p></details>
     <p class="note">Laat dit overzicht aan je docent zien of maak er een screenshot van.</p>
   </section>
@@ -398,12 +436,12 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
   <div class="lvls doms" id="doms"></div></div>
 </section>
 <section id="pL" hidden>
-  <div class="card o prog" id="progc"><b class="big" id="lp">0</b><div><h3 id="lmsg"></h3><div class="pbar"><i id="lf"></i></div><span id="lc"></span></div></div>
+  <div class="card o prog" id="progc"><b class="big" id="lp">0</b><div><h3 id="lmsg"></h3><div class="pbar"><i id="lf"></i></div><span id="lc"></span><div class="row ttrow"><button class="btn sm buy" id="ttb">Maak de oefentoets</button><span class="note" id="ttbest"></span></div></div></div>
   <div class="card intro" id="intro"></div>
   <div class="row" id="ovc" style="margin-top:16px"><button class="btn alt sm" id="wis">Alles wissen bij dit domein</button></div>
 </section>
 </main>
-<footer class="foot"><span>rekenenmetBDONK</span><span id="pg">Pagina 1 van 3</span></footer>
+<footer class="foot"><span>rekenenmetBDONK</span><span>Albeda · Rekenen</span></footer>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -972,7 +1010,7 @@ const SL=['Nog niet ingevuld','Nog niet','Bijna','Ik kan het!'];
 let lvl=null,dom=null,view='start',st=[],cur=[];
 const cfg=(l=lvl,d=dom)=>(LD[d]&&LD[d][l])||null;
 const skey=(l,d)=>d==='procenten'?`pct${l}-status`:`${d}${l}-status`;
-function getSt(l,d){const g=cfg(l,d).goals;let s=store.get(skey(l,d),[]);if(!Array.isArray(s)||s.length!==g.length)s=g.map(()=>0);return s}
+function getSt(l,d){const g=cfg(l,d).goals;let s=store.get(skey(l,d),[]);if(!Array.isArray(s)||s.length!==g.length)s=g.map(()=>0);return s.map(x=>x===2?1:x)}
 function pctOf(l,d){if(!cfg(l,d))return null;const s=getSt(l,d),c=[0,0,0,0];s.forEach(x=>c[x]++);return Math.round((c[3]+c[2]*.5)/s.length*100)}
 const low=t=>t.charAt(0).toLowerCase()+t.slice(1);
 
@@ -985,10 +1023,10 @@ function renderGoals(){
   const GL=C.goals;st=getSt(lvl,dom);
   const grp=[...new Set(GL.map(g=>g[0]))];
   $('#intro').innerHTML=`<p class="eye">Overzicht · niveau ${lvl}</p><h2><b>Mijn</b> leerdoelen: ${low(dn)}</h2>
-  <div class="kort"><b>In het kort</b><ul>${lvl===2?`<li>Dit ga je leren.</li><li>Het zijn ${GL.length} dingen.</li><li>Klik op <b>Probeer het</b>. Dan kun je oefenen.</li><li>Kies: Nog niet, Bijna of Ik kan het!</li><li>Laat onderaan je lijst zien aan je docent.</li>`:lvl===3?`<li>Dit moet je kunnen voor de toets ${dn}.</li><li>Er zijn ${GL.length} leerdoelen.</li><li>Klik op <b>Probeer het</b> om te oefenen. Je krijgt steeds nieuwe getallen.</li><li>Kies bij elk leerdoel hoe goed je het kunt. Wees eerlijk.</li><li>Onderaan staat je overzicht. Laat dat zien aan je docent.</li>`:`<li>Dit zijn de ${GL.length} vaardigheden die je nodig hebt voor de toets ${dn} (niveau 4).</li><li>Oefen elk leerdoel met <b>Probeer het</b>. Je krijgt steeds nieuwe getallen.</li><li>Geef per leerdoel eerlijk aan hoe goed je het beheerst. Je keuzes worden in deze browser bewaard.</li><li>Laat het overzicht onderaan zien aan je docent.</li>`}</ul></div>
+  <div class="kort"><b>In het kort</b><ul>${lvl===2?`<li>Dit ga je leren.</li><li>Het zijn ${GL.length} dingen.</li><li>Klik op <b>Probeer het</b>. Dan kun je oefenen.</li><li>Kies: Nog niet of Ik kan het!</li><li>Laat onderaan je lijst zien aan je docent.</li>`:lvl===3?`<li>Dit moet je kunnen voor de toets ${dn}.</li><li>Er zijn ${GL.length} leerdoelen.</li><li>Klik op <b>Probeer het</b> om te oefenen. Je krijgt steeds nieuwe getallen.</li><li>Kies bij elk leerdoel hoe goed je het kunt. Wees eerlijk.</li><li>Onderaan staat je overzicht. Laat dat zien aan je docent.</li>`:`<li>Dit zijn de ${GL.length} vaardigheden die je nodig hebt voor de toets ${dn} (niveau 4).</li><li>Oefen elk leerdoel met <b>Probeer het</b>. Je krijgt steeds nieuwe getallen.</li><li>Geef per leerdoel eerlijk aan hoe goed je het beheerst. Je keuzes worden in deze browser bewaard.</li><li>Laat het overzicht onderaan zien aan je docent.</li>`}</ul></div>
   ${grp.map(gn=>`<section class="grp"><h3>${gn}</h3>${GL.map((g,i)=>g[0]!==gn?'':`<article class="goal" id="g${i}">
   <div class="gtop"><span class="gn">${i+1}</span><div><h3>Ik kan ${g[1]}</h3><p class="how">${g[2]}</p></div>
-  <div class="gact"><div class="st" role="group" aria-label="Hoe goed kun je dit?">${[1,2,3].map(s=>`<button data-i="${i}" data-s="${s}" aria-pressed="false">${SL[s]}</button>`).join('')}</div><button class="btn alt sm try" data-i="${i}" aria-expanded="false">Probeer het</button></div></div>
+  <div class="gact"><div class="st" role="group" aria-label="Hoe goed kun je dit?">${[1,3].map(s=>`<button data-i="${i}" data-s="${s}" aria-pressed="false">${SL[s]}</button>`).join('')}</div><span class="rkb" id="rk${i}" hidden></span><button class="btn alt sm try" data-i="${i}" aria-expanded="false">Probeer het</button></div></div>
   <div class="ex" id="ex${i}" hidden></div></article>`).join('')}</section>`).join('')}`;
   $('#intro').querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,s=+b.dataset.s;st[i]=st[i]===s?0:s;store.set(skey(lvl,dom),st);paintSt();if(st[i]===3)askProof(i)});
   $('#intro').querySelectorAll('.try').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ex=$('#ex'+i),open=ex.hidden;ex.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Sluit oefening':'Probeer het';if(open&&!cur[i])newEx(i);if(open){const f=ex.querySelector('input,.chs button');if(f)f.focus({preventScroll:true})}});
@@ -1003,10 +1041,17 @@ const lvlCoins=l=>DOMS.reduce((a,[d])=>a+earned(l,d),0);
 function getProof(l,d){const n=cfg(l,d).goals.length;let a=store.get(`${d}${l}-bewijs`,[]);if(!Array.isArray(a)||a.length!==n)a=Array(n).fill(false);return a}
 const proofCount=(l,d)=>getProof(l,d).filter(Boolean).length;
 function paintWallet(bump){if(typeof paintTitle==='function')try{paintTitle()}catch(e){}const w=$('#wal');w.querySelector('b').textContent=fN(wallet());$('#wava').innerHTML=avatarSVG(getAv(),'head');if(bump){w.classList.remove('bump');void w.offsetWidth;w.classList.add('bump')}if(view==='W')renderShop()}
+const FARMMAX=10,REEKS=3,reeks=store.get('reeks',{})||{};const saveReeks=()=>store.set('reeks',reeks);
+const vandaag=()=>new Date().toISOString().slice(0,10);
+function farmTel(key){let f=store.get('farm',{})||{};if(f.d!==vandaag())f={d:vandaag(),c:{}};return [f,f.c[key]||0]}
+const dots=n=>`<span class="dots" aria-label="${n} van ${REEKS} goed op rij">${[...Array(REEKS)].map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</span>`;
 function reward(i,p){
   if(p.paid)return '';p.paid=true;
-  const pr=getProof(lvl,dom);let amt=R_EXTRA,txt='Extra oefening goed!';
-  if(st[i]===3&&!pr[i]){pr[i]=true;store.set(`${dom}${lvl}-bewijs`,pr);amt=R_BEWIJS;txt='Bewezen! Je kunt het echt.'}
+  const pr=getProof(lvl,dom),rk=`${dom}${lvl}-${i}`;let amt=R_EXTRA,txt='Extra oefening goed!';
+  if(st[i]===3&&!pr[i]){reeks[rk]=(reeks[rk]||0)+1;saveReeks();paintSt();
+    if(reeks[rk]<REEKS)return `<p class="earn">${dots(reeks[rk])}<b>${reeks[rk]} van de ${REEKS} goed op rij!</b><span>Nog ${REEKS-reeks[rk]} goed op rij om dit leerdoel te bewijzen. Klik op Nieuwe opgave.</span></p>`;
+    reeks[rk]=0;saveReeks();pr[i]=true;store.set(`${dom}${lvl}-bewijs`,pr);setTimeout(()=>feestDoel(i),600);amt=R_BEWIJS;txt=`${REEKS} keer goed op rij. Bewezen! Je kunt het echt.`}
+  else{const [f,n]=farmTel(rk);if(n>=FARMMAX)return `<p class="note" style="margin-top:8px">Je hebt vandaag al ${FARMMAX} keer munten gekregen voor dit leerdoel. Oefen gerust verder. Morgen kun je weer munten verdienen. Of oefen een ander leerdoel.</p>`;f.c[rk]=n+1;store.set('farm',f)}
   store.set('munten',wallet()+amt);store.set(`${dom}${lvl}-munten`,earned(lvl,dom)+amt);
   paintWallet(true);paintSt();
   return `<p class="earn">${COIN(22)}<b>+${amt} munten</b><span>${txt} Klik op Nieuwe opgave om meer te verdienen.</span></p>`;
@@ -1017,9 +1062,11 @@ const SKIN=[['#F9D7C0','Licht'],['#EFC09A','Licht getint'],['#D9A27A','Getint'],
 const HC={zwart:'#1e1a19',bruin:'#5a3721',blond:'#e2b452',rood:'#b4471f',blauw:'#2f6fd1',roze:'#e46fa7',wit:'#e9e6e1'};
 const CAT=[
  {k:'lichaam',n:'Avatar',items:[{id:'v',n:'Vrouwelijk',p:0},{id:'m',n:'Mannelijk',p:0}]},
+ {k:'bouw',n:'Lichaamsbouw',items:[['slank','Slank'],['gemiddeld','Gemiddeld'],['stevig','Stevig'],['gespierd','Gespierd']].map(([id,n])=>({id,n,p:0}))},
+ {k:'hoofdvorm',n:'Hoofdvorm',items:[['ovaal','Ovaal'],['rond','Rond'],['smal','Smal'],['breed','Breed'],['hoekig','Hoekig']].map(([id,n])=>({id,n,p:0}))},
  {k:'huid',n:'Huidskleur',items:SKIN.map(([c,n],j)=>({id:'s'+j,n,p:0,c}))},
  {k:'gezicht',n:'Gezicht',items:[['vrolijk','Vrolijk'],['lachend','Lachend'],['stoer','Stoer'],['knipoog','Knipoog'],['rustig','Rustig']].map(([id,n])=>({id,n,p:0}))},
- {k:'haar',n:'Kapsel',items:[['kort','Kort',0],['buzz','Opgeschoren',15],['kuif','Kuif',30],['krul','Krullen',25],['afro','Afro',35],['lang','Lang',30],['knot','Knot',25],['vlecht','Vlechten',40],['matje','Haags matje',35],['geen','Kaal',10]].map(([id,n,p])=>({id,n,p}))},
+ {k:'haar',n:'Kapsel',items:[['kort','Kort',0],['buzz','Opgeschoren',15],['kuif','Kuif',30],['krul','Krullen',25],['afro','Afro',35],['lang','Lang',30],['knot','Knot',25],['vlecht','Vlechten',40],['matje','Haags matje',35],['fade','Fade',30],['dreads','Dreadlocks',45],['cornrows','Cornrows',40],['staart','Paardenstaart',25],['bob','Bob',30],['knotjes','Twee knotjes',30],['golven','Lange golven',40],['geen','Kaal',10]].map(([id,n,p])=>({id,n,p}))},
  {k:'haarkleur',n:'Haarkleur',items:[['zwart','Zwart',0],['bruin','Bruin',0],['blond','Blond',10],['rood','Rood',10],['wit','Wit',20],['blauw','Blauw',30],['roze','Roze',30]].map(([id,n,p])=>({id,n,p}))},
  {k:'top',n:'Bovenkleding',items:[['tee-wit','T-shirt wit',0,'tee','#f4f4f2'],['tee-blauw','T-shirt blauw',15,'tee','#005AA7'],['tee-oranje','T-shirt oranje',15,'tee','#F39200'],['tee-zwart','T-shirt zwart',15,'tee','#26262b'],['hood-grijs','Hoodie grijs',30,'hood','#9aa3ad'],['hood-blauw','Hoodie lichtblauw',35,'hood','#6FB3DF'],['hood-zwart','Hoodie zwart',35,'hood','#2b2b31'],['voetbal','Voetbalshirt',45,'jersey','#c8102e'],['blouse','Blouse',40,'blouse','#dfe9f3'],['trainings','Trainingsjack',50,'track','#1e3a6e'],['spijker','Spijkerjack',60,'jacket','#4a6d96']].map(([id,n,p,t,c])=>({id,n,p,t,c}))},
  {k:'broek',n:'Broek',items:[['jeans','Spijkerbroek',0,'long','#3c5a85'],['jog-grijs','Joggingbroek grijs',20,'jog','#8a929b'],['jog-zwart','Joggingbroek zwart',20,'jog','#2b2b31'],['kort','Korte broek',15,'short','#2f4f7a'],['cargo','Cargobroek',30,'long','#6b6b47'],['chino','Chino beige',25,'long','#c9b48a'],['rok-zwart','Zwart rokje',25,'rok','#26262b',1],['rok-plooi','Blauwe plooirok',30,'plooi','#005AA7',1],['rok-spijker','Spijkerrok',30,'rok','#3c5a85',1],['rok-lang','Lange rok oranje',40,'lrok','#F39200',1]].map(([id,n,p,t,c,v])=>({id,n,p,t,c,v:!!v}))},
@@ -1027,16 +1074,18 @@ const CAT=[
  {k:'baard',n:'Baard',slot:true,m:true,items:[{id:'stoppel',n:'Stoppelbaard',p:20},{id:'snor',n:'Snor',p:25},{id:'sik',n:'Sikje',p:25},{id:'lang',n:'Lange baard',p:40}]},
  {k:'gala',n:'Galakleding',slot:true,items:[{id:'smoking',k:'outfit',n:'Smoking',p:180,m:true,d:'Met wit overhemd en vlinderdas'},{id:'j-zomer',k:'outfit',n:'Zomerjurk',p:60,v:true},{id:'j-zwart',k:'outfit',n:'Zwart jurkje',p:90,v:true},{id:'j-rood',k:'outfit',n:'Rode feestjurk',p:120,v:true},{id:'j-gala',k:'outfit',n:'Lange galajurk',p:180,v:true,d:'Met glitters'}]},
  {k:'tattoo',n:'Tatoeages',slot:true,items:[{id:'zwart',k:'sleeve',n:'Sleeve zwart',p:90,d:'Over je hele linkerarm'},{id:'kleur',k:'sleeve',n:'Sleeve in kleur',p:120,d:'Over je hele linkerarm'},{id:'anker',k:'armtat',n:'Anker',p:35,d:'Op je rechterarm'},{id:'hart',k:'armtat',n:'Hartje',p:30,d:'Op je rechterarm'},{id:'pi',k:'armtat',n:'Pi-tatoeage π',p:40,d:'Voor echte rekenaars'},{id:'roos',k:'armtat',n:'Roos',p:45,d:'Op je rechterarm'},{id:'sterren',k:'pols',n:'Sterretjes',p:25,d:'Op je rechterpols'}]},
- {k:'hoofd',n:'Pet en muts',slot:true,items:[['pet','Pet',30],['muts','Muts',30]].map(([id,n,p])=>({id,n,p}))},
+ {k:'hoofd',n:'Pet en muts',slot:true,items:[['pet','Pet',30],['muts','Muts',30],['hd-zwart','Hoofddoek zwart',25],['hd-blauw','Hoofddoek blauw',25],['hd-beige','Hoofddoek beige',25],['hd-roze','Hoofddoek roze',25]].map(([id,n,p])=>({id,n,p}))},
  {k:'makeup',n:'Make-up',slot:true,v:true,items:[{id:'rood',k:'lippen',n:'Rode lippenstift',p:20},{id:'roze',k:'lippen',n:'Roze lipgloss',p:20},{id:'paars',k:'lippen',n:'Paarse lippenstift',p:25},{id:'blauw',k:'ogen',n:'Blauwe oogschaduw',p:25},{id:'goud',k:'ogen',n:'Gouden oogschaduw',p:30},{id:'paars',k:'ogen',n:'Paarse oogschaduw',p:25},{id:'blush',k:'wangen',n:'Blush',p:15}]},
  {k:'sieraden',n:'Accessoires',slot:true,items:[{id:'bril',k:'bril',n:'Bril',p:25},{id:'zonne',k:'bril',n:'Zonnebril',p:40},{id:'zwart',k:'tas',n:'Zwart nektasje',p:35},{id:'bruin',k:'tas',n:'Bruin nektasje',p:40},{id:'blauw',k:'tas',n:'Blauw nektasje',p:40},{id:'oranje',k:'tas',n:'Oranje nektasje',p:45,d:'In Albeda-oranje'},{id:'zilver',k:'ketting',n:'Zilveren ketting',p:50},{id:'goud',k:'ketting',n:'Gouden ketting',p:100},{id:'zknop',k:'oorbel',n:'Zilveren oorknopjes',p:30},{id:'gknop',k:'oorbel',n:'Gouden oorknopjes',p:45},{id:'ring',k:'oorbel',n:'Gouden oorringen',p:60},{id:'sport',k:'horloge',n:'Sporthorloge',p:40},{id:'zilver',k:'horloge',n:'Zilveren horloge',p:70},{id:'goud',k:'horloge',n:'Gouden horloge',p:120}]},
  {k:'school',n:'School outfit',slot:true,items:[{id:'pak',k:'outfit',n:'Donkerblauw pak',p:150,d:'Met wit overhemd en witte schoenen'},{id:'polo',k:'outfit',n:'Donkerblauwe polo',p:45}]},
  {k:'spullen',n:'Schoolspullen',slot:true,items:[{id:'pen',k:'hand',n:'Pen en papier',p:15},{id:'reken',k:'hand',n:'Rekenmachine',p:25},{id:'mobiel',k:'hand',n:'Mobiel',p:50},{id:'laptop',k:'hand',n:'Laptop',p:90}]},
  {k:'dieren',n:'Huisdieren',slot:true,items:[{id:'konijn',k:'huisdier',n:'Konijn',p:60},{id:'kat',k:'huisdier',n:'Kat',p:70},{id:'hond',k:'huisdier',n:'Hond',p:80},{id:'aap',k:'huisdier',n:'Aapje',p:150},{id:'kip',k:'huisdier',n:'Kip',p:50},{id:'varken',k:'huisdier',n:'Varkentje',p:75},{id:'das',k:'huisdier',n:'Albedas',p:200,d:'De das van Albeda'}]},
- {k:'feest',n:'Feestdagen',slot:true,items:[{id:'kerstmuts',k:'hoofd',n:'Kerstmuts',p:40},{id:'rendier',k:'hoofd',n:'Rendieroortjes',p:35},{id:'kerst',k:'outfit',n:'Kerstpak',p:120},{id:'lampjes',k:'lampjes',n:'Kerstlampjes',p:60,d:'Om je avatar heen gewikkeld'}]},
+ {k:'feest',n:'Feestdagen',slot:true,items:[{id:'kerstmuts',k:'hoofd',n:'Kerstmuts',p:40},{id:'rendier',k:'hoofd',n:'Rendieroortjes',p:35},{id:'kerst',k:'outfit',n:'Kerstpak',p:120},{id:'lampjes',k:'lampjes',n:'Kerstlampjes',p:60,d:'Om je avatar heen gewikkeld'},{id:'oliebol',k:'top',n:'Oliebollenhoodie',p:60,t:'hood',c:'#6FB3DF',pat:'oliebol',d:'Oud en nieuw'},{id:'vuurwerk',k:'top',n:'Vuurwerktrui',p:60,t:'trui',c:'#101a33',pat:'vuurwerk',d:'Oud en nieuw'},{id:'trui2027',k:'top',n:'2027-trui',p:55,t:'trui',c:'#c8102e',pat:'2027',d:'Oud en nieuw'},{id:'vwdiadeem',k:'hoofd',n:'Vuurwerkdiadeem',p:35,d:'Oud en nieuw'}]},
+ {k:'dans',n:'Dansjes',slot:true,items:[{id:'zwaai',n:'Zwaaien',p:15,d:'Een vrolijke zwaai'},{id:'robot',n:'De Rekenmachine',p:50,d:'Stijve robotarmen'},{id:'shuffle',n:'Komma-Shuffle',p:60,d:'Snel voetenwerk'},{id:'pomp',n:'Procentenpomp',p:70,d:'Armen omhoog!'},{id:'wiebel',n:'Wortel-Wiebel',p:60,d:'Heen en weer wiebelen'},{id:'floss',n:'Breuken-Floss',p:80,d:'Armen heen en weer'},{id:'sprong',n:'Overwinningssprong',p:100,d:'Een sprong van blijdschap'},{id:'tijdbom',n:'Tikkende Tijdbom',p:90,d:'Armen zakken tik voor tik, net als een klok'}]},
+ {k:'toppers',n:'Toppers',slot:true,items:[{id:'kroon',k:'hoofd',n:'Gouden kroon',p:400},{id:'scooter',k:'voertuig',n:'Scooter',p:450,d:'Staat naast je avatar'},{id:'fatbike',k:'voertuig',n:'Fatbike',p:400,d:'Staat naast je avatar'},{id:'step',k:'voertuig',n:'Elektrische step',p:350,d:'Staat naast je avatar'},{id:'goudxl',k:'ketting',n:'Gouden ketting XL',p:300},{id:'designer',k:'schoen',n:'Designer sneakers',p:300,t:'sneak',c:'#ece2cc',acc:'gr',d:'Groen, rood en beige'},{id:'designer',k:'tas',n:'Designer tas',p:300,d:'Met gouden details'},{id:'gaming',k:'headset',n:'Gaming-headset',p:250},{id:'hood-goud',k:'top',n:'Gouden Albeda-hoodie',p:500,t:'hood',c:'#d4a514',logo:true,d:'Limited edition'}]},
  {k:'mystery',n:'Mysterybox',items:[]},
  {k:'beloning',n:'Beloningen',items:[]}];
-const DEF={sleeve:'geen',armtat:'geen',pols:'geen',baard:'geen',tas:'geen',lippen:'geen',ogen:'geen',wangen:'geen',lampjes:'geen',huisdier:'geen',oorbel:'geen',outfit:'geen',hand:'geen',lichaam:'m',huid:'s1',gezicht:'vrolijk',haar:'kort',haarkleur:'bruin',top:'tee-wit',broek:'jeans',schoen:'wit',hoodf:'geen',hoofd:'geen',bril:'geen',ketting:'geen',horloge:'geen'};
+const DEF={bouw:'gemiddeld',hoofdvorm:'ovaal',dans:'geen',voertuig:'geen',headset:'geen',sleeve:'geen',armtat:'geen',pols:'geen',baard:'geen',tas:'geen',lippen:'geen',ogen:'geen',wangen:'geen',lampjes:'geen',huisdier:'geen',oorbel:'geen',outfit:'geen',hand:'geen',lichaam:'m',huid:'s1',gezicht:'vrolijk',haar:'kort',haarkleur:'bruin',top:'tee-wit',broek:'jeans',schoen:'wit',hoodf:'geen',hoofd:'geen',bril:'geen',ketting:'geen',horloge:'geen'};
 const item=(k,id)=>{for(const c of CAT)for(const x of c.items)if((x.k||c.k)===k&&x.id===id)return x};
 function getAv(){const a=store.get('avatar',{});const o={...DEF};for(const k in o)if(a&&a[k]&&item(k,a[k]))o[k]=a[k];for(const k in o){const it=item(k,o[k]);if(it&&((it.v&&o.lichaam!=='v')||(it.m&&o.lichaam!=='m')))o[k]=DEF[k]}if(o.lichaam!=='m')o.baard='geen';return o}
 function owned(){const b=store.get('bezit',[]);return new Set(Array.isArray(b)?b:[])}
@@ -1050,7 +1099,10 @@ function avatarSVG(a,mode){
   const JR={'j-zomer':['#ffd75e',0],'j-zwart':['#26262b',0],'j-rood':['#c8102e',0],'j-gala':['#1f4fa3',1]}[a.outfit];if(JR){top={t:JR[1]?'jlang':'jurk',c:JR[0]};br={t:'none'}}
   if(a.outfit==='kerst'){sh={t:'boot',c:'#1d1d1d'};if(a.lichaam==='v'){top={t:'kjurk',c:RD};br={t:'none'}}else{top={t:'kerst',c:RD};br={t:'long',c:RD}}}
   const dk='#1d2733',P=[];
-  const hairBack={matje:`<path d="M66 60 Q60 102 70 128 L130 128 Q140 102 134 60 Z" fill="${hc}"/>`,lang:`<path d="M64 58 Q58 120 70 152 L130 152 Q142 120 136 58 Z" fill="${hc}"/>`,afro:`<circle cx="100" cy="54" r="50" fill="${hc}"/>`,vlecht:`<path d="M70 70 v78 M130 70 v78" stroke="${hc}" stroke-width="12" stroke-linecap="round" stroke-dasharray="10 3"/>`}[a.haar]||'';
+  const PZ=a._pose||{},rL=PZ.l||0,rR=PZ.r||0,gL=x=>rL?`<g transform="rotate(${rL} 64 126)">${x}</g>`:x,gR=x=>rR?`<g transform="rotate(${rR} 136 126)">${x}</g>`:x;
+  const BW=({slank:a.lichaam==='v'?.9:.88,gemiddeld:1,stevig:1.16,gespierd:1.09})[a.bouw]||1,BT=x=>BW!==1?`<g transform="matrix(${BW} 0 0 1 ${(100-100*BW).toFixed(2)} 0)">${x}</g>`:x;
+  const HD=String(a.hoofd).startsWith('hd-');
+  const hairBack=HD?'':{golven:`<path d="M64 58 Q52 88 63 110 Q52 132 66 158 L134 158 Q148 132 137 110 Q148 88 136 58Z" fill="${hc}"/>`,bob:`<path d="M63 56 Q58 92 66 102 L134 102 Q142 92 137 56Z" fill="${hc}"/>`,staart:`<path d="M118 32 Q164 38 154 100 Q150 124 136 132 Q148 96 128 48Z" fill="${hc}"/>`,dreads:[...Array(9)].map((_,j)=>`<rect x="${61+j*9.4}" y="40" width="7" height="${84+((j*7)%22)}" rx="3.5" fill="${hc}"/>`).join(''),matje:`<path d="M66 60 Q60 102 70 128 L130 128 Q140 102 134 60 Z" fill="${hc}"/>`,lang:`<path d="M64 58 Q58 120 70 152 L130 152 Q142 120 136 58 Z" fill="${hc}"/>`,afro:`<circle cx="100" cy="54" r="50" fill="${hc}"/>`,vlecht:`<path d="M70 70 v78 M130 70 v78" stroke="${hc}" stroke-width="12" stroke-linecap="round" stroke-dasharray="10 3"/>`}[a.haar]||'';
   // legs skin + shoes
   P.push(a.lichaam==='v'?`<path d="M66 250 Q70 290 72 322 L90 322 Q92 290 96 250Z M104 250 Q108 290 110 322 L128 322 Q130 290 134 250Z" fill="${sk}"/>`:`<path d="M64 250 L68 322 L92 322 L96 250Z M104 250 L108 322 L132 322 L136 250Z" fill="${sk}"/>`);
   if(br.t==='none'){}
@@ -1059,23 +1111,31 @@ function avatarSVG(a,mode){
   else if(br.t==='short')P.push(`<path d="M56 204 L144 204 L146 266 L104 266 L100 236 L96 266 L54 266Z" fill="${br.c}"/>`);
   else P.push(`<path d="M56 204 L144 204 L146 322 L106 322 L100 236 L94 322 L54 322Z" fill="${br.c}"/>`+(br.t==='jog'?`<path d="M56 306 h38 M106 306 h40" stroke="#000" stroke-opacity=".18" stroke-width="6"/><path d="M60 214 L58 318 M140 214 L142 318" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`:'')+(a.broek==='cargo'?`<rect x="56" y="262" width="16" height="18" rx="3" fill="#000" fill-opacity=".15"/><rect x="128" y="262" width="16" height="18" rx="3" fill="#000" fill-opacity=".15"/>`:'')+(br.t==='long'&&a.broek==='jeans'?`<path d="M100 236 V210 M58 216 h84" stroke="#000" stroke-opacity=".15" stroke-width="2"/>`:''));
   const shoe=(x,m)=>{if(sh.t==='slip')return `<ellipse cx="${x}" cy="330" rx="21" ry="7" fill="${sk}"/><rect x="${x-22}" y="332" width="44" height="6" rx="3" fill="${sh.c}"/><path d="M${x-10} 332 L${x} 324 L${x+10} 332" stroke="${sh.c}" stroke-width="4" fill="none"/>`;
-    const y=sh.t==='boot'?298:sh.t==='high'?306:316;return `<path d="M${x-22} ${y} h${30} q14 ${330-y-12} 16 ${330-y-4} v6 q0 4 -4 4 h-42 q-4 0 -4 -4 Z" transform="${m?`translate(${2*x} 0) scale(-1 1)`:''}" fill="${sh.c}" stroke="${dk}" stroke-opacity=".25"/><rect x="${x-24}" y="334" width="48" height="5" rx="2.5" fill="${sh.c==='#f7f7f5'?'#cfd5dc':'#f4f4f2'}"/>${sh.t==='high'?`<circle cx="${x+(m?6:-6)}" cy="${y+12}" r="5" fill="#fff"/>`:''}`};
+    const y=sh.t==='boot'?298:sh.t==='high'?306:318,sole=sh.c==='#f7f7f5'?'#cfd5dc':'#f4f4f2';return `<path d="M${x-15} ${y+5} Q${x-15} ${y} ${x-9} ${y} H${x+9} Q${x+15} ${y} ${x+15} ${y+5} L${x+18} 333 Q${x+18} 337 ${x+13} 337 H${x-13} Q${x-18} 337 ${x-18} 333Z" fill="${sh.c}" stroke="${dk}" stroke-opacity=".25"/><path d="M${x-12} 328 Q${x} 322 ${x+12} 328" fill="none" stroke="${dk}" stroke-opacity=".15" stroke-width="1.5"/><rect x="${x-19}" y="334" width="38" height="5" rx="2.5" fill="${sh.acc?'#cbb98f':sole}"/>${sh.t==='sneak'||sh.t==='high'?`<path d="M${x-5} ${y+5} h10 M${x-5} ${y+9} h10" stroke="${dk}" stroke-opacity=".3" stroke-width="1.6"/>`:''}${sh.t==='high'?`<circle cx="${x}" cy="${y+18}" r="4" fill="#fff"/>`:''}${sh.acc?`<path d="M${x-15} ${y+5} Q${x-15} ${y} ${x-9} ${y} H${x+9} Q${x+15} ${y} ${x+15} ${y+5} L${x+15.6} ${y+8} H${x-15.6}Z" fill="#2f6b3f"/><path d="M${x-16.4} ${y+12} H${x+16.4}" stroke="#2f6b3f" stroke-width="2.6"/><path d="M${x-16.8} ${y+15} H${x+16.8}" stroke="#c8102e" stroke-width="2.6"/><path d="M${x-17.2} ${y+18} H${x+17.2}" stroke="#2f6b3f" stroke-width="2.6"/><path d="M${x-4} ${y+4} h8" stroke="#ece2cc" stroke-width="1.6"/><circle cx="${x}" cy="${y+8.5}" r="2" fill="#c8102e"/>`:''}`};
+
   P.push(shoe(80,false),shoe(120,true));
   // arms
-  P.push(`<path d="M58 124 L44 204 L58 206 L70 132Z M142 124 L156 204 L142 206 L130 132Z" fill="${sk}"/><circle cx="50" cy="210" r="9" fill="${sk}"/><circle cx="150" cy="210" r="9" fill="${sk}"/>`);
+  {const G=a.bouw==='gespierd',k=a.lichaam==='v'?.82:1,mus=(x,m)=>{const d=m?-1:1,X=v=>(x+d*v).toFixed(1);return `<path d="M${X(-6)} 125 Q${X(-30*k)} 144 ${X(-22)} 170 Q${X(-30*k+1)} 186 ${X(-20)} 204 L${X(-6)} 206 Q${X(-2)} 188 ${X(-4)} 172 Q${X(4)} 150 ${X(6)} 132Z" fill="${sk}"/><path d="M${X(-23)} 168 q${d*5} 3 ${d*9} 1 M${X(-25*k)} 150 q${d*3} 6 ${d*2} 12" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="1.7" stroke-linecap="round"/>`};
+  P.push(gL(G?mus(64,false):`<path d="M58 124 L44 204 L58 206 L70 132Z" fill="${sk}"/>`)+gL(`<circle cx="50" cy="210" r="${G?10:9}" fill="${sk}"/>`)+gR(G?mus(136,true):`<path d="M142 124 L156 204 L142 206 L130 132Z" fill="${sk}"/>`)+gR(`<circle cx="150" cy="210" r="${G?10:9}" fill="${sk}"/>`))}
   const ti='#1f2a36';
-  if(a.sleeve!=='geen'){const kl=a.sleeve==='kleur';P.push(`<clipPath id="armL"><path d="M58 124 L44 204 L58 206 L70 132Z"/></clipPath><g clip-path="url(#armL)">`+[132,146,160,174,188].map(y=>`<path d="M38 ${y} q8 -7 16 0 t16 0 t16 0" fill="none" stroke="${ti}" stroke-opacity=".75" stroke-width="2.2"/>`).join('')+(kl?`<circle cx="62" cy="139" r="5" fill="#c8102e" opacity=".8"/><circle cx="55" cy="167" r="5" fill="#2f6fd1" opacity=".8"/><circle cx="51" cy="193" r="4.5" fill="#2f8f5b" opacity=".8"/><circle cx="59" cy="153" r="3.5" fill="#F39200" opacity=".85"/><circle cx="54" cy="181" r="3.5" fill="#e8b41e" opacity=".85"/>`:`<circle cx="61" cy="152" r="4.5" fill="${ti}" opacity=".7"/><circle cx="53" cy="181" r="4" fill="${ti}" opacity=".7"/>`)+`</g>`)}
-  if(a.armtat!=='geen'){P.push(`<g transform="translate(151.5 181) scale(.62)">`+{anker:`<path d="M0 -9 v16 M-5 -5 h10 M-7 3 q7 8 14 0" fill="none" stroke="${ti}" stroke-width="1.8" stroke-linecap="round"/><circle cx="0" cy="-10" r="2" fill="none" stroke="${ti}" stroke-width="1.5"/>`,
+  if(a.sleeve!=='geen'){const kl=a.sleeve==='kleur';P.push(gL(`<clipPath id="armL"><path d="M58 124 L44 204 L58 206 L70 132Z"/></clipPath><g clip-path="url(#armL)">`+[132,146,160,174,188].map(y=>`<path d="M38 ${y} q8 -7 16 0 t16 0 t16 0" fill="none" stroke="${ti}" stroke-opacity=".75" stroke-width="2.2"/>`).join('')+(kl?`<circle cx="62" cy="139" r="5" fill="#c8102e" opacity=".8"/><circle cx="55" cy="167" r="5" fill="#2f6fd1" opacity=".8"/><circle cx="51" cy="193" r="4.5" fill="#2f8f5b" opacity=".8"/><circle cx="59" cy="153" r="3.5" fill="#F39200" opacity=".85"/><circle cx="54" cy="181" r="3.5" fill="#e8b41e" opacity=".85"/>`:`<circle cx="61" cy="152" r="4.5" fill="${ti}" opacity=".7"/><circle cx="53" cy="181" r="4" fill="${ti}" opacity=".7"/>`)+`</g>`))}
+  if(a.armtat!=='geen'){P.push(gR(`<clipPath id="armR"><path d="M142 124 L156 204 L142 206 L130 132Z"/></clipPath><g clip-path="url(#armR)"><g transform="translate(148.6 183) scale(.5)">`+{anker:`<path d="M0 -9 v16 M-5 -5 h10 M-7 3 q7 8 14 0" fill="none" stroke="${ti}" stroke-width="1.8" stroke-linecap="round"/><circle cx="0" cy="-10" r="2" fill="none" stroke="${ti}" stroke-width="1.5"/>`,
     hart:`<path d="M0 6 L-7 -1 Q-9 -7 -4 -8 Q-1 -8 0 -5 Q1 -8 4 -8 Q9 -7 7 -1Z" fill="#c8102e" stroke="${ti}" stroke-width="1"/>`,
     pi:`<path d="M-7 -6 h14 M-3 -6 v12 M3 -6 v10 q0 2 3 2" fill="none" stroke="${ti}" stroke-width="2.2" stroke-linecap="round"/>`,
-    roos:`<circle cx="0" cy="-3" r="5" fill="#c8102e" stroke="${ti}" stroke-width="1"/><path d="M-2 -4 q2 -3 4 0 q-2 3 -4 0" fill="none" stroke="${ti}" stroke-width=".9"/><path d="M0 2 v8 M0 6 q-5 -1 -6 -4 M0 6 q5 -1 6 -3" fill="none" stroke="#2f8f5b" stroke-width="1.6"/>`}[a.armtat]+`</g>`)}
-  if(a.pols==='sterren')P.push([[153,197,2.3],[149,201,1.8],[156,202,1.5]].map(([x,y,r])=>`<path d="M${x} ${y-r*1.6} L${x+r*.5} ${y-r*.5} L${x+r*1.6} ${y} L${x+r*.5} ${y+r*.5} L${x} ${y+r*1.6} L${x-r*.5} ${y+r*.5} L${x-r*1.6} ${y} L${x-r*.5} ${y-r*.5}Z" fill="${ti}"/>`).join(''));
-  const longS=['hood','track','jacket','blouse','suit','kerst','kjurk','tux'].includes(top.t);
-  const sl=longS?`M58 122 L43 200 L59 203 L72 130Z M142 122 L157 200 L141 203 L128 130Z`:`M58 122 L51 166 L66 168 L72 130Z M142 122 L149 166 L134 168 L128 130Z`;
+    roos:`<circle cx="0" cy="-3" r="5" fill="#c8102e" stroke="${ti}" stroke-width="1"/><path d="M-2 -4 q2 -3 4 0 q-2 3 -4 0" fill="none" stroke="${ti}" stroke-width=".9"/><path d="M0 2 v8 M0 6 q-5 -1 -6 -4 M0 6 q5 -1 6 -3" fill="none" stroke="#2f8f5b" stroke-width="1.6"/>`}[a.armtat]+`</g></g>`))}
+  if(a.pols==='sterren')P.push(gR(`<g clip-path="url(#armR2)"><clipPath id="armR2"><path d="M142 124 L156 204 L142 206 L130 132Z"/></clipPath>`+[[151,195,2],[148.5,199,1.6],[153,200,1.4]].map(([x,y,r])=>`<path d="M${x} ${y-r*1.6} L${x+r*.5} ${y-r*.5} L${x+r*1.6} ${y} L${x+r*.5} ${y+r*.5} L${x} ${y+r*1.6} L${x-r*.5} ${y+r*.5} L${x-r*1.6} ${y} L${x-r*.5} ${y-r*.5}Z" fill="${ti}"/>`).join('')+`</g>`));
+  const longS=['hood','track','jacket','blouse','suit','kerst','kjurk','tux','trui'].includes(top.t);
+  const GL=a.bouw==='gespierd'&&longS,GS=a.bouw==='gespierd'&&!longS,mk=a.lichaam==='v'?.82:1,mp=(x,d)=>{const X=v=>(x+d*v).toFixed(1);return `M${X(-6)} 123 Q${X(-31*mk)} 143 ${X(-23)} 170 Q${X(-31*mk+1)} 186 ${X(-21)} 202 L${X(-5)} 204 Q${X(-1)} 188 ${X(-3)} 172 Q${X(5)} 150 ${X(8)} 130Z`};
+  const CAP='M76 116 Q58 114 52 129 L70 144 Q72 128 76 116Z';
+  const SLV=GL?{d:mp(64,1),h:'M43.5 198 Q51 204 59.5 202'}:GS?{d:'M76 116 Q56 113 50 128 Q44 141 46 152 Q58 159 70 154 L70 140 Q72 128 76 116Z',h:'M46.5 149 Q58 156 69.5 151'}:longS?{d:'M76 116 Q58 115 54 128 L40 198 Q50 205 61 203 L66 160 Q71 134 76 116Z',h:'M40.7 194 Q50 201 61.4 199'}:{d:'M76 116 Q58 115 54 128 L47 164 Q57 170 69 167 L70 150 Q72 132 76 116Z',h:'M47.6 161 Q57 167 69 164'};
+  const cuffC=['kerst','kjurk'].includes(top.t)?'#fff':['suit','tux','jacket'].includes(top.t)?'#f4f4f2':'';
+  const slv=`<path d="${CAP}" fill="${top.c}"/><path d="${SLV.d}" fill="${top.c}"/><path d="M70 142 Q66 152 66 162" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="1.6"/>`+(cuffC?`<path d="${SLV.h}" fill="none" stroke="${cuffC}" stroke-width="${top.t==='kerst'||top.t==='kjurk'?7:3}" stroke-linecap="round"/>`:`<path d="${SLV.h}" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>`);
+  const sleevesSVG=gL(slv)+gR(`<g transform="matrix(-1 0 0 1 200 0)">${slv}</g>`);
   if(top.t==='hood')P.push(`<path d="M74 118 Q100 92 126 118 Q100 128 74 118Z" fill="${top.c}" stroke="#000" stroke-opacity=".15"/>`);
   const tor=top.t==='jlang'?'M64 120 Q100 113 136 120 Q141 140 133 154 Q123 170 127 186 Q136 220 158 316 Q100 326 42 316 Q64 220 73 186 Q77 170 67 154 Q59 140 64 120 Z':top.t==='kjurk'||top.t==='jurk'?'M64 120 Q100 113 136 120 Q141 140 133 154 Q123 170 127 186 Q136 214 152 264 Q100 274 48 264 Q64 214 73 186 Q77 170 67 154 Q59 140 64 120 Z':a.lichaam==='v'?'M64 120 Q100 113 136 120 Q141 140 133 154 Q123 170 126 184 Q140 198 148 212 Q100 220 52 212 Q60 198 74 184 Q77 170 67 154 Q59 140 64 120 Z':'M60 120 Q100 110 140 120 L146 210 Q100 216 54 210 Z';
-  P.push(`<path d="${sl}" fill="${top.c}"/><path d="${tor}" fill="${top.t==='jacket'||top.t==='suit'||top.t==='tux'?'#f8f8f6':top.c}"/>`);
+  P.push(`<path d="${tor}" fill="${top.t==='jacket'||top.t==='suit'||top.t==='tux'?'#f8f8f6':top.c}"/>`+sleevesSVG);
   if(a.lichaam==='v'&&!['jurk','jlang','kjurk','suit','tux','jacket'].includes(top.t))P.push(`<path d="M78 142 Q89 156 99 146 M101 146 Q111 156 122 142" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"/>`);
+  if(a.bouw==='gespierd'&&['tee','polo','jersey'].includes(top.t))P.push(a.lichaam==='v'?`<path d="M84 150 Q92 154 99 150 M101 150 Q108 154 116 150" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="2"/>`:`<path d="M76 134 Q86 152 99 146 M101 146 Q114 152 124 134" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="2" stroke-linecap="round"/>`);
   if(top.t==='tux')P.push(`<path d="M60 120 Q76 114 92 116 L97 212 Q74 214 54 210Z M140 120 Q124 114 108 116 L103 212 Q126 214 146 210Z" fill="${top.c}"/><path d="M92 116 L80 154 L96 166 Z M108 116 L120 154 L104 166 Z" fill="#3a3a44"/><path d="M89 122 L100 127 L89 132Z M111 122 L100 127 L111 132Z" fill="#111"/><circle cx="100" cy="127" r="2.6" fill="#111"/><circle cx="100" cy="146" r="1.8" fill="#9aa3ad"/><circle cx="100" cy="158" r="1.8" fill="#9aa3ad"/><circle cx="100" cy="186" r="2.4" fill="#111"/>`);
   if(top.t==='jurk'||top.t==='jlang'){const hy=top.t==='jlang'?316:264;P.push(`<path d="M66 174 Q100 182 134 174 L135 182 Q100 190 65 182Z" fill="#000" fill-opacity=".2"/>`);
     if(a.outfit==='j-zomer')P.push([[80,140],[112,150],[96,200],[74,230],[122,224],[100,250],[86,170],[126,192]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#fff"/>`).join(''));
@@ -1084,20 +1144,31 @@ function avatarSVG(a,mode){
     if(a.outfit==='j-gala')P.push([[84,140],[116,136],[100,160],[78,200],[122,206],[96,236],[70,276],[130,282],[110,296],[86,300]].map(([x,y])=>`<path d="M${x} ${y-4} L${x+1.2} ${y-1.2} L${x+4} ${y} L${x+1.2} ${y+1.2} L${x} ${y+4} L${x-1.2} ${y+1.2} L${x-4} ${y} L${x-1.2} ${y-1.2}Z" fill="#fff" opacity=".85"/>`).join(''))}
   if(top.t==='suit')P.push(`<path d="M60 120 Q76 114 92 116 L98 212 Q74 214 54 210Z M140 120 Q124 114 108 116 L102 212 Q126 214 146 210Z" fill="${top.c}"/><path d="M92 116 L82 150 L97 158 M108 116 L118 150 L103 158" fill="none" stroke="#0e1830" stroke-width="2.5"/><path d="M88 116 L100 128 L112 116" fill="none" stroke="#d9dde3" stroke-width="2"/><circle cx="99" cy="180" r="2.4" fill="#0e1830"/><circle cx="99" cy="196" r="2.4" fill="#0e1830"/>`);
   if(top.t==='polo')P.push(`<path d="M86 114 L100 124 L114 114 L112 122 L100 130 L88 122Z" fill="#24365e"/><path d="M100 124 V146" stroke="#0e1830" stroke-width="1.6"/><circle cx="100" cy="134" r="1.8" fill="#fff"/><circle cx="100" cy="142" r="1.8" fill="#fff"/><path d="M51 162 L66 164 M149 162 L134 164" stroke="#24365e" stroke-width="4"/>`);
-  if(top.t==='kerst'||top.t==='kjurk'){const hy=top.t==='kjurk'?262:204;P.push(`<path d="M100 120 V${hy}" stroke="#fff" stroke-width="8"/><rect x="${top.t==='kjurk'?50:54}" y="${hy-4}" width="${top.t==='kjurk'?100:92}" height="12" rx="6" fill="#fff"/><rect x="56" y="176" width="88" height="10" fill="#1d1d1d"/><rect x="92" y="174" width="16" height="14" rx="2" fill="none" stroke="#e8b41e" stroke-width="3"/><path d="M42 196 L60 199 M158 196 L140 199" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M84 116 Q100 126 116 116" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`)}
+  if(top.t==='kerst'||top.t==='kjurk'){const hy=top.t==='kjurk'?262:204;P.push(`<path d="M100 120 V${hy}" stroke="#fff" stroke-width="8"/><rect x="${top.t==='kjurk'?50:54}" y="${hy-4}" width="${top.t==='kjurk'?100:92}" height="12" rx="6" fill="#fff"/><rect x="56" y="176" width="88" height="10" fill="#1d1d1d"/><rect x="92" y="174" width="16" height="14" rx="2" fill="none" stroke="#e8b41e" stroke-width="3"/><path d="M84 116 Q100 126 116 116" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`)}
   if(top.t==='jacket')P.push(`<path d="M60 120 Q76 114 92 116 L96 212 Q74 214 54 210Z M140 120 Q124 114 108 116 L104 212 Q126 214 146 210Z" fill="${top.c}"/><path d="M92 116 L84 138 L96 140 M108 116 L116 138 L104 140" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="2"/>`);
-  if(top.t==='hood')P.push(`<rect x="76" y="176" width="48" height="22" rx="6" fill="#000" fill-opacity=".12"/><path d="M93 122 v22 M107 122 v22" stroke="#fff" stroke-width="2.5"/>`);
+  if(top.t==='hood'&&!top.pat)P.push(`<rect x="76" y="176" width="48" height="22" rx="6" fill="#000" fill-opacity=".12"/><path d="M93 122 v22 M107 122 v22" stroke="#fff" stroke-width="2.5"/>`);
   if(top.t==='jersey')P.push(`<path d="M60 150 L140 150" stroke="#fff" stroke-width="6"/><text x="100" y="192" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="30" fill="#fff">10</text>`);
-  if(top.t==='track')P.push(`<path d="M100 118 V212" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M62 128 L54 206 M138 128 L146 206 M58 124 L45 200 M142 124 L155 200" stroke="#fff" stroke-width="3"/>`);
+  if(top.t==='track')P.push(`<path d="M100 118 V212" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M62 128 L54 206 M138 128 L146 206" stroke="#fff" stroke-width="3"/>`+gL(`<path d="M58 124 L45 200" stroke="#fff" stroke-width="3"/>`)+gR(`<path d="M142 124 L155 200" stroke="#fff" stroke-width="3"/>`));
+  if(top.t==='trui')P.push(`<rect x="56" y="198" width="88" height="10" rx="4" fill="#000" fill-opacity=".18"/><path d="M86 116 Q100 126 114 116" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="5"/>`);
+  if(top.pat&&!a.outfit.startsWith('j-')&&a.outfit==='geen'){
+    if(top.pat==='oliebol')P.push(`<ellipse cx="100" cy="186" rx="34" ry="9" fill="#fff" stroke="#c9d2dc" stroke-width="1.5"/>`+[[86,174,13],[114,174,13],[100,156,13]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#b5762c" stroke="#8a541c" stroke-width="1.2"/><circle cx="${x-4}" cy="${y-4}" r="${r*.45}" fill="#d39a52"/><circle cx="${x+5}" cy="${y+3}" r="2" fill="#5c3a12"/><circle cx="${x-6}" cy="${y+5}" r="1.6" fill="#5c3a12"/><path d="M${x-r+2} ${y-3} Q${x} ${y-r-4} ${x+r-2} ${y-3} Q${x+4} ${y-6} ${x} ${y-5} Q${x-5} ${y-7} ${x-r+2} ${y-3}Z" fill="#fff"/>`+[[-6,-9],[1,-10],[7,-8],[-9,-4],[9,-3],[3,-6]].map(([dx,dy])=>`<circle cx="${x+dx}" cy="${y+dy}" r="1.3" fill="#fff"/>`).join('')).join('')+[[72,142],[128,144],[120,134],[80,132]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff" opacity=".9"/>`).join(''));
+    if(top.pat==='vuurwerk')P.push([[78,142,'#F39200',11],[118,138,'#6FB3DF',10],[98,166,'#e8b41e',13],[126,176,'#d6336c',10],[74,182,'#2f8f5b',10],[104,196,'#c8102e',8],[132,152,'#fff',6],[66,160,'#e8b41e',6]].map(([x,y,c,r])=>[...Array(12)].map((_,k)=>{const t=k*Math.PI/6;return `<path d="M${(x+r*.3*Math.cos(t)).toFixed(1)} ${(y+r*.3*Math.sin(t)).toFixed(1)} L${(x+r*Math.cos(t)).toFixed(1)} ${(y+r*Math.sin(t)).toFixed(1)}" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><circle cx="${(x+r*1.15*Math.cos(t)).toFixed(1)}" cy="${(y+r*1.15*Math.sin(t)).toFixed(1)}" r="1" fill="${c}"/>`}).join('')+`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join('')+[[90,130],[110,150],[86,206],[120,206],[60,140],[140,190]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.1" fill="#fff"/>`).join(''));
+    if(top.pat==='2027')P.push(`<text x="100" y="178" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="27" fill="#e8b41e">2027</text>`+[[74,140],[126,142],[84,196],[118,198],[100,138]].map(([x,y])=>`<path d="M${x} ${y-4} L${x+1.2} ${y-1.2} L${x+4} ${y} L${x+1.2} ${y+1.2} L${x} ${y+4} L${x-1.2} ${y+1.2} L${x-4} ${y} L${x-1.2} ${y-1.2}Z" fill="#fff"/>`).join(''))}
+  if(top.t==='hood'&&top.logo)P.push(`<text x="100" y="186" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#7a5a00" letter-spacing="1">ALBEDA</text>`+[[76,140],[124,146],[82,192],[120,190]].map(([x,y])=>`<path d="M${x} ${y-3.5} L${x+1} ${y-1} L${x+3.5} ${y} L${x+1} ${y+1} L${x} ${y+3.5} L${x-1} ${y+1} L${x-3.5} ${y} L${x-1} ${y-1}Z" fill="#fff8d6"/>`).join(''));
   if(top.t==='blouse')P.push(`<path d="M88 116 L100 132 L112 116 L106 114 L100 124 L94 114Z" fill="#fff"/><path d="M100 132 V210" stroke="#000" stroke-opacity=".12" stroke-width="1.5"/>${[146,166,186].map(y=>`<circle cx="100" cy="${y}" r="2.2" fill="#7a8a9a"/>`).join('')}`);
   if(top.t==='tee')P.push(`<path d="M86 116 Q100 128 114 116" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="2"/>`);
   if(a.lampjes==='lampjes'){const cols=['#d62f25','#F39200','#2f8f5b','#005AA7','#e8b41e'];const W=['M50 132 Q100 158 150 136','M52 170 Q100 196 150 172','M54 208 Q100 232 146 210','M58 250 Q100 270 142 252'];let g='';W.forEach((d,wi)=>{g+=`<path d="${d}" stroke="#2f4f3a" stroke-width="2" fill="none"/>`;const m=d.match(/-?\d+/g).map(Number);for(let k=0;k<=6;k++){const t=k/6,x=(1-t)**2*m[0]+2*(1-t)*t*m[2]+t*t*m[4],y=(1-t)**2*m[1]+2*(1-t)*t*m[3]+t*t*m[5];g+=`<ellipse cx="${x.toFixed(1)}" cy="${(y+3).toFixed(1)}" rx="3" ry="4.2" fill="${cols[(k+wi)%5]}"/><circle cx="${x.toFixed(1)}" cy="${(y+3).toFixed(1)}" r="6" fill="${cols[(k+wi)%5]}" opacity=".25"/>`}});P.push(g)}
-  if(a.tas&&a.tas!=='geen'){const tc={zwart:'#26262b',bruin:'#8a5a33',blauw:'#005AA7',oranje:'#F39200'}[a.tas]||'#26262b',st=a.tas==='oranje'?'#b86600':a.tas==='blauw'?'#003f75':'#111';
+  if(a.tas&&a.tas!=='geen'){const tc={zwart:'#26262b',bruin:'#8a5a33',blauw:'#005AA7',oranje:'#F39200',designer:'#5a3b22'}[a.tas]||'#26262b',st=a.tas==='oranje'?'#b86600':a.tas==='blauw'?'#003f75':'#111';
     P.push(`<path d="M66 121 L142 206" stroke="${st}" stroke-width="7" stroke-linecap="round"/><path d="M66 121 L142 206" stroke="${tc}" stroke-width="4.5" stroke-linecap="round"/><g transform="translate(-16 -15)"><rect x="87" y="150" width="34" height="26" rx="6" fill="${tc}" stroke="${st}" stroke-width="1.5"/><path d="M87 160 h34" stroke="${st}" stroke-opacity=".5" stroke-width="1.5"/><path d="M91 155 h26" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="100" y="158" width="8" height="5" rx="1.5" fill="#d9dde3"/></g>`)}
+  if(a.tas==='designer')P.push(`<g transform="translate(-16 -15)">${[[93,154],[103,154],[113,154],[98,166],[108,166],[93,170],[113,170]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#e8b41e"/>`).join('')}<rect x="87" y="150" width="34" height="26" rx="6" fill="none" stroke="#e8b41e" stroke-width="1.5"/></g>`);
+  {const body=P.splice(0,P.length).join('');P.push(BT(body))}
+  const HS=P.length,STV=a.bouw==='stevig';
   // neck & head
-  P.push(`<rect x="90" y="96" width="20" height="24" rx="6" fill="${sk}"/>`);
-  if(a.ketting!=='geen'){const kc=a.ketting==='goud'?'#e8b41e':'#c4cbd3';P.push(`<path d="M88 118 Q100 140 112 118" fill="none" stroke="${kc}" stroke-width="3"/><circle cx="100" cy="134" r="4.5" fill="${kc}"/>`)}
-  P.push(`<circle cx="68" cy="70" r="7" fill="${sk}"/><circle cx="132" cy="70" r="7" fill="${sk}"/><ellipse cx="100" cy="66" rx="32" ry="36" fill="${sk}"/>`);
+  P.push(STV?`<rect x="86" y="94" width="28" height="26" rx="8" fill="${sk}"/>`:`<rect x="90" y="96" width="20" height="24" rx="6" fill="${sk}"/>`);
+  if(a.ketting==='goudxl')P.push(`<path d="M86 116 Q100 154 114 116" fill="none" stroke="#e8b41e" stroke-width="5"/><path d="M86 116 Q100 154 114 116" fill="none" stroke="#b8860b" stroke-width="5" stroke-dasharray="2 3" opacity=".5"/><circle cx="100" cy="150" r="10" fill="#e8b41e" stroke="#b8860b" stroke-width="2"/><text x="100" y="154.5" text-anchor="middle" font-size="12" font-weight="800" fill="#7a5a00" font-family="Montserrat,sans-serif">B</text>`);
+  else if(a.ketting!=='geen'){const kc=a.ketting==='goud'?'#e8b41e':'#c4cbd3';P.push(`<path d="M88 118 Q100 140 112 118" fill="none" stroke="${kc}" stroke-width="3"/><circle cx="100" cy="134" r="4.5" fill="${kc}"/>`)}
+  const hv=a.hoofdvorm||'ovaal',HR=({rond:[34,34],ovaal:[32,36],smal:[28,37],breed:[36,33],hoekig:[31,36]})[hv]||[32,36];if(STV){HR[1]+=1}
+  P.push(`<circle cx="${100-HR[0]-1}" cy="70" r="7" fill="${sk}"/><circle cx="${100+HR[0]+1}" cy="70" r="7" fill="${sk}"/>`+(hv==='hoekig'?`<path d="M69 46 Q69 30 86 30 L114 30 Q131 30 131 46 L131 84 Q131 102 112 102 L88 102 Q69 102 69 84Z" fill="${sk}"/>`:`<ellipse cx="100" cy="66" rx="${HR[0]}" ry="${HR[1]}" fill="${sk}"/>`));
   if(a.lichaam==='m'&&a.baard!=='geen'){const snor=`<path d="M85 80 Q92 73 100 77 Q108 73 115 80 Q108 83 100 80 Q92 83 85 80Z" fill="${hc}"/>`;
     P.push({stoppel:`<path d="M69 70 Q70 100 100 103 Q130 100 131 70 Q127 90 114 93 Q100 98 86 93 Q73 90 69 70Z M86 80 Q100 74 114 80 L114 83 Q100 78 86 83Z" fill="${hc}" opacity=".32"/>`,
       snor,sik:`<path d="M93 93 Q100 91 107 93 Q106 103 100 106 Q94 103 93 93Z" fill="${hc}"/>`,
@@ -1112,7 +1183,14 @@ function avatarSVG(a,mode){
   if(a.lichaam==='v')P.push(`<path d="M82 62 l-4 -3 M118 62 l4 -3 M83 60 l-2 -5 M117 60 l2 -5" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>`);
   P.push(`<ellipse cx="80" cy="77" rx="5" ry="3" fill="#e46f6f" opacity=".25"/><ellipse cx="120" cy="77" rx="5" ry="3" fill="#e46f6f" opacity=".25"/>`);
   const base=`M67 58 Q68 26 100 26 Q132 26 133 58 Q122 42 100 41 Q78 42 67 58Z`;
-  const hf={kort:`<path d="${base}" fill="${hc}"/>`,buzz:`<path d="M69 54 Q72 30 100 30 Q128 30 131 54 Q116 43 100 43 Q84 43 69 54Z" fill="${hc}" opacity=".8"/>`,
+  const hf=HD?'':{fade:`<path d="M69 50 Q72 24 100 24 Q128 24 131 50 Q116 38 100 38 Q84 38 69 50Z" fill="${hc}"/><path d="M67 60 Q67 48 72 44 L73 64Z M133 60 Q133 48 128 44 L127 64Z" fill="${hc}" opacity=".45"/>`,
+   dreads:`<path d="${base}" fill="${hc}"/>`+[[66,48],[72,50],[128,50],[134,48]].map(([x,y])=>`<rect x="${x-3}" y="${y}" width="6" height="${44+(x%7)}" rx="3" fill="${hc}"/>`).join('')+[78,88,98,108,118].map(x=>`<rect x="${x}" y="30" width="6" height="16" rx="3" fill="${hc}"/>`).join(''),
+   cornrows:`<path d="${base}" fill="${hc}"/><path d="M80 31 Q77 44 73 55 M90 28 Q88 42 85 51 M100 27 V43 M110 28 Q112 42 115 51 M120 31 Q123 44 127 55" stroke="#000" stroke-opacity=".32" stroke-width="2.4" fill="none"/>`,
+   staart:`<path d="${base}" fill="${hc}"/><rect x="120" y="34" width="9" height="7" rx="3" fill="#F39200" transform="rotate(30 124 37)"/>`,
+   bob:`<path d="M66 62 Q64 26 100 26 Q136 26 134 62 Q122 46 100 50 Q78 46 66 62Z" fill="${hc}"/>`,
+   knotjes:`<circle cx="75" cy="30" r="12" fill="${hc}"/><circle cx="125" cy="30" r="12" fill="${hc}"/><path d="${base}" fill="${hc}"/>`,
+   golven:`<path d="${base}" fill="${hc}"/><path d="M67 56 Q60 74 67 92 Q60 108 67 124 L74 124 Q68 108 74 92 Q68 74 74 60Z M133 56 Q140 74 133 92 Q140 108 133 124 L126 124 Q132 108 126 92 Q132 74 126 60Z" fill="${hc}"/>`,
+   kort:`<path d="${base}" fill="${hc}"/>`,buzz:`<path d="M69 54 Q72 30 100 30 Q128 30 131 54 Q116 43 100 43 Q84 43 69 54Z" fill="${hc}" opacity=".8"/>`,
    kuif:`<path d="${base}" fill="${hc}"/><path d="M80 40 Q96 6 128 30 Q112 30 98 42Z" fill="${hc}"/>`,
    krul:`<path d="${base}" fill="${hc}"/>`+[...Array(17)].map((_,j)=>{const t=Math.PI*(1.0+j*.0625);return `<circle cx="${(100+33*Math.cos(t)).toFixed(1)}" cy="${(58+30*Math.sin(t)).toFixed(1)}" r="6" fill="${hc}"/>`}).join('')+[...Array(9)].map((_,j)=>{const t=Math.PI*(1.12+j*.095);return `<circle cx="${(100+24*Math.cos(t)).toFixed(1)}" cy="${(54+22*Math.sin(t)).toFixed(1)}" r="5.5" fill="${hc}"/>`}).join(''),
    afro:[...Array(7)].map((_,j)=>`<circle cx="${72+j*9.5}" cy="${36+Math.abs(j-3)*3}" r="10" fill="${hc}"/>`).join(''),
@@ -1124,11 +1202,16 @@ function avatarSVG(a,mode){
   if(a.bril!=='geen'){const fill=a.bril==='zonne'?dk:'none';P.push(`<rect x="78" y="58" width="20" height="16" rx="5" fill="${fill}" fill-opacity=".85" stroke="${dk}" stroke-width="2.5"/><rect x="102" y="58" width="20" height="16" rx="5" fill="${fill}" fill-opacity=".85" stroke="${dk}" stroke-width="2.5"/><path d="M98 64 h4 M78 64 h-10 M122 64 h10" stroke="${dk}" stroke-width="2.5"/>`)}
   if(a.hoofd==='kerstmuts')P.push(`<path d="M66 52 Q72 14 112 10 Q140 8 152 40 L144 44 Q132 26 118 28 Q132 38 134 52 Z" fill="#c8102e"/><rect x="62" y="44" width="76" height="14" rx="7" fill="#fff"/><circle cx="150" cy="44" r="8" fill="#fff"/>`);
   if(a.hoofd==='rendier')P.push(`<path d="M68 52 Q100 18 132 52" fill="none" stroke="#6b4426" stroke-width="5"/><path d="M78 36 L70 12 M74 24 L62 20 M72 16 L78 6 M122 36 L130 12 M126 24 L138 20 M128 16 L122 6" stroke="#8a5a32" stroke-width="5" stroke-linecap="round"/><ellipse cx="70" cy="44" rx="9" ry="5" transform="rotate(-30 70 44)" fill="#8a5a32"/><ellipse cx="130" cy="44" rx="9" ry="5" transform="rotate(30 130 44)" fill="#8a5a32"/>`);
+  if(HD){const hcl={'hd-zwart':'#26262b','hd-blauw':'#005AA7','hd-beige':'#cdb79a','hd-roze':'#e7a1b5'}[a.hoofd]||'#26262b';P.push(`<path fill-rule="evenodd" d="M59 72 Q56 20 100 17 Q144 20 141 72 Q143 108 127 126 Q100 140 73 126 Q57 108 59 72Z M73 70 a27 31 0 1 0 54 0 a27 31 0 1 0 -54 0Z" fill="${hcl}"/><path d="M74 124 Q100 138 126 124 M66 96 Q72 112 82 122 M134 96 Q128 112 118 122" stroke="#000" stroke-opacity=".14" stroke-width="2" fill="none"/>`)}
+  if(a.hoofd==='kroon')P.push(`<path d="M70 38 L73 10 L86 26 L100 5 L114 26 L127 10 L130 38Z" fill="#e8b41e" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/><rect x="69" y="34" width="62" height="8" rx="3" fill="#d4a514" stroke="#b8860b" stroke-width="1.5"/><circle cx="100" cy="22" r="3.6" fill="#c8102e"/><circle cx="85" cy="31" r="2.6" fill="#2f6fd1"/><circle cx="115" cy="31" r="2.6" fill="#2f8f5b"/>`);
+  if(a.hoofd==='vwdiadeem')P.push(`<path d="M68 52 Q100 22 132 52" fill="none" stroke="#26262b" stroke-width="4"/>`+[[78,26,'#F39200'],[100,14,'#e8b41e'],[122,26,'#6FB3DF']].map(([x,y,c])=>`<path d="M${x} ${y+16} L${x} ${y+4}" stroke="#26262b" stroke-width="2"/>`+[...Array(8)].map((_,k)=>{const t=k*Math.PI/4;return `<path d="M${(x+3*Math.cos(t)).toFixed(1)} ${(y+3*Math.sin(t)).toFixed(1)} L${(x+9*Math.cos(t)).toFixed(1)} ${(y+9*Math.sin(t)).toFixed(1)}" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`}).join('')).join(''));
+  if(a.headset==='gaming')P.push(`<path d="M63 66 Q62 16 100 16 Q138 16 137 66" stroke="#26262b" stroke-width="6" fill="none"/><rect x="56" y="56" width="15" height="26" rx="6" fill="#26262b"/><rect x="129" y="56" width="15" height="26" rx="6" fill="#26262b"/><rect x="59" y="60" width="9" height="18" rx="4" fill="#F39200"/><rect x="132" y="60" width="9" height="18" rx="4" fill="#F39200"/><path d="M63 80 Q68 96 86 95" stroke="#26262b" stroke-width="3" fill="none"/><circle cx="88" cy="95" r="3.4" fill="#26262b"/>`);
   if(a.hoofd==='pet')P.push(`<path d="M66 54 Q66 20 100 20 Q134 20 134 54 Z" fill="#005AA7"/><path d="M100 52 Q142 46 156 56 Q130 60 100 58Z" fill="#00427c"/><circle cx="100" cy="21" r="3" fill="#F39200"/>`);
   if(a.hoofd==='muts')P.push(`<path d="M66 56 Q64 16 100 16 Q136 16 134 56 Z" fill="#F39200"/><rect x="64" y="46" width="72" height="12" rx="5" fill="#d27e00"/><circle cx="100" cy="14" r="8" fill="#fff"/>`);
-  if(a.horloge!=='geen'){const wc={sport:'#26262b',zilver:'#c4cbd3',goud:'#e8b41e'}[a.horloge];P.push(`<rect x="40" y="190" width="20" height="10" rx="3" fill="${wc}" transform="rotate(8 50 195)"/><circle cx="50" cy="195" r="5" fill="${a.horloge==='sport'?'#6FB3DF':'#fff'}" stroke="${wc}" stroke-width="1.5"/>`)}
+  if(STV){const h=P.splice(HS).join('');P.push(`<g transform="matrix(1.1 0 0 1.04 -10 -2.6)">${h}${STV&&a.lichaam==='m'?'':''}</g>`)}
+  if(a.horloge!=='geen'){const wc={sport:'#26262b',zilver:'#c4cbd3',goud:'#e8b41e'}[a.horloge];P.push(BT(gL(`<rect x="40" y="190" width="20" height="10" rx="3" fill="${wc}" transform="rotate(8 50 195)"/><circle cx="50" cy="195" r="5" fill="${a.horloge==='sport'?'#6FB3DF':'#fff'}" stroke="${wc}" stroke-width="1.5"/>`)))}
   const hi={pen:`<rect x="140" y="176" width="28" height="36" rx="2" fill="#fff" stroke="#c9d2dc" stroke-width="1.5" transform="rotate(8 154 194)"/><path d="M146 186 h16 M146 192 h16 M146 198 h12" stroke="#9fb7d1" stroke-width="1.5" transform="rotate(8 154 194)"/><path d="M158 216 L170 184" stroke="#005AA7" stroke-width="3.5" stroke-linecap="round"/>`,reken:`<rect x="140" y="186" width="22" height="30" rx="3" fill="#2b2f38"/><rect x="143" y="189" width="16" height="7" rx="1" fill="#bfe3c8"/>${[0,1,2].map(r=>[0,1,2].map(c2=>`<rect x="${143+c2*5.5}" y="${199+r*5}" width="4" height="3.4" rx=".8" fill="#F39200"/>`).join('')).join('')}`,mobiel:`<rect x="143" y="190" width="14" height="26" rx="3" fill="#1d1d1d"/><rect x="145" y="193" width="10" height="19" rx="1.5" fill="#6FB3DF"/>`,laptop:`<g transform="rotate(-12 160 196)"><rect x="134" y="178" width="46" height="32" rx="3" fill="#9aa3ad"/><rect x="134" y="208" width="46" height="4" rx="2" fill="#6c7680"/><circle cx="157" cy="194" r="4" fill="#dfe4ea"/></g>`}[a.hand]||'';
-  if(hi)P.push(hi+`<circle cx="150" cy="210" r="9" fill="${sk}"/>`);
+  if(hi)P.push(BT(gR(hi+`<circle cx="150" cy="210" r="9" fill="${sk}"/>`)));
   const PET={
    hond:`<g transform="translate(206 268)"><path d="M18 52 v18 M28 52 v18 M48 52 v18 M56 52 v18" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><ellipse cx="38" cy="44" rx="26" ry="15" fill="#a0703c"/><path d="M62 38 q12 -14 8 -26" stroke="#a0703c" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="12" cy="26" r="14" fill="#a0703c"/><ellipse cx="2" cy="32" rx="8" ry="6" fill="#c89a66"/><circle cx="-4" cy="30" r="3" fill="#1d2733"/><circle cx="10" cy="22" r="2.4" fill="#1d2733"/><path d="M18 16 q10 4 6 22 q-8 -4 -6 -22Z" fill="#6b4426"/><path d="M4 42 q4 4 8 0" stroke="#e46f6f" stroke-width="3" fill="none"/></g>`,
    kat:`<g transform="translate(212 280)"><path d="M14 40 v18 M22 40 v18 M40 40 v18 M48 40 v18" stroke="#6f7782" stroke-width="6" stroke-linecap="round"/><ellipse cx="32" cy="34" rx="22" ry="12" fill="#8a929b"/><path d="M52 30 q16 -4 12 -26" stroke="#8a929b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="10" cy="18" r="12" fill="#8a929b"/><path d="M0 12 l2 -14 l8 9Z M12 7 l8 -10 l2 13Z" fill="#8a929b"/><circle cx="5" cy="17" r="2.2" fill="#2f8f5b"/><circle cx="14" cy="17" r="2.2" fill="#2f8f5b"/><path d="M8 23 l2 2 l2 -2" stroke="#1d2733" stroke-width="1.4" fill="none"/><path d="M-6 22 h8 M16 22 h8" stroke="#1d2733" stroke-width=".8"/></g>`,
@@ -1138,15 +1221,20 @@ function avatarSVG(a,mode){
    das:`<g transform="translate(204 290)"><path d="M16 36 v12 M26 36 v12 M50 36 v12 M60 36 v12" stroke="#2b2b31" stroke-width="7" stroke-linecap="round"/><path d="M10 30 Q14 10 42 10 Q70 10 72 30 Q70 42 42 42 Q14 42 10 30Z" fill="#8f969e"/><path d="M70 28 q8 -2 10 4" stroke="#8f969e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-8 30 Q-6 14 10 12 Q22 12 24 24 Q22 36 8 38 Q-4 38 -8 30Z" fill="#f4f4f2"/><path d="M-6 26 Q2 14 16 14 Q20 15 22 18 Q10 18 2 30Z" fill="#1d1d1d"/><path d="M-2 34 Q8 26 22 26 L23 30 Q10 32 2 38Z" fill="#1d1d1d"/><circle cx="4" cy="24" r="2.2" fill="#fff"/><circle cx="4" cy="24" r="1.2" fill="#1d1d1d"/><ellipse cx="-8" cy="31" rx="3.4" ry="2.6" fill="#1d1d1d"/><circle cx="16" cy="12" r="3.5" fill="#f4f4f2" stroke="#1d1d1d" stroke-width="1.5"/><path d="M30 18 h30" stroke="#F39200" stroke-width="6" stroke-linecap="round"/><path d="M30 24 h30" stroke="#005AA7" stroke-width="6" stroke-linecap="round"/></g>`,
    aap:`<g transform="translate(212 262)"><path d="M48 62 q22 -2 16 -26 q-4 -10 -12 -4" stroke="#7a4b26" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="54" rx="18" ry="20" fill="#7a4b26"/><ellipse cx="30" cy="58" rx="10" ry="13" fill="#d9b38c"/><circle cx="30" cy="22" r="16" fill="#7a4b26"/><circle cx="13" cy="22" r="6" fill="#d9b38c"/><circle cx="47" cy="22" r="6" fill="#d9b38c"/><ellipse cx="30" cy="26" rx="11" ry="10" fill="#d9b38c"/><circle cx="25" cy="21" r="2.4" fill="#1d2733"/><circle cx="35" cy="21" r="2.4" fill="#1d2733"/><path d="M25 30 q5 4 10 0" stroke="#1d2733" stroke-width="1.8" fill="none"/><path d="M14 66 q-4 8 4 10 M46 66 q4 8 -4 10" stroke="#7a4b26" stroke-width="7" stroke-linecap="round" fill="none"/></g>`}[a.huisdier]||'';
   if(PET&&mode!=='head')P.push(`<g transform="translate(200 338) scale(1.3) translate(-200 -338)">${PET}</g>`);
-  const vb=mode==='torso'?'28 104 144 116':mode==='face'?'54 8 92 126':mode==='head'?'60 8 80 80':PET?'0 0 306 345':'0 0 200 345';
-  return `<svg viewBox="${vb}" role="img" aria-label="Avatar" xmlns="http://www.w3.org/2000/svg">${hairBack}${P.join('')}</svg>`;
+  const VH={step:`<g><rect x="-104" y="322" width="82" height="7" rx="3" fill="#26262b"/><circle cx="-96" cy="333" r="9" fill="#26262b"/><circle cx="-96" cy="333" r="3.5" fill="#9aa3ad"/><circle cx="-28" cy="333" r="9" fill="#26262b"/><circle cx="-28" cy="333" r="3.5" fill="#9aa3ad"/><path d="M-26 322 L-36 228" stroke="#26262b" stroke-width="6" stroke-linecap="round"/><path d="M-50 228 h28" stroke="#26262b" stroke-width="6" stroke-linecap="round"/><rect x="-80" y="314" width="30" height="8" rx="3" fill="#F39200"/><circle cx="-36" cy="240" r="3" fill="#6FB3DF"/></g>`,
+   scooter:`<g><circle cx="-100" cy="324" r="13" fill="#26262b"/><circle cx="-100" cy="324" r="5" fill="#c4cbd3"/><circle cx="-30" cy="324" r="13" fill="#26262b"/><circle cx="-30" cy="324" r="5" fill="#c4cbd3"/><path d="M-122 316 Q-124 286 -98 282 L-70 282 Q-62 298 -64 316Z" fill="#005AA7" stroke="#003f75" stroke-width="2"/><rect x="-72" y="306" width="34" height="8" rx="3" fill="#003f75"/><path d="M-44 316 L-40 254 Q-36 244 -29 246 L-24 300 Q-22 314 -30 318Z" fill="#005AA7" stroke="#003f75" stroke-width="2"/><rect x="-116" y="272" width="42" height="11" rx="5.5" fill="#26262b"/><path d="M-34 248 L-36 232 M-50 232 h30" stroke="#26262b" stroke-width="5" stroke-linecap="round"/><circle cx="-29" cy="258" r="4.5" fill="#fff6c8"/><path d="M-118 300 h48" stroke="#F39200" stroke-width="3"/></g>`,
+   fatbike:`<g transform="translate(-60 338) scale(1.22) translate(60 -338)"><circle cx="-98" cy="314" r="23" fill="#111"/><circle cx="-98" cy="314" r="13.5" fill="#fff"/><circle cx="-98" cy="314" r="12" fill="#111"/><circle cx="-98" cy="314" r="9.5" fill="#fff"/><path d="M-98 314 L-88.5 314.0" stroke="#111" stroke-width="2.6"/><path d="M-98 314 L-90.3 319.6" stroke="#111" stroke-width="2.6"/><path d="M-98 314 L-95.1 323.0" stroke="#111" stroke-width="2.6"/><path d="M-98 314 L-100.9 323.0" stroke="#111" stroke-width="2.6"/><path d="M-98 314 L-105.7 319.6" stroke="#111" stroke-width="2.6"/><path d="M-98 314 L-107.5 314.0" stroke="#111" stroke-width="2.6"/><path d="M-98 314 L-105.7 308.4" stroke="#111" stroke-width="2.6"/><path d="M-98 314 L-100.9 305.0" stroke="#111" stroke-width="2.6"/><path d="M-98 314 L-95.1 305.0" stroke="#111" stroke-width="2.6"/><path d="M-98 314 L-90.3 308.4" stroke="#111" stroke-width="2.6"/><circle cx="-98" cy="314" r="3.2" fill="#111"/><circle cx="-22" cy="314" r="23" fill="#111"/><circle cx="-22" cy="314" r="13.5" fill="#fff"/><circle cx="-22" cy="314" r="12" fill="#111"/><circle cx="-22" cy="314" r="9.5" fill="#fff"/><path d="M-22 314 L-12.5 314.0" stroke="#111" stroke-width="2.6"/><path d="M-22 314 L-14.3 319.6" stroke="#111" stroke-width="2.6"/><path d="M-22 314 L-19.1 323.0" stroke="#111" stroke-width="2.6"/><path d="M-22 314 L-24.9 323.0" stroke="#111" stroke-width="2.6"/><path d="M-22 314 L-29.7 319.6" stroke="#111" stroke-width="2.6"/><path d="M-22 314 L-31.5 314.0" stroke="#111" stroke-width="2.6"/><path d="M-22 314 L-29.7 308.4" stroke="#111" stroke-width="2.6"/><path d="M-22 314 L-24.9 305.0" stroke="#111" stroke-width="2.6"/><path d="M-22 314 L-19.1 305.0" stroke="#111" stroke-width="2.6"/><path d="M-22 314 L-14.3 308.4" stroke="#111" stroke-width="2.6"/><circle cx="-22" cy="314" r="3.2" fill="#111"/><path d="M-98 314 L-70 300 L-62 308" stroke="#111" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-104 286 Q-104 280 -98 280 L-56 280 L-48 288 L-40 270 L-34 272 L-46 300 Q-50 306 -58 306 L-74 306 Q-80 306 -82 300 L-90 290 L-100 290 Q-104 290 -104 286Z" fill="#111"/><rect x="-77" y="288" width="24" height="10" rx="3" fill="#2b2b31"/><path d="M-74 293 h18" stroke="#6b6f76" stroke-width="2"/><path d="M-116 276 Q-118 268 -110 267 L-62 267 Q-56 267 -56 273 Q-56 279 -62 279 L-112 279 Q-116 279 -116 276Z" fill="#111"/><path d="M-112 270 h50" stroke="#4a4d55" stroke-width="1.5"/><path d="M-114 283 Q-112 290 -98 291" stroke="#111" stroke-width="4" fill="none"/><path d="M-36 270 L-22 314" stroke="#111" stroke-width="6" stroke-linecap="round"/><path d="M-37 272 L-44 238 M-52 236 Q-44 232 -38 236 L-30 240" stroke="#111" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="-33" cy="258" r="6" fill="#111"/><circle cx="-31" cy="258" r="3" fill="#e9eef3"/><circle cx="-62" cy="308" r="6" fill="#111"/><circle cx="-62" cy="308" r="2.5" fill="#6b6f76"/><path d="M-62 308 L-54 318 M-58 318 h8" stroke="#111" stroke-width="3" stroke-linecap="round"/></g>`}[a.voertuig]||'';
+  if(mode==='veh')return `<svg>${VH}</svg>`;
+  if(VH&&mode!=='head'&&mode!=='face'&&mode!=='torso')P.unshift(VH);
+  const vb=mode==='feet'?'44 288 112 56':mode==='torso'?'28 104 144 116':mode==='face'?'54 8 92 126':mode==='head'?'60 8 80 80':(VH?(PET?'-142 0 448 345':'-142 0 342 345'):PET?'0 0 306 345':'0 0 200 345');
+  return `<svg viewBox="${vb}" role="img" aria-label="Avatar" xmlns="http://www.w3.org/2000/svg">${a.bouw==='stevig'&&hairBack?`<g transform="matrix(1.1 0 0 1.04 -10 -2.6)">${hairBack}</g>`:hairBack}${P.join('')}</svg>`;
 }
 
 /* ---------- webshop ---------- */
 let shopCat='haar',shopMsg='',bonArm=false;
 function totalProof(){let n=0;for(const [d] of DOMS)for(const l of [2,3,4])if(cfg(l,d))n+=proofCount(l,d);return n}
 const BONGRENS=500;
-function spentTotal(){let t=0;const o=owned();o.forEach(key=>{const [k,id]=key.split(':');const it=item(k,id);if(it)t+=it.p});t+=(store.get('bonnen',[])||[]).filter(b=>b.kosten).reduce((x,b)=>x+b.kosten,0);return t}
+function spentTotal(){let t=0;const o=owned(),bt=store.get('betaald',{})||{};o.forEach(key=>{const [k,id]=key.split(':');const it=item(k,id);if(it)t+=(key in bt?bt[key]:it.p)});t+=(store.get('bonnen',[])||[]).filter(b=>b.kosten).reduce((x,b)=>x+b.kosten,0);return t}
 const TITELS=[['g1','Reken er maar niet op','g'],['g2','Kan je rekenen?','g'],['g3','Komma-kampioen','g'],['g4','Telt voor twee','g'],['g5','Hier valt mee te rekenen','g'],['g6','Rekent op niemand','g'],
  ['z1','Leipe rekenaar','z'],['z2','Reken maar van YES!','z'],['z3','Breukenbreker','z'],['z4','Deelmeester','z'],['z5','Afrondingsartiest','z'],['z6','Keer op keer goed','z'],
  ['l1','Procentenprofessor','l'],['l2','Rekenlegende','l'],['l3','Ongeëvenaard ≠','l'],['l4','100% Rekenwonder','l']].map(([id,n,r])=>({id,n,r}));
@@ -1210,42 +1298,155 @@ function renderBon(w){
   $('#wsitems').querySelectorAll('.bon button[data-j]').forEach(bt=>bt.onclick=()=>{const l=store.get('bonnen',[]);l[+bt.dataset.j].used=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'long'});store.set('bonnen',l);renderShop()});
 }
 function chooseBody(){const m=$('#bodyc');m.querySelector('.bopts').innerHTML=['v','m'].map(g=>{const a={...getAv(),lichaam:g};if(g==='v'&&!store.get('avatar',null))a.haar='lang';return `<button class="bopt" data-g="${g}"><span>${avatarSVG(a)}</span><b>${g==='v'?'Vrouwelijk':'Mannelijk'}</b></button>`}).join('');m.hidden=false;m.querySelectorAll('.bopt').forEach(b=>b.onclick=()=>{const av=getAv();av.lichaam=b.dataset.g;if(b.dataset.g==='v'&&!store.get('avatar',null))av.haar='lang';store.set('avatar',av);store.set('lichaam-gekozen',true);m.hidden=true;paintWallet(false);renderShop()});m.querySelector('.bopt').focus()}
+const TABS=[['uiterlijk','Uiterlijk',['lichaam','bouw','huid','hoofdvorm','gezicht','haar','haarkleur','baard','makeup']],['kleding','Kleding',['top','broek','schoen','gala','school']],['extra',"Extra's",['sieraden','hoofd','tattoo','spullen','dieren','feest','dans']],['speciaal','Speciaal',['toppers','mystery','beloning']]];
+const CATNAAM={spullen:'Schoolbenodigdheden',broek:'Broek en rok'};
+const DANS={zwaai:{ms:260,f:[{r:-150},{r:-120}]},robot:{ms:330,f:[{l:90},{l:90,r:-90},{r:-90},{}]},shuffle:{ms:220,f:[{x:-7,y:-4,l:22,r:-22},{x:7,l:-10,r:10}]},pomp:{ms:260,f:[{l:165,r:-165,y:-6},{l:115,r:-115}]},wiebel:{ms:300,f:[{rot:-8,l:60,r:-20},{rot:8,l:20,r:-60}]},floss:{ms:220,f:[{l:-28,r:-28,x:6},{l:28,r:28,x:-6}]},sprong:{ms:230,f:[{l:20,r:-20},{y:-30,l:165,r:-165},{y:-12,l:150,r:-150},{l:20,r:-20}]},tijdbom:{ms:500,tr:80,f:[...Array(13)].map((_,k)=>{const g=Math.round(164-164*k/12);return {l:g,r:-g,rot:k===12?0:k%2?.8:-.8}}).concat([{},{}])}};
+function playDance(el,a,id,dur){const D=DANS[id];if(!D||!el)return ()=>{};el.innerHTML='<div class="dz"></div>';const dz=el.firstChild;
+  const st=f=>{dz.innerHTML=avatarSVG({...a,_pose:f});dz.style.transition=`transform ${D.tr||D.ms}ms ease`;dz.style.transform=`translate(${f.x||0}px,${f.y||0}px) rotate(${f.rot||0}deg)`};
+  if(reduceMotion()){st(D.f[0]);return ()=>{el.innerHTML=avatarSVG(a)}}
+  let k=0;st(D.f[0]);const iv=setInterval(()=>{if(!el.isConnected||el.offsetParent===null){stop();return}k++;st(D.f[k%D.f.length])},D.ms);let done=false;const stop=()=>{if(done)return;done=true;clearInterval(iv);clearTimeout(tt);el.innerHTML=avatarSVG(a)};const tt=dur?setTimeout(stop,dur):0;return stop}
+const hashStr=t=>{let h=5381;for(const c of t)h=((h*33)^c.charCodeAt(0))>>>0;return h};
+function deals(){const d=new Date(),mk=d.getFullYear()+'-'+(d.getMonth()+1);let x=hashStr('aanbieding'+mk)||1;const rnd=()=>{x=(Math.imul(x,1103515245)+12345)>>>0;return x/4294967296};
+  const pool=[];for(const c of CAT){if(['mystery','beloning','lichaam','bouw','hoofdvorm','huid','gezicht'].includes(c.k))continue;for(const it of c.items)if(it.p>=30&&!it.v&&!it.m)pool.push({K:it.k||c.k,cat:c.k,it})}
+  const out=[],used=new Set();let g=0;while(out.length<3&&g++<800){const e=pool[Math.floor(rnd()*pool.length)],pc=[10,15,20,25,30,40][Math.floor(rnd()*6)],key=e.K+':'+e.it.id;if(used.has(key)||used.has(e.cat)||(e.it.p*(100-pc))%100)continue;used.add(key);used.add(e.cat);out.push({...e,pc,np:e.it.p*(100-pc)/100,key})}
+  return {mk,list:out}}
+function dealState(){const D=deals();let st=store.get('deals',{})||{};if(st.mk!==D.mk)st={mk:D.mk,tries:{},done:{}};return [D,st]}
+function dealFor(K,id){const [D,st]=dealState();const e=D.list.find(x=>x.key===K+':'+id);if(!e||st.done[e.key]||(st.tries[e.key]||0)>=2)return null;return e}
+let pas=null,dealOpen='',shopDance=null;
+function buyItem(K,it,price){if(wallet()<price)return false;const before=spentTotal();store.set('munten',wallet()-price);const s=owned();s.add(K+':'+it.id);store.set('bezit',[...s]);const bt=store.get('betaald',{})||{};bt[K+':'+it.id]=price;store.set('betaald',bt);
+  if(store.get('spaardoel','')===K+':'+it.id)store.set('spaardoel','');if(pas&&pas.K===K&&pas.id===it.id)pas=null;
+  const av=fitAv(getAv(),K,it.id);store.set('avatar',av);
+  shopMsg=`Je hebt <b>${it.n}</b> gekocht voor ${price} munten.`+(Math.floor(spentTotal()/BONGRENS)>Math.floor(before/BONGRENS)&&(store.get('bonnen',[])||[]).length<DOMS.length?' <b>Je hebt een nieuwe bon ontgrendeld!</b> Kijk bij Speciaal, Beloningen.':'');paintWallet(false);return true}
+function fitAv(a,K,id){const b={...a,[K]:id};if(['top','broek','schoen'].includes(K))b.outfit='geen';if(K==='haar'&&String(b.hoofd).startsWith('hd-'))b.hoofd='geen';return b}
+function pvMode(K){return K==='schoen'?'feet':K==='baard'?'face':['sleeve','armtat','pols','top'].includes(K)?'torso':['gezicht','haar','haarkleur','hoofd','bril','oorbel','headset','hoofdvorm'].includes(K)?'head':''}
 function renderShop(){
+  if(shopDance){shopDance();shopDance=null}
   const a0=getAv();if((shopCat==='makeup'&&a0.lichaam!=='v')||(shopCat==='baard'&&a0.lichaam!=='m'))shopCat='haar';
-  const a=a0,o=owned(),c=CAT.find(x=>x.k===shopCat),w=wallet();
-  $('#wsava').innerHTML=avatarSVG(a);$('#wsbal').textContent=fN(w);
+  const a=a0,o=owned(),c=CAT.find(x=>x.k===shopCat),w=wallet(),vis=x=>(!x.v||a.lichaam==='v')&&(!x.m||a.lichaam==='m');
+  // avatar + paskamer
+  const pa=pas?fitAv(a,pas.K,pas.id):a,pit=pas?item(pas.K,pas.id):null;
+  if(pas&&pas.K==='dans')shopDance=playDance($('#wsava'),a,pas.id,0);else $('#wsava').innerHTML=avatarSVG(pa);
+  $('#wsbal').textContent=fN(w);
+  const pz=$('#wspas');if(pit){const own=isOwned(pas.K,pit,o),dl=dealFor(pas.K,pas.id);pz.hidden=false;pz.innerHTML=`<b>Paskamer</b><br>Je past nu: <b>${pit.n}</b><div class="row">${own?`<button class="btn sm" id="pasd">Dragen</button>`:dl?`<button class="btn sm buy" id="pasb">Naar de aanbieding</button>`:w>=pit.p?`<button class="btn sm buy" id="pasb">Kopen voor ${pit.p}</button>`:`<span class="tag">Nog ${pit.p-w} munten</span>`}<button class="btn alt sm" id="pasx">Stop met passen</button></div>`;
+    $('#pasx').onclick=()=>{pas=null;renderShop()};const pd=$('#pasd');if(pd)pd.onclick=()=>{const av=fitAv(getAv(),pas.K,pas.id);store.set('avatar',av);shopMsg=`Je draagt nu <b>${pit.n}</b>.`;pas=null;renderShop()};
+    const pb=$('#pasb');if(pb)pb.onclick=()=>{if(dl){shopCat=CAT.find(x=>x.items.includes(pit)).k;dealOpen=pas.K+':'+pas.id;renderShop();return}if(buyItem(pas.K,pit,pit.p))renderShop()}}else pz.hidden=true;
+  // spaardoel
+  const gz=$('#wsgoal'),gk=store.get('spaardoel','');if(gk){const [gK,gid]=gk.split(':'),git=item(gK,gid);if(!git||o.has(gk)){store.set('spaardoel','');gz.hidden=true}else{const pr=Math.min(100,Math.round(w/git.p*100));gz.hidden=false;gz.innerHTML=`<b>Mijn spaardoel:</b> ${git.n}<div class="pbar"><i style="width:${pr}%"></i></div>${w>=git.p?'<b>Je hebt genoeg munten!</b>':`Nog <b>${git.p-w}</b> munten sparen (${pr}%).`}<div class="row">${w>=git.p?`<button class="btn sm buy" id="goalb">Kopen voor ${git.p}</button>`:''}<button class="btn alt sm" id="goalx">Doel weghalen</button></div>`;
+    $('#goalx').onclick=()=>{store.set('spaardoel','');renderShop()};const gb=$('#goalb');if(gb)gb.onclick=()=>{if(buyItem(gK,git,git.p))renderShop()}}}else gz.hidden=true;
   $('#wsmsg').innerHTML=shopMsg;$('#wsmsg').hidden=!shopMsg;
-  $('#wscat').innerHTML=CAT.filter(x=>(!x.v||a.lichaam==='v')&&(!x.m||a.lichaam==='m')).map(x=>`<button class="pill${['school','spullen','feest','dieren'].includes(x.k)?' spec':x.k==='beloning'||x.k==='mystery'?' spec gold':''}" data-k="${x.k}" aria-pressed="${x.k===shopCat}">${x.k==='spullen'?'Schoolbenodigdheden':x.n}</button>`).join('');
-  $('#wscat').querySelectorAll('button').forEach(b=>b.onclick=()=>{shopCat=b.dataset.k;shopMsg='';renderShop()});
+  // tabs
+  const tab=(TABS.find(t=>t[2].includes(shopCat))||TABS[0]);
+  $('#wstabs').innerHTML=TABS.map(t=>`<button role="tab" class="${t[0]==='speciaal'?'gold':''}" aria-selected="${t===tab}" data-t="${t[0]}">${t[1]}</button>`).join('');
+  $('#wstabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=TABS.find(x=>x[0]===b.dataset.t);shopCat=t[2].find(k=>{const cc=CAT.find(x=>x.k===k);return cc&&vis(cc)});shopMsg='';dealOpen='';renderShop()});
+  $('#wscat').innerHTML=tab[2].map(k=>CAT.find(x=>x.k===k)).filter(x=>x&&vis(x)).map(x=>`<button class="pill${['school','spullen','feest','dieren','dans'].includes(x.k)?' spec':['beloning','mystery','toppers'].includes(x.k)?' spec gold':''}" data-k="${x.k}" aria-pressed="${x.k===shopCat}">${CATNAAM[x.k]||x.n}</button>`).join('');
+  $('#wscat').querySelectorAll('button').forEach(b=>b.onclick=()=>{shopCat=b.dataset.k;shopMsg='';dealOpen='';renderShop()});
+  // aanbiedingen
+  const [D,dst]=dealState(),act=D.list.filter(e=>!o.has(e.key)&&dealFor(e.K,e.it.id));const dz=$('#wsdeals');
+  if(act.length&&!['mystery','beloning'].includes(shopCat)){dz.hidden=false;dz.innerHTML=`<b class="dh">Aanbieding van de maand</b><div class="dl">${act.map(e=>`<button data-c="${e.cat}" data-key="${e.key}">${e.it.n} <span>−${e.pc}%</span></button>`).join('')}</div><span class="note">Reken zelf de nieuwe prijs uit. Klopt je antwoord, dan krijg je de korting.</span>`;
+    dz.querySelectorAll('button').forEach(b=>b.onclick=()=>{shopCat=b.dataset.c;dealOpen=b.dataset.key;shopMsg='';renderShop()})}else dz.hidden=true;
   if(shopCat==='beloning'){renderBon(w);return}
   if(shopCat==='mystery'){renderMB(w);return}
-  $('#wsitems').innerHTML=c.items.filter(it=>(!it.v||a.lichaam==='v')&&(!it.m||a.lichaam==='m')).map(it=>{const K=it.k||c.k,own=isOwned(K,it,o),on=a[K]===it.id,can=w>=it.p;
-    const pv={...a,[K]:it.id};if(it.id==='kerst')it.n=a.lichaam==='v'?'Kerstvrouwenpak':'Kerstmannenpak';const sw=c.k==='huid'?`<span class="sw" style="background:${it.c}"></span>`:c.k==='haarkleur'?`<span class="sw" style="background:${HC[it.id]}"></span>`:'';
-    const rm=on&&!['lichaam','huid','gezicht'].includes(K)&&it.id!==DEF[K];const offl=['haar','haarkleur'].includes(K)?'Weg doen':'Uit doen';const btn=rm?`<span class="wact"><span class="tag on">Draag je</span><button class="btn sm off" data-a="off" data-k="${K}" aria-label="${it.n} ${offl.toLowerCase()}">${offl}</button></span>`:on?`<span class="tag on">Draag je</span>`:own?`<button class="btn sm" data-a="dress" data-id="${it.id}" data-k="${K}">Dragen</button>`:can?`<button class="btn sm buy" data-a="buy" data-id="${it.id}" data-k="${K}">Kopen</button>`:`<span class="tag">Nog ${it.p-w} munten</span>`;
-    return `<div class="wit${on?' on':''}"><div class="wpv">${c.k==='baard'?avatarSVG(pv,'face'):c.k==='tattoo'?avatarSVG(pv,'torso'):['gezicht','haar','haarkleur','hoofd'].includes(c.k)||['bril','oorbel'].includes(K)?avatarSVG(pv,'head'):avatarSVG(pv)}</div><b>${sw}${it.n}</b>${it.d?`<span class="wpr">${it.d}</span>`:''}<span class="wpr">${own?'In bezit':it.p===0?'Gratis':COIN(16)+' '+it.p}</span>${btn}</div>`}).join('');
-  $('#wsitems').querySelectorAll('button').forEach(b=>b.onclick=()=>{const K=b.dataset.k,av=getAv();
-    if(b.dataset.a==='off'){const was=item(K,av[K]);av[K]=DEF[K];store.set('avatar',av);const nu=DEF[K]!=='geen'?item(K,DEF[K]):null;shopMsg=`Je hebt <b>${was?was.n:'dit item'}</b> ${['haar','haarkleur'].includes(K)?'weg gedaan':'uit gedaan'}.`+(nu?` Je hebt nu weer: ${nu.n}.`:'')+' Je kunt het altijd weer dragen.';renderShop();return}
+  const goal=store.get('spaardoel','');
+  $('#wsitems').innerHTML=c.items.filter(vis).map(it=>{const K=it.k||c.k,key=K+':'+it.id,own=isOwned(K,it,o),on=a[K]===it.id,dl=!own?dealFor(K,it.id):null,can=w>=(dl?dl.np:it.p);
+    const pv=fitAv(a,K,it.id);if(it.id==='kerst')it.n=a.lichaam==='v'?'Kerstvrouwenpak':'Kerstmannenpak';const sw=c.k==='huid'?`<span class="sw" style="background:${it.c}"></span>`:c.k==='haarkleur'?`<span class="sw" style="background:${HC[it.id]}"></span>`:'';
+    const rm=on&&!['lichaam','huid','gezicht','bouw','hoofdvorm'].includes(K)&&it.id!==DEF[K];const offl=['haar','haarkleur'].includes(K)?'Weg doen':'Uit doen';
+    let btn=rm?`<span class="wact"><span class="tag on">Draag je</span><button class="btn sm off" data-a="off" data-k="${K}" aria-label="${it.n} ${offl.toLowerCase()}">${offl}</button></span>`:on?`<span class="tag on">Draag je</span>`:own?`<button class="btn sm" data-a="dress" data-id="${it.id}" data-k="${K}">${K==='dans'?'Kiezen':'Dragen'}</button>`:dl?`<button class="btn sm buy" data-a="deal" data-id="${it.id}" data-k="${K}">Kopen met korting</button>`:can?`<button class="btn sm buy" data-a="buy" data-id="${it.id}" data-k="${K}">Kopen</button>`:`<span class="tag">Nog ${it.p-w} munten</span>`;
+    if(dl&&dealOpen===key){const tr=(dst.tries||{})[key]||0;btn=`<div class="dealq"><p>Oude prijs: <b>${it.p}</b> munten. Korting: <b>${dl.pc}%</b>.<br>Wat is de nieuwe prijs?</p><div class="inrow"><input id="dealin" inputmode="numeric" autocomplete="off" aria-label="Nieuwe prijs in munten"> munten</div><div class="row"><button class="btn sm buy" data-a="dealok" data-id="${it.id}" data-k="${K}">Betaal</button><button class="btn alt sm" data-a="dealx" data-k="${K}">Annuleer</button></div>${tr?`<p class="note" style="margin-top:6px"><b>Tip:</b> reken eerst ${dl.pc}% van ${it.p} uit. Haal dat daarna van ${it.p} af. Je hebt nog 1 poging.</p>`:'<p class="note" style="margin-top:6px">Je hebt 2 pogingen.</p>'}</div>`}
+    const sec=[];if(!on&&K!=='lichaam')sec.push(`<button data-a="try" data-id="${it.id}" data-k="${K}">${K==='dans'?'Bekijk dans':'Passen'}</button>`);if(!own)sec.push(`<button data-a="goal" data-id="${it.id}" data-k="${K}" aria-pressed="${goal===key}">${goal===key?'★ Mijn spaardoel':'☆ Spaardoel'}</button>`);
+    const pm=pvMode(K),pvs=K==='dans'?avatarSVG({...a,_pose:DANS[it.id].f[0]}):avatarSVG(pv,pm||undefined);
+    return `<div class="wit${on?' on':''}"><div class="wpv">${pvs}</div><b>${sw}${it.n}${dl?`<span class="dtag">−${dl.pc}%</span>`:''}</b>${it.d?`<span class="wpr">${it.d}</span>`:''}<span class="wpr">${own?'In bezit':it.p===0?'Gratis':COIN(16)+' '+it.p+(dl?' <b style="color:#c8102e">aanbieding</b>':'')}</span>${btn}${sec.length?`<div class="wsec">${sec.join('')}</div>`:''}</div>`}).join('');
+  const di=$('#dealin');if(di){di.focus();di.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#wsitems [data-a=dealok]').click()}}}
+  $('#wsitems').querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const K=b.dataset.k,av=getAv(),A=b.dataset.a;
+    if(A==='off'){const was=item(K,av[K]);av[K]=DEF[K];store.set('avatar',av);const nu=DEF[K]!=='geen'?item(K,DEF[K]):null;shopMsg=`Je hebt <b>${was?was.n:'dit item'}</b> ${['haar','haarkleur'].includes(K)?'weg gedaan':'uit gedaan'}.`+(nu?` Je hebt nu weer: ${nu.n}.`:'')+' Je kunt het altijd weer dragen.';renderShop();return}
     const it=item(K,b.dataset.id);
-    if(b.dataset.a==='buy'){if(wallet()<it.p)return;store.set('munten',wallet()-it.p);const s=owned();s.add(K+':'+it.id);store.set('bezit',[...s]);const before=spentTotal()-it.p;shopMsg=`Je hebt <b>${it.n}</b> gekocht voor ${it.p} munten.`+(Math.floor(spentTotal()/BONGRENS)>Math.floor(before/BONGRENS)&&(store.get('bonnen',[])||[]).length<DOMS.length?' <b>Je hebt een nieuwe bon ontgrendeld!</b> Kijk bij Beloningen.':'')}
-    else shopMsg='';
-    av[K]=it.id;store.set('avatar',av);paintWallet(false);renderShop()});
+    if(A==='try'){pas={K,id:it.id};shopMsg='';renderShop();if(innerWidth<900)$('#wsava').scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'});return}
+    if(A==='goal'){store.set('spaardoel',store.get('spaardoel','')===K+':'+it.id?'':K+':'+it.id);renderShop();return}
+    if(A==='deal'){dealOpen=K+':'+it.id;shopMsg='';renderShop();return}
+    if(A==='dealx'){dealOpen='';renderShop();return}
+    if(A==='dealok'){const dl=dealFor(K,it.id);if(!dl)return;const v=num($('#dealin').value||'');if(isNaN(v)){$('#dealin').focus();return}
+      const [,st]=dealState();if(Math.abs(v-dl.np)<1e-9){if(wallet()<dl.np){shopMsg=`Goed uitgerekend! De nieuwe prijs is ${dl.np} munten. Je hebt nog niet genoeg munten. Kom terug als je ${dl.np-wallet()} munten meer hebt.`;dealOpen='';renderShop();return}
+        st.done[dl.key]=true;store.set('deals',st);dealOpen='';buyItem(K,it,dl.np);shopMsg=`Goed gerekend! ${dl.pc}% van ${it.p} is ${it.p-dl.np}. Je betaalt ${dl.np} in plaats van ${it.p} munten. `+shopMsg;renderShop();return}
+      st.tries[dl.key]=(st.tries[dl.key]||0)+1;store.set('deals',st);
+      if(st.tries[dl.key]>=2){dealOpen='';shopMsg=`Helaas, dat klopt niet. De aanbieding voor <b>${it.n}</b> is voor jou verlopen. Je kunt het nog wel kopen voor de volle prijs.`}else shopMsg='Dat klopt nog niet. Lees de tip en probeer het nog één keer.';renderShop();return}
+    if(A==='buy'){if(buyItem(K,it,it.p))renderShop();return}
+    shopMsg='';store.set('avatar',fitAv(av,K,it.id));if(pas&&pas.K===K)pas=null;paintWallet(false);renderShop()});
 }
+
+/* ---------- avatar op een vervoersmiddel ---------- */
+function legKleur(a){const o=a.outfit;if(o==='pak'||o==='polo'&&false)return '#1b2a4a';if(o==='pak')return '#1b2a4a';if(o==='smoking')return '#15151a';if(o==='kerst')return a.lichaam==='v'?item('huid',a.huid).c:'#c8102e';if(String(o).startsWith('j-'))return item('huid',a.huid).c;const b=item('broek',a.broek);return b&&b.c||'#3c5a85'}
+function rideSVG(a){const V=a.voertuig,inner=x=>x.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+  const L={step:{T:40,s:.8,tx:23,ty:52,stand:true,pose:{l:6,r:0}},scooter:{T:20,s:.8,tx:35,ty:73,pose:{l:28,r:0},hip:[104,262],knee:[74,268],foot:[66,302]},fatbike:{T:10,s:.8,tx:21,ty:62,pose:{l:26,r:0},hip:[90,251],knee:[60,262],foot:[70,300]}}[V];
+  if(!L)return avatarSVG(a);
+  const veh=inner(avatarSVG({...DEF,voertuig:V},'veh'));
+  const av=inner(avatarSVG({...a,voertuig:'geen',huisdier:'geen',_pose:L.pose}));
+  const clip=L.stand?'':`<clipPath id="rclip"><rect x="-20" y="-20" width="260" height="${236+20}"/></clipPath>`;
+  const body=`<g transform="translate(${L.tx} ${L.ty}) scale(${L.s})">${clip}<g ${L.stand?'':'clip-path="url(#rclip)"'}>${av}</g></g>`;
+  const lc=legKleur(a),sh=(item('schoen',a.schoen)||{}).c||'#f7f7f5';
+  const legs=L.stand?'':`<path d="M${L.hip[0]} ${L.hip[1]} L${L.knee[0]} ${L.knee[1]} L${L.foot[0]} ${L.foot[1]}" stroke="${lc}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M${L.hip[0]+12} ${L.hip[1]+2} L${L.knee[0]+12} ${L.knee[1]+3}" stroke="${lc}" stroke-width="15" stroke-linecap="round" fill="none" opacity=".85"/><ellipse cx="${L.foot[0]-5}" cy="${L.foot[1]+6}" rx="12" ry="6" fill="${sh}" stroke="#1d2733" stroke-opacity=".3"/>`;
+  const V2=`<g transform="matrix(-1 0 0 1 ${L.T} 0)">${veh}</g>`;
+  return `<svg viewBox="-6 40 236 305" role="img" aria-label="Avatar op ${V==='step'?'een elektrische step':V==='scooter'?'een scooter':'een fatbike'}" xmlns="http://www.w3.org/2000/svg">${V2}${legs}${body}</svg>`}
 
 /* ---------- wandelende avatar met weetjes ---------- */
 const WEETJES=["je tijdens je toetsen en je examen een rekenkaart mag gebruiken?", "je je rekenmachine bij alle vragen mag gebruiken?", "je ook punten scoort met je berekening, bij toetsen en op je examen?", "je eerst kunt schatten? Dan zie je snel of je antwoord kan kloppen.", "het slim is om je berekening op te schrijven? Dan vind je een fout sneller terug.", "je de rekenmachine op deze website altijd rechtsboven kunt openen?", "vaak kort oefenen beter werkt dan één keer heel lang?", "procent \"per honderd\" betekent?", "10% hetzelfde is als delen door 10?", "25% precies een kwart is?", "je bij 50% korting de helft betaalt?", "twee keer 10% korting geen 20% is, maar 19%?", "de btw in Nederland meestal 21% is, en 9% voor eten?", "je bijna elke verhoudingssom kunt oplossen met een verhoudingstabel?", "schaal 1 : 100 betekent dat 1 cm op de tekening 1 meter in het echt is?", "je nooit door 0 kunt delen?", "0,5 uur 30 minuten is, en niet 50?", "1 liter precies past in een bak van 10 bij 10 bij 10 cm?", "een deur ongeveer 2 meter hoog is? Handig om mee te schatten.", "je over 1 kilometer lopen ongeveer 12 minuten doet?", "een A4'tje 21 bij 29,7 cm is?", "een jaar 52 weken heeft, plus één of twee dagen?", "je bij geld afrondt op 2 cijfers achter de komma, oftewel op centen?", "Nederland in 1820 een van de eerste landen was waar de meter en de kilo verplicht werden? Het idee kwam uit Frankrijk."];
 let wq=[],wt=null;
 function nextWeetje(){if(!wq.length)wq=shuf(WEETJES);return wq.pop()}
-function walkerBusy(){const ae=document.activeElement;return view==='R'||!$('#proof').hidden||!$('#bodyc').hidden||(ae&&ae.matches&&ae.matches('.ex input,.ex select'))||document.hidden}
+function walkerBusy(){const ae=document.activeElement;return feestOpen||view==='R'||!$('#proof').hidden||!$('#toets').hidden||!$('#bodyc').hidden||(ae&&ae.matches&&ae.matches('.ex input,.ex select'))||document.hidden}
 function walk(){
   const w=$('#walker');if(!w.hidden)return;if(walkerBusy())return;
-  $('#wfig').innerHTML=avatarSVG(getAv());$('#wtxt').textContent=' '+nextWeetje();
-  w.hidden=false;w.className='walker in';
-  clearTimeout(wt);wt=setTimeout(()=>{w.className='walker talk'},1600);
+  const av0=getAv(),rides=av0.voertuig&&av0.voertuig!=='geen';$('#wfig').innerHTML=rides?rideSVG(av0):avatarSVG(av0);$('#wtxt').textContent=' '+nextWeetje();
+  w.hidden=false;w.className='walker in'+(rides?' ride':'');
+  clearTimeout(wt);wt=setTimeout(()=>{const av=getAv(),rd=av.voertuig&&av.voertuig!=='geen';w.className='walker talk'+(rd?' ride':'');if(!rd&&av.dans&&av.dans!=='geen')playDance($('#wfig'),av,av.dans,Math.min(8000,Math.max(3600,(DANS[av.dans]||{f:[]}).f.length*(DANS[av.dans]||{ms:0}).ms)))},1600);
   setTimeout(()=>leave(),1600+8000);
 }
-function leave(){const w=$('#walker');if(w.hidden)return;w.className='walker out';setTimeout(()=>{w.hidden=true;w.className='walker'},1600)}
+/* ---------- feest bij een behaald doel ---------- */
+const GEBRUIK=[
+ [/btw/,'Dat heb je nodig bij elke kassabon en factuur.'],
+ [/per maand|per jaar/,'Handig als je abonnementen of contracten vergelijkt.'],
+ [/daalt|omlaag|omhoog/,'Handig als je ziet hoe iets verandert, zoals het aantal bezoekers.'],
+ [/wisselkoers|valuta|buitenlandse/,'Handig op vakantie, als je met een andere munt betaalt.'],
+ [/korting|aanbieding|halve prijs|halen 3/,'Handig in de uitverkoop, of als je een reis met korting boekt.'],
+ [/recept/,'Handig in de keuken, als je voor een grotere groep kookt.'],
+ [/foto|standpunt|aanzicht/,'Handig als je een plek moet herkennen, bijvoorbeeld als reisleider.'],
+ [/schaal|kaart|plattegrond|route|windrichting|bouwtekening/,'Handig als je met een kaart de weg zoekt op reis.'],
+ [/snelheid|km\/u|per seconde|sneller|rit|reistijd|even snel/,'Handig als je uitrekent hoe lang een busreis of fietstocht duurt.'],
+ [/bus|rooster|schema|plannen|velden/,'Handig als je een uitje, reis of evenement plant.'],
+ [/kloktijd|hoe laat|minuten|kalender|datum|dagen|tijdsduur|hoe lang|tijd /,'Handig bij het plannen van een reis of een werkrooster.'],
+ [/oppervlakte|vloer|tuin|omtrek|hek|materiaal/,'Handig als je een ruimte inricht of een evenement opbouwt.'],
+ [/inhoud|m³|liter|bak|doos|dozen|cilinder|pan|passen|zakken/,'Handig als je moet weten hoeveel ergens in past.'],
+ [/gb|mb/,'Handig als je wilt weten hoeveel er op je telefoon past.'],
+ [/grafiek|tabel|diagram|infographic|conclusie|staaf|staven|lijn|gemiddelde|plaatjes|tekst|bon|etiket|advertentie/,'Handig als je cijfers leest in een rapport, folder of nieuwsbericht.'],
+ [/formule|tarief/,'Zo reken je snel een prijs of tarief uit, net als op je werk.'],
+ [/verpakking|pakken|afronden/,'Handig als je inkopen doet voor een groep.'],
+ [/procent|percentage|%|"1 op de 5"/,'Procenten zie je overal: bij korting, rente en uitslagen.'],
+ [/verhouding/,'Handig als je iets eerlijk verdeelt of groter maakt.'],
+ [/breuk|deel/,'Handig als je iets eerlijk wilt verdelen.'],
+ [/prijs|bedrag|kost|duurder/,'Zo weet je precies wat je moet betalen.'],
+ [/stappen/,'Een grote som in kleine stapjes maken: dat is echt rekenen!'],
+ [/maat|maten|schatten|eenheden|omrekenen|afstand|lengte|gewicht/,'Handig als je maten moet omrekenen, ook op reis.'],
+ [/op de 5|totaal/,'Handig als je vanuit een deel het hele aantal wilt weten, zoals bij een enquête.'],
+ [/product|het meeste/,'Handig als je etiketten vergelijkt in de winkel.'],
+ [/verschil|bij of af/,'Handig als je wilt weten hoeveel er nog bij of af moet, zoals bij een voorraad.'],
+ [/optellen|groep/,'Handig als je met een groep op reis gaat en alles bij elkaar optelt.']];
+const gebruikVoor=t=>{const x=String(t).toLowerCase();for(const [r,z] of GEBRUIK)if(r.test(x))return z;return 'Dat ga je vaak nodig hebben, op je werk en daarbuiten.'};
+const JUICH=['Top!','Knap gedaan!','Yes!','Super!','Wauw!','Goed bezig!'];
+let feestQ=[],feestOpen=false;
+function feest(f){feestQ.push(f);if(!feestOpen)feestVolgende()}
+function feestVolgende(){const f=feestQ.shift();if(!f){feestOpen=false;return}feestOpen=true;
+  const w=$('#walker');if(w&&!w.hidden){w.hidden=true;w.className='walker'}
+  const ov=document.createElement('div');ov.className='mbov feestov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','fkop');
+  const conf=[...Array(40)].map((_,k)=>`<i style="--x:${(Math.cos(k*.157)*(160+(k%6)*40)).toFixed(0)}px;--y:${(Math.sin(k*.157)*(150+(k%5)*36)-60).toFixed(0)}px;--r:${k*53}deg;background:${['#F39200','#005AA7','#6FB3DF','#e8b41e','#c8102e','#2f8f5b'][k%6]};animation-delay:${(k%4)*.08}s"></i>`).join('');
+  ov.innerHTML=`<div class="fstage"><div class="mbconf">${conf}</div><div class="fava" id="fava"></div><div class="fwin"><p class="mbkop" id="fkop"></p><p class="ftit"></p><p class="fmsg"></p><p class="fsub"></p><button class="btn buy" id="fok">Verder</button></div></div>`;
+  ov.querySelector('#fkop').textContent=f.kop;ov.querySelector('.ftit').textContent=f.tit;ov.querySelector('.fmsg').textContent=f.msg||'';ov.querySelector('.fsub').textContent=f.sub||'';if(!f.sub)ov.querySelector('.fsub').remove();
+  document.body.appendChild(ov);const prev=document.activeElement;const av=getAv(),da=av.dans&&av.dans!=='geen'?av.dans:'sprong';
+  const stop=playDance(ov.querySelector('#fava'),{...av,voertuig:'geen'},da,0);
+  const close=()=>{stop();ov.remove();document.removeEventListener('keydown',esc);if(prev&&prev.focus)prev.focus();setTimeout(feestVolgende,250)};const esc=e=>{if(e.key==='Escape')close()};
+  document.addEventListener('keydown',esc);ov.querySelector('#fok').onclick=close;requestAnimationFrame(()=>{ov.classList.add('in','burst');ov.querySelector('#fok').focus()})}
+function feestDoel(i){const g=cfg().goals[i],dn=(DOMS.find(d=>d[0]===dom)||[])[1]||'';
+  feest({kop:'Leerdoel bewezen!',tit:pick(JUICH),msg:`Jij kunt nu ${String(g[1]).replace(/\.$/,'')}!`,sub:gebruikVoor(g[1])+` (+${R_BEWIJS} munten)`});
+  const pr=getProof(lvl,dom);if(pr.length&&pr.every(Boolean))feest({kop:'Feest!',tit:`Domein ${dn} af!`,msg:`Je hebt alle ${pr.length} leerdoelen van ${dn} bewezen. Wat knap!`,sub:'Maak de oefentoets om te zien of je klaar bent voor de echte toets.'})}
+function leave(){const w=$('#walker');if(w.hidden)return;w.className='walker out'+(w.classList.contains('ride')?' ride':'');setTimeout(()=>{w.hidden=true;w.className='walker'},1600)}
 $('#wx').onclick=leave;
-setInterval(walk,30000);
+setInterval(walk,120000);
 
 {const hsh=t=>{let h=5381;for(const c of t)h=((h*33)^c.charCodeAt(0))>>>0;return h};
  $('#dgo').onclick=()=>{const v=$('#dcode').value.trim();if(hsh(v)===1382347486){store.set('munten',wallet()+200);paintWallet(true);$('#dmsg').textContent='Er zijn 200 munten toegevoegd.';$('#dcode').value=''}else $('#dmsg').textContent='Deze code klopt niet.'}}
@@ -1266,17 +1467,17 @@ const TOPH=new Set([970388881,970398296,970399511,970407229,970507876,970572629,
    if(m){const key=m[1]+m[2],code=`${m[1]}-C${m[2]}-${m[3]}`,u=store.get('cp-gebruikt',{})||{};
      if(!CPH[key]||!CPH[key].includes(hsh(code)))return say(bad);
      if(u[key])return say(`Je hebt voor ${CPN[m[1]]}, checkpoint ${m[2]}, al munten gekregen. Elke checkpoint telt één keer.`);
-     u[key]=dat();store.set('cp-gebruikt',u);return give(100,`Goed gedaan met ${CPN[m[1]]}, checkpoint ${m[2]}.`)}
+     u[key]=dat();store.set('cp-gebruikt',u);feest({kop:'Checkpoint gehaald!',tit:pick(JUICH),msg:`Je hebt checkpoint ${m[2]} van ${CPN[m[1]]} gehaald.`,sub:'+100 munten. Op naar de volgende!'});return give(100,`Goed gedaan met ${CPN[m[1]]}, checkpoint ${m[2]}.`)}
    m=c.match(/^([A-Z]{2})ET([A-Z0-9]{5})$/);
    if(m){const key=m[1]+'ET',code=`${m[1]}-ET-${m[2]}`,u=store.get('cp-gebruikt',{})||{};
      if(!ETH[m[1]]||!ETH[m[1]].includes(hsh(code)))return say(bad);
      if(u[key])return say(`Je hebt voor de eindtoets ${CPN[m[1]]} al munten gekregen. Elke eindtoets telt één keer.`);
-     u[key]=dat();store.set('cp-gebruikt',u);return give(200,`Gefeliciteerd met je voldoende voor de eindtoets ${CPN[m[1]]}!`)}
+     u[key]=dat();store.set('cp-gebruikt',u);feest({kop:'Eindtoets voldoende!',tit:'Gefeliciteerd!',msg:`Je hebt een voldoende voor de eindtoets ${CPN[m[1]]}.`,sub:'+200 munten. Daar mag je trots op zijn!'});return give(200,`Gefeliciteerd met je voldoende voor de eindtoets ${CPN[m[1]]}!`)}
    m=c.match(/^TOP([A-Z0-9]{5})$/);
    if(m){const hc=hsh(`TOP-${m[1]}`),t=store.get('top-gebruikt',{})||{};
      if(!TOPH.has(hc))return say(bad);
      if(t[hc])return say('Deze pluim-code heb je al gebruikt. Elke code telt één keer.');
-     t[hc]=dat();store.set('top-gebruikt',t);return give(50,'Een pluim van je docent. Goed bezig!')}
+     t[hc]=dat();store.set('top-gebruikt',t);feest({kop:'Een pluim!',tit:'Goed bezig!',msg:'Je docent geeft je een pluim.',sub:'+50 munten. Ga zo door!'});return give(50,'Een pluim van je docent. Goed bezig!')}
    if(/^(XP[A-Z0-9]{7}|BD[A-Z0-9]{7,9})$/.test(c))return say('Dit is de code van je <b>bon voor 1 punt extra</b>. Die vul je hier niet in. Laat je bon zien aan je docent. Je vindt hem in de webshop bij Beloningen.');
    say(bad)};
  $('#cpin').onkeydown=e=>{if(e.key==='Enter')$('#cpgo').click()};list();}
@@ -1288,12 +1489,65 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#proof').hidden
 function paintSt(){
   const C=view==='L'?cfg():null;if(!C)return;
   const GL=C.goals,pr=getProof(lvl,dom),np=pr.filter(Boolean).length;
-  GL.forEach((g,i)=>{const el=$('#g'+i);if(!el)return;el.classList.toggle('s3',st[i]===3);el.classList.toggle('pv',!!pr[i]);el.querySelectorAll('.st button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===st[i]))});
+  GL.forEach((g,i)=>{const el=$('#g'+i);if(!el)return;{const b=$('#rk'+i),n=reeks[`${dom}${lvl}-${i}`]||0;if(b){if(pr[i]){b.hidden=false;b.className='rkb ok';b.innerHTML='✓ Bewezen'}else if(st[i]===3){b.hidden=false;b.className='rkb';b.innerHTML=`${dots(n)} <b>${n}/${REEKS}</b> goed op rij`}else b.hidden=true}}el.classList.toggle('s3',st[i]===3);el.classList.toggle('pv',!!pr[i]);el.querySelectorAll('.st button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===st[i]))});
   const c=[0,0,0,0];st.forEach(s=>c[s]++);
   $('#lp').innerHTML=COIN(44)+' '+fN(earned(lvl,dom));$('#lf').style.width=(np/GL.length*100)+'%';
   $('#lc').textContent=`${np} van de ${GL.length} leerdoelen bewezen · ${c[3]} op Ik kan het! · munten verdiend in dit domein`;
+  {const lg=(store.get('toets-log',{})||{})[dom+lvl];$('#ttbest').textContent=lg?`Beste score: ${lg.best}%`:`${TOETS.n} vragen over alle leerdoelen van dit domein.`}
   $('#lmsg').textContent=np===0?'Bewijs je leerdoelen en verdien munten':np<GL.length/2?'Goed bezig, verdien nog meer munten!':np<GL.length?'Bijna alles bewezen!':'Alles bewezen. Klaar voor de toets!';
 }
+/* ---------- oefentoets ---------- */
+const TOETS={n:12,grens:55,munten:25};let tt=null,ttIv=null;
+function ttClose(){clearInterval(ttIv);tt=null;$('#toets').hidden=true;paintSt();const b=$('#ttb');if(b)b.focus()}
+function ttStart(){const C=cfg(),G=C.goals.length,shuf2=x=>{const y=[...x];for(let k=y.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[y[k],y[j]]=[y[j],y[k]]}return y};
+  let seq=[];while(seq.length<TOETS.n)seq=seq.concat(shuf2([...Array(G).keys()]));seq=seq.slice(0,TOETS.n);
+  tt={qs:seq.map(gi=>({gi,p:genFor(gi),ok:null})),k:0,t0:Date.now()};clearInterval(ttIv);ttIv=setInterval(()=>{const c=$('#ttclk');if(c)c.textContent=ttTijd()},1000);ttQ()}
+const ttTijd=()=>{const s=Math.floor((Date.now()-tt.t0)/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function ttIntro(){const C=cfg(),n=DOMS.find(d=>d[0]===dom)[1];$('#ttin').innerHTML=`<p class="eye">Oefentoets · Rekenen niveau ${lvl}</p><h2 id="tth"><b>Oefentoets</b> ${n}</h2>
+  <div class="kort"><b>Zo werkt het</b><ul><li>Je krijgt ${TOETS.n} vragen over alle leerdoelen van dit domein.</li><li>Je mag je rekenmachine gebruiken.</li><li>Er zijn geen tips. Je ziet pas aan het eind hoe je het hebt gedaan.</li><li>Een voldoende is ${TOETS.grens}% of meer. Dan krijg je ${TOETS.munten} munten (1 keer per dag).</li><li>Er is geen tijdslimiet. Een klokje laat zien hoe lang je bezig bent.</li></ul></div>
+  <div class="row" style="margin-top:14px"><button class="btn buy" id="ttgo">Start de toets</button><button class="btn alt" id="ttx">Terug</button></div>`;
+  $('#ttgo').onclick=ttStart;$('#ttx').onclick=ttClose;$('#toets').hidden=false;$('#ttgo').focus()}
+function ttQ(){const q=tt.qs[tt.k],p=q.p;
+  $('#ttin').innerHTML=`<div class="tthead"><p class="eye" style="margin:0">Vraag ${tt.k+1} van ${TOETS.n}</p><span class="ttclock" aria-label="Tijd">⏱ <span id="ttclk">${ttTijd()}</span></span></div><div class="pbar" style="margin:8px 0"><i style="width:${tt.k/TOETS.n*100}%"></i></div>
+   <div class="exq">${p.q}</div><div class="exa">${inputHTML(p,'tq')}<p class="note" id="ttmsg" style="min-height:1.2em"></p>
+   <div class="row" style="margin-top:8px"><button class="btn sm" id="ttnx">${tt.k===TOETS.n-1?'Inleveren':'Volgende vraag'}</button><button class="btn alt sm" id="ttsk">Sla over</button><button class="btn alt sm" id="ttst">Stop de toets</button></div></div>`;
+  $('#ttin').querySelectorAll('.chs button').forEach(b=>b.onclick=()=>{$('#ttin').querySelectorAll('.chs button').forEach(x=>x.setAttribute('aria-pressed',x===b));p.pick=b.dataset.c});
+  const nx=(skip)=>{if(!skip){const g=grade(p,'tq');if(g.empty){$('#ttmsg').textContent='Vul eerst een antwoord in, of klik op Sla over.';return}q.ok=g.ok}else q.ok=false;
+    if(tt.k<TOETS.n-1){tt.k++;ttQ()}else ttEnd()};
+  $('#ttnx').onclick=()=>nx(false);$('#ttsk').onclick=()=>nx(true);
+  let stopArm=false;$('#ttst').onclick=e=>{if(!stopArm){stopArm=true;e.currentTarget.textContent='Zeker weten? Klik nog een keer';return}ttClose()};
+  $('#ttin').querySelectorAll('input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nx(false)}});
+  const f=$('#ttin').querySelector('input,.chs button');if(f)f.focus()}
+function ttEnd(){clearInterval(ttIv);const C=cfg(),goed=tt.qs.filter(q=>q.ok).length,pc=Math.round(goed/TOETS.n*100),vold=pc>=TOETS.grens,tijd=ttTijd(),key=dom+lvl;
+  const log=store.get('toets-log',{})||{},L=log[key]||{best:0};L.best=Math.max(L.best||0,pc);L.last=pc;L.date=vandaag();let mun='';
+  if(vold&&L.paid!==vandaag()){L.paid=vandaag();store.set('munten',wallet()+TOETS.munten);store.set(`${dom}${lvl}-munten`,earned(lvl,dom)+TOETS.munten);paintWallet(true);mun=`<p class="earn">${COIN(22)}<b>+${TOETS.munten} munten</b><span>Voor je voldoende.</span></p>`}
+  if(vold){const dn=(DOMS.find(d=>d[0]===dom)||[])[1]||'';setTimeout(()=>feest({kop:'Oefentoets voldoende!',tit:`${pc}% goed`,msg:`Je hebt een voldoende voor de oefentoets ${dn}.`,sub:pc>=80?'Dat is een heel goede score. Je bent klaar voor de echte toets!':'Oefen nog even met de leerdoelen die minder goed gingen. Dan ben je helemaal klaar.'}),700)}
+  else if(vold)mun='<p class="note">Je hebt vandaag al munten gekregen voor deze oefentoets.</p>';
+  log[key]=L;store.set('toets-log',log);
+  const per=C.goals.map((g,gi)=>{const qs=tt.qs.filter(q=>q.gi===gi);return {g,n:qs.length,ok:qs.filter(q=>q.ok).length}}).filter(x=>x.n);
+  const oefen=per.filter(x=>x.ok<x.n);
+  $('#ttin').innerHTML=`<p class="eye">Oefentoets · uitslag</p><h2 id="tth"><b>${vold?'Voldoende!':'Nog niet voldoende'}</b></h2>
+   <div class="row" style="align-items:center;gap:18px"><span class="ttscore">${pc}%</span><span>${goed} van de ${TOETS.n} vragen goed<br><span class="note">Tijd: ${tijd} · Beste score: ${L.best}%</span></span></div>${mun}
+   <div class="kort" style="margin-top:12px"><b>${oefen.length?'Oefen nog met deze leerdoelen':'Alle leerdoelen gingen goed!'}</b>${oefen.length?`<ul>${oefen.map(x=>`<li>Ik kan ${x.g[1]} (${x.ok} van ${x.n} goed)</li>`).join('')}</ul>`:'<p>Je bent klaar voor de echte toets.</p>'}</div>
+   <details class="ovd"><summary>Per leerdoel bekijken</summary><table class="ovt ttres"><tbody>${per.map(x=>`<tr><td>Ik kan ${x.g[1]}</td><td class="${x.ok===x.n?'ok':'nok'}">${x.ok} van ${x.n}</td></tr>`).join('')}</tbody></table></details>
+   <div class="row" style="margin-top:14px"><button class="btn buy" id="ttag">Nog een keer</button><button class="btn alt" id="ttx">Sluiten</button></div>`;
+  $('#ttag').onclick=ttStart;$('#ttx').onclick=ttClose;$('#ttx').focus()}
+$('#ttb').onclick=ttIntro;
+
+/* ---------- voortgang bewaren ---------- */
+const VGVAST=['avatar','betaald','bezit','bon-extra','bonnen','cp-gebruikt','deals','les','lichaam-gekozen','mb-gekocht','munten','pct4-naam','raadsel-fout','raadsel-gezien','raadsel-opgelost','resume','spaardoel','tips-munten','titel-aan','titels','top-gebruikt','farm','toets-log','reeks'];
+const vgMijn=k=>VGVAST.includes(k)||/^[a-z]+[234]-(status|munten|bewijs)$/.test(k);
+const vgSleutels=()=>{const r=[];for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(key&&key.startsWith(SP)&&vgMijn(key.slice(SP.length)))r.push(key.slice(SP.length))}return r};
+function vgMaak(){const o={};try{vgSleutels().forEach(k=>{o[k]=localStorage.getItem(SP+k)})}catch(e){}
+  const js=JSON.stringify(o);return 'RMB1-'+btoa(unescape(encodeURIComponent(js)))+'-'+hashStr(js+'|bdonk').toString(36)}
+function vgLees(code){const m=String(code).replace(/\s+/g,'').match(/^RMB1-([A-Za-z0-9+/=]+)-([a-z0-9]+)$/);if(!m)return null;try{const js=decodeURIComponent(escape(atob(m[1])));if(hashStr(js+'|bdonk').toString(36)!==m[2])return null;const o=JSON.parse(js);return o&&typeof o==='object'?o:null}catch(e){return null}}
+{$('#vgmk').onclick=()=>{$('#vgcode').value=vgMaak();$('#vgout').hidden=false;$('#vgmsg').textContent='';$('#vgcode').select()};
+ $('#vgcp').onclick=async()=>{const t=$('#vgcode');try{await navigator.clipboard.writeText(t.value);$('#vgmsg').textContent='Gekopieerd!'}catch(e){t.select();try{document.execCommand('copy');$('#vgmsg').textContent='Gekopieerd!'}catch(e2){$('#vgmsg').textContent='Selecteer de code en kopieer hem met Ctrl+C.'}}};
+ let arm=false;$('#vgzet').onclick=()=>{const o=vgLees($('#vgin').value),res=$('#vgres');if(!o){arm=false;res.innerHTML='<b class="f">Deze code klopt niet.</b> Kopieer de hele code, van RMB1 tot het einde.';return}
+   if(!arm){arm=true;$('#vgzet').textContent='Ja, vervang mijn voortgang';res.innerHTML=`De code is goed. Let op: je voortgang op deze laptop wordt vervangen door de voortgang uit de code (${fN(+JSON.parse(o.munten||'0')||0)} munten). Klik nog een keer om dit te doen.`;return}
+   try{vgSleutels().forEach(k=>localStorage.removeItem(SP+k));for(const k in o)if(vgMijn(k))localStorage.setItem(SP+k,o[k])}catch(e){}
+   res.innerHTML='<b>Gelukt!</b> Je voortgang is teruggezet. De pagina wordt opnieuw geladen.';setTimeout(()=>location.reload(),1200)}}
+
 /* ---------- vragenbank: extra vraagtypen per vaardigheid ---------- */
 const pp=(t,q)=>`<p>${t}</p><p>${q}</p>`;
 const PCT=L=>L===2?pick([10,20,25,50]):L===3?pick([5,15,20,30,35,40,45,60,75]):R(3,97);
@@ -1418,23 +1672,27 @@ function makeTips(p){
   return out;
 }
 const TIPPRIJS=2;
-function newEx(i){
-  const p=genFor(i),ex=$('#ex'+i);cur[i]=p;let inp;
-  if(p.type==='frac')inp=`<label for="in${i}">Jouw antwoord (breuk)</label><div class="frin"><input id="in${i}" inputmode="numeric" autocomplete="off" aria-label="Teller"><span></span><input id="in${i}b" inputmode="numeric" autocomplete="off" aria-label="Noemer"></div>`;
-  else if(p.type==='ratio')inp=`<label for="in${i}">Jouw antwoord</label><div class="inrow"><input class="sm" id="in${i}" inputmode="numeric" autocomplete="off" aria-label="Eerste getal">${p.sep||'op'}<input class="sm" id="in${i}b" inputmode="numeric" autocomplete="off" aria-label="Tweede getal"></div>`;
-  else if(p.type==='time')inp=`<label for="in${i}">Jouw antwoord</label><div class="inrow"><input class="sm" id="in${i}" inputmode="numeric" autocomplete="off" aria-label="Uren">u en<input class="sm" id="in${i}b" inputmode="numeric" autocomplete="off" aria-label="Minuten">min</div>`;
-  else if(p.type==='date')inp=`<label for="in${i}">Jouw antwoord</label><div class="inrow"><input class="sm" id="in${i}" inputmode="numeric" autocomplete="off" aria-label="Dag"><select id="in${i}b" aria-label="Maand" class="msel"><option value="">maand</option>${MND.map((m,k)=>`<option value="${k}">${m}</option>`).join('')}</select></div>`;
-  else if(p.type==='clock')inp=`<label for="in${i}">Jouw antwoord</label><div class="inrow"><input class="sm" id="in${i}" inputmode="numeric" autocomplete="off" aria-label="Uur">:<input class="sm" id="in${i}b" inputmode="numeric" autocomplete="off" aria-label="Minuten">uur</div>`;
+function inputHTML(p,id){let inp;
+  if(p.type==='frac')inp=`<label for="${id}">Jouw antwoord (breuk)</label><div class="frin"><input id="${id}" inputmode="numeric" autocomplete="off" aria-label="Teller"><span></span><input id="${id}b" inputmode="numeric" autocomplete="off" aria-label="Noemer"></div>`;
+  else if(p.type==='ratio')inp=`<label for="${id}">Jouw antwoord</label><div class="inrow"><input class="sm" id="${id}" inputmode="numeric" autocomplete="off" aria-label="Eerste getal">${p.sep||'op'}<input class="sm" id="${id}b" inputmode="numeric" autocomplete="off" aria-label="Tweede getal"></div>`;
+  else if(p.type==='time')inp=`<label for="${id}">Jouw antwoord</label><div class="inrow"><input class="sm" id="${id}" inputmode="numeric" autocomplete="off" aria-label="Uren">u en<input class="sm" id="${id}b" inputmode="numeric" autocomplete="off" aria-label="Minuten">min</div>`;
+  else if(p.type==='date')inp=`<label for="${id}">Jouw antwoord</label><div class="inrow"><input class="sm" id="${id}" inputmode="numeric" autocomplete="off" aria-label="Dag"><select id="${id}b" aria-label="Maand" class="msel"><option value="">maand</option>${MND.map((m,k)=>`<option value="${k}">${m}</option>`).join('')}</select></div>`;
+  else if(p.type==='clock')inp=`<label for="${id}">Jouw antwoord</label><div class="inrow"><input class="sm" id="${id}" inputmode="numeric" autocomplete="off" aria-label="Uur">:<input class="sm" id="${id}b" inputmode="numeric" autocomplete="off" aria-label="Minuten">uur</div>`;
   else if(p.type==='choice')inp=`<label>Kies je antwoord</label><div class="row chs">${p.opts.map(o=>`<button class="pill" data-c="${o}" aria-pressed="false">${o}</button>`).join('')}</div>`;
-  else{const pre=p.pre||(p.u==='€'?'€':''),post=p.u==='€'?'':p.u;inp=`<label for="in${i}">Jouw antwoord</label><div class="inrow">${pre}<input id="in${i}" inputmode="decimal" autocomplete="off">${post}</div>`}
-  ex.innerHTML=`<div class="exq">${p.q}</div><div class="exa">${inp}
-  <div class="row" style="margin-top:12px"><button class="btn sm" data-a="chk">Controleer</button><button class="btn alt sm" data-a="uit">Tip · ${TIPPRIJS} munten</button><button class="btn alt sm" data-a="new">Nieuwe opgave</button></div>
+  else{const pre=p.pre||(p.u==='€'?'€':''),post=p.u==='€'?'':p.u;inp=`<label for="${id}">Jouw antwoord</label><div class="inrow">${pre}<input id="${id}" inputmode="decimal" autocomplete="off">${post}</div>`}
+  return inp}
+function newEx(i){
+  const p=genFor(i),ex=$('#ex'+i);cur[i]=p;const inp=inputHTML(p,'in'+i);
+  const rk0=`${dom}${lvl}-${i}`,bw=st[i]===3&&!getProof(lvl,dom)[i];
+  ex.innerHTML=`${bw?`<p class="rkb" style="margin:0 0 10px;grid-column:1/-1;justify-self:start">${dots(reeks[rk0]||0)} <b>Bewijs: ${reeks[rk0]||0}/${REEKS}</b> goed op rij. Maak ${REEKS} vragen achter elkaar goed.</p>`:''}<div class="exq">${p.q}</div><div class="exa">${inp}
+  <div class="row" style="margin-top:12px"><button class="btn sm" data-a="chk">Controleer</button><button class="btn alt sm" data-a="uit">Tip · gratis</button><button class="btn alt sm" data-a="new">Nieuwe opgave</button></div>
   <div class="exf fb" hidden></div><ol class="steps tips" hidden>${makeTips(p).map(x=>`<li hidden>${x}</li>`).join('')}</ol></div>`;
   ex.querySelectorAll('.chs button').forEach(b=>b.onclick=()=>{ex.querySelectorAll('.chs button').forEach(x=>x.setAttribute('aria-pressed',x===b));p.pick=b.dataset.c});
   ex.querySelector('[data-a=chk]').onclick=()=>check(i);
   ex.querySelector('[data-a=uit]').onclick=e=>{const bt=e.currentTarget,o=ex.querySelector('.steps'),li=[...o.children],nx=li.find(x=>x.hidden);if(!nx)return;const fb=ex.querySelector('.exf');
-    if(wallet()<TIPPRIJS){fb.hidden=false;fb.innerHTML=`<strong class="f">Niet genoeg munten</strong><p>Een tip kost ${TIPPRIJS} munten. Je hebt er ${fN(wallet())}. Probeer het eerst zelf, of verdien munten met een andere oefening.</p>`;return}
-    store.set('munten',wallet()-TIPPRIJS);store.set('tips-munten',(+store.get('tips-munten',0)||0)+TIPPRIJS);paintWallet(true);
+    const kost=li.some(x=>!x.hidden)?TIPPRIJS:0;
+    if(kost&&wallet()<TIPPRIJS){fb.hidden=false;fb.innerHTML=`<strong class="f">Niet genoeg munten</strong><p>Een tip kost ${TIPPRIJS} munten. Je hebt er ${fN(wallet())}. Probeer het eerst zelf, of verdien munten met een andere oefening.</p>`;return}
+    if(kost){store.set('munten',wallet()-kost);store.set('tips-munten',(+store.get('tips-munten',0)||0)+kost);paintWallet(true)}
     o.hidden=false;nx.hidden=false;const shown=li.filter(x=>!x.hidden).length;bt.textContent=shown<li.length?`Nog een tip (${shown}/${li.length}) · ${TIPPRIJS} munten`:'Alle tips gezien';if(shown>=li.length)bt.disabled=true};
   ex.querySelector('[data-a=new]').onclick=()=>{newEx(i);const f=ex.querySelector('input,.chs button');if(f)f.focus()};
   ex.querySelectorAll('input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check(i)}});
@@ -1442,7 +1700,7 @@ function newEx(i){
 const num=raw=>parseFloat(raw.replace(/[€%\s]/g,'').replace(/[a-z]+/gi,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));
 function check(i){
   const p=cur[i],ex=$('#ex'+i),fb=ex.querySelector('.exf');fb.hidden=false;
-  const say=(c,t,m)=>{const x=c==='g'?reward(i,p):'';fb.innerHTML=`<strong class="${c}">${t}</strong><p>${m}</p>${x}`};
+  const say=(c,t,m)=>{let x=c==='g'?reward(i,p):'';const rk=`${dom}${lvl}-${i}`;if(c!=='g'&&st[i]===3&&!getProof(lvl,dom)[i]&&reeks[rk]){reeks[rk]=0;saveReeks();paintSt();x=`<p class="note" style="margin-top:8px">Je reeks begint opnieuw. Maak ${REEKS} vragen achter elkaar goed om het leerdoel te bewijzen.</p>`}fb.innerHTML=`<strong class="${c}">${t}</strong><p>${m}</p>${x}`};
   const goed=st[i]===3?'':'Kun je dit? Zet dit leerdoel op <b>Ik kan het!</b> en verdien 10 munten.';
   if(p.type==='choice'){if(!p.pick){say('f','Kies eerst een antwoord','');return}
     return p.pick===p.ans?say('g','Goed!',`${p.ans} is het juiste antwoord. ${goed}`):say('f','Nog niet goed','Reken bij elke keuze uit wat je per stuk, per dag of per maand betaalt, of koop een tip.')}
@@ -1477,8 +1735,22 @@ function check(i){
   const unit=p.u==='€'?eu(p.ans):p.u==='%'?fN(p.ans,p.dec)+'%':fN(p.ans,p.dec)+' '+p.u;
   if(Math.abs(v-p.ans)<=(p.tol||1e-6))say('g','Goed!',`Het antwoord is ${unit}. ${goed}`);
   else if(Math.abs(v-p.ans)<=Math.max(10**-p.dec*1.01,Math.abs(p.ans)*.01))say('m','Bijna!',lvl===2?'Bijna goed! Kijk nog eens naar je som.':lvl===3?'Je bent er bijna. Kijk nog eens naar het afronden. Of kijk naar een tussenstap.':'Je zit er heel dicht bij. Controleer het afronden of een tussenstap.');
-  else say('f','Nog niet goed','Probeer het nog een keer. Of koop een tip.');
+  else say('f','Nog niet goed',typFout(p,v)||'Probeer het nog een keer. Of vraag een tip.');
 }
+function grade(p,id){const v1=$('#'+id),v2=$('#'+id+'b'),A=p.ans,t=p.type,r=x=>({ok:x,empty:false}),E={ok:false,empty:true};
+  if(t==='choice')return p.pick?r(p.pick===A):E;
+  if(t==='date'){const d=num(v1.value),m=v2.value;return isNaN(d)||m===''?E:r(d===A[0]&&+m===A[1])}
+  if(['ratio','frac','clock','time'].includes(t)){const a=num(v1.value),b=num(v2.value);
+    if(t==='time'){if(v1.value.trim()===''&&v2.value.trim()==='')return E;return r(Math.abs((a||0)*60+(b||0)-A)<=(p.tol||0))}
+    if(isNaN(a)||isNaN(b))return E;if(t==='clock')return r(a*60+b===A);return r(a===A[0]&&b===A[1])}
+  const raw=v1.value.trim(),v=num(raw);if(raw===''||isNaN(v))return E;return r(Math.abs(v-A)<=(p.tol||1e-6))}
+function typFout(p,v){const a=p.ans,eq=(x,y)=>Math.abs(x-y)<=Math.max(1e-6,Math.abs(y)*1e-6);if(!a||!isFinite(v))return '';
+  const qn=[...String(p.q).replace(/<[^>]+>/g,' ').matchAll(/\d[\d.]*(,\d+)?/g)].map(m=>num(m[0])).filter(x=>isFinite(x));
+  if(eq(v,-a))return 'Je antwoord heeft het verkeerde teken. Kijk of het meer of minder wordt.';
+  if(qn.some(n=>eq(v,n)))return 'Dit getal staat al in de vraag. Je moet er nog iets mee uitrekenen.';
+  for(const [f,w] of [[10,'10'],[100,'100'],[1000,'1000']]){if(eq(v,a*f))return `Je antwoord is ${w} keer te groot. Kijk goed waar de komma staat, of welke eenheid de vraag vraagt.`+(p.u==='%'&&f===100?' Let op: 0,25 is 25%.':'');if(eq(v,a/f))return `Je antwoord is ${w} keer te klein. Kijk goed waar de komma staat, of welke eenheid de vraag vraagt.`+(p.u==='%'&&f===100?' Let op: 25% schrijf je als 25, niet als 0,25.':'')}
+  for(const n of qn){if(n===0)continue;if(eq(v,n-a)&&!eq(n,a))return `Je hebt het verschil met ${fN(n,2).replace(/,00$/,'')} uitgerekend. Lees nog eens goed: wat wordt er precies gevraagd?`;if(eq(v,n+a))return `Je hebt er te veel bij opgeteld. Lees nog eens goed wat er gevraagd wordt.`}
+  return ''}
 function lvlPct(l){const ds=DOMS.filter(([d])=>cfg(l,d));let tot=0,sc=0;ds.forEach(([d])=>{const s=getSt(l,d);tot+=s.length;s.forEach(x=>sc+=x===3?1:x===2?.5:0)});return tot?Math.round(sc/tot*100):0}
 let ovLvl=null;
 function renderOv(){
@@ -1521,14 +1793,14 @@ function route(){
   else if(!m){view='start';lastLd='#start'}
   else{lvl=+m[1];lastLd='#'+h;if(m[2]){store.set('resume','#'+h);const nd=m[2];view='L';dom=nd;renderGoals()}else{view='D';dom=null}}
   $('#pS').hidden=view!=='start';$('#pD').hidden=view!=='D';$('#pL').hidden=view!=='L';$('#pR').hidden=view!=='R';$('#pO').hidden=view!=='O';$('#pW').hidden=view!=='W';
+  if(!$('#toets').hidden&&(view!=='L'||location.hash.split('-')[0]!==`#n${lvl}`||!location.hash.endsWith(dom)))ttClose();
   const back=$('#tB');back.hidden=!(view==='D'||view==='L');
-  if(view==='D'){back.href='#start';back.textContent='← Niveaus'}
-  if(view==='L'){back.href=`#n${lvl}`;back.textContent='← Domeinen'}
+  if(view==='D'){back.href='#start';$('#tBl').textContent='Niveaus'}
+  if(view==='L'){back.href=`#n${lvl}`;$('#tBl').textContent='Domeinen'}
   $('#tL').href=(view==='R'||view==='O'||view==='W')?lastLd:'#start';
   ['#tL','#tR','#tO','#tW'].forEach(x=>$(x).removeAttribute('aria-current'));
   (view==='R'?$('#tR'):view==='O'?$('#tO'):view==='W'?$('#tW'):$('#tL')).setAttribute('aria-current','page');
   $('#kick').textContent=view==='W'?'Albeda · Rekenen · Webshop':view==='O'?'Albeda · Rekenen · Mijn overzicht':view==='R'?'Albeda · Rekenen · Rekenraadsels':view==='start'?'Albeda · Rekenen':view==='D'?`Albeda · Rekenen · Niveau ${lvl}`:`Albeda · Rekenen · Niveau ${lvl} · ${DN[dom]}`;
-  $('#pg').textContent=`Pagina ${({start:1,D:2,L:3,R:4,O:5,W:6})[view]} van 6`;
   if(view==='start')renderStart();if(view==='O')renderOv();if(view==='W'){renderShop();if(!store.get('lichaam-gekozen',false))chooseBody()}if(view==='D')renderDoms();
   paintSt();
 }
