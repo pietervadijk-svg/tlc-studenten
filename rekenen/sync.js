@@ -184,7 +184,7 @@
 
   // ---------- ranglijst ----------
   var knop, paneel, statusTekst = "";
-  function status(t) { statusTekst = t; if (knop) knop.title = "Voortgang: " + t; }
+  function status(t) { statusTekst = t; if (knop) knop.title = "Voortgang: " + t; var tk = document.getElementById("tK"); if (tk) tk.title = "Ranglijst · voortgang: " + t; }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
@@ -214,6 +214,12 @@
   }
   function sluitRanglijst() { if (paneel && paneel.parentNode) paneel.parentNode.removeChild(paneel); paneel = null; }
 
+  function avaHtml(a) {
+    var svg = "";
+    try { if (typeof window.rekenAvatarKop === "function") svg = window.rekenAvatarKop(a || {}) || ""; } catch (e) { svg = ""; }
+    return '<span class="rs-ava" aria-hidden="true">' + svg + '</span>';
+  }
+  window.rsyncOpenRanglijst = function () { openRanglijst(); };
   function vulRanglijst() {
     if (!paneel) return;
     var vak = paneel.querySelector(".rs-inhoud");
@@ -223,7 +229,7 @@
         var m = d.mijn || {};
         var rijen = (d.top || []).map(function (r) {
           var ik = m.spelnaam && r.naam === m.spelnaam;
-          return '<li class="' + (ik ? "rs-ik" : "") + '"><span class="rs-plek">' + r.plek + '</span><span class="rs-naam">' + esc(r.naam) + (r.titel ? '<span class="rs-titel">' + esc(r.titel) + '</span>' : '') + '</span><span class="rs-score">' + r.score + '</span></li>';
+          return '<li class="' + (ik ? "rs-ik" : "") + '"><span class="rs-plek">' + r.plek + '</span>' + avaHtml(r.avatar) + '<span class="rs-naam">' + esc(r.naam) + (r.titel ? '<span class="rs-titel">' + esc(r.titel) + '</span>' : '') + '</span><span class="rs-score">' + r.score + '</span></li>';
         }).join("");
         var mijnRegel = m.spelnaam
           ? (m.plek ? 'Jij staat op plek <b>' + m.plek + '</b> van ' + d.spelers + ' met <b>' + m.score + '</b> munten verdiend.' + (m.titel ? '<br>Jouw titel: <span class="rs-titel">' + esc(m.titel) + '</span>' : '')
@@ -278,6 +284,8 @@
       '#rsync-paneel .rs-lijst li.rs-ik{background:#ffe2b8;font-weight:700}' +
       '#rsync-paneel .rs-plek{width:26px;font-weight:800;color:#F39200}' +
       '#rsync-paneel .rs-naam{flex:1;min-width:0}' +
+      '#rsync-paneel .rs-ava{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#e6f0f8;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;margin-right:8px}' +
+      '#rsync-paneel .rs-ava svg{width:100%;height:100%;display:block}' +
       '#rsync-paneel .rs-titel{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:#005AA7;border-radius:999px;padding:2px 8px;vertical-align:middle}' +
       '#rsync-paneel .rs-score{font-weight:700}' +
       '#rsync-paneel .rs-form{margin-top:14px;border-top:1px solid #eee;padding-top:12px}' +
