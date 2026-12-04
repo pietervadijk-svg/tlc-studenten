@@ -334,8 +334,8 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
 @media(max-width:520px){.offers{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr);gap:10px}.st button{padding:8px 8px;font-size:13px}.sq{grid-template-columns:repeat(3,52px)}.sq i{width:52px;height:52px}.hero::after{width:60px;height:60px}.sep{display:none}}
 .nav{position:sticky;top:0;z-index:20}
 .nav .pill{display:inline-flex;align-items:center;gap:6px}.nav .ni{display:none}
-@media(max-width:640px){.nav{padding:6px 8px}.nin{flex-wrap:nowrap;gap:3px}.nav .pill{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:6px 1px;font-size:9.5px;line-height:1.1;border-radius:12px;text-align:center}.nav .ni{display:block;height:20px}.nav .nl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nav .cicon{flex:0 0 auto;width:38px;height:42px;padding:0}
- .nav #tK .nl{font-size:9.5px}.nav #tO .nl{font-size:0}.nav #tO .nl::after{content:'Overzicht';font-size:9.5px}.nav #tR .nl{font-size:0}.nav #tR .nl::after{content:'Raadsels';font-size:9.5px}.nav #tL .nl{font-size:0}.nav #tL .nl::after{content:'Doelen';font-size:9.5px}.nav #tB .nl{font-size:0}.nav #tB .nl::after{content:'Terug';font-size:9.5px}}
+@media(max-width:640px){.nav{padding:6px 8px}.nin{flex-wrap:nowrap;gap:3px}.nav .pill{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:6px 1px;font-size:8px;line-height:1.1;border-radius:12px;text-align:center}.nav .ni{display:block;height:20px}.nav .nl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nav .cicon{flex:0 0 auto;width:38px;height:42px;padding:0}
+ .nav #tK .nl{font-size:8px}.nav #tA .nl{font-size:0}.nav #tA .nl::after{content:'Boeken';font-size:8px}.nav #tW .nl{font-size:0}.nav #tW .nl::after{content:'Shop';font-size:8px}.nav #tK .nl{font-size:0}.nav #tK .nl::after{content:'Top 20';font-size:8px}.nav .pill{letter-spacing:-.01em}.nav #tO .nl{font-size:0}.nav #tO .nl::after{content:'Overzicht';font-size:8px}.nav #tR .nl{font-size:0}.nav #tR .nl::after{content:'Raadsels';font-size:8px}.nav #tL .nl{font-size:0}.nav #tL .nl::after{content:'Doelen';font-size:8px}.nav #tB .nl{font-size:0}.nav #tB .nl::after{content:'Terug';font-size:8px}.nin.vol{gap:2px}.nin.vol .cicon{width:32px}.nin.vol .nl::after{letter-spacing:-.04em}.nin.vol #tO .nl::after{letter-spacing:-.07em}}
 .calc{position:fixed;top:84px;right:max(16px,calc((100vw - 1240px)/2));width:310px;z-index:30;padding:16px;box-shadow:0 14px 36px rgba(16,40,70,.25)}
 .chd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;touch-action:none;user-select:none}
 .chd b{font-weight:800;font-size:18px}
@@ -351,6 +351,91 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
 .keys .eq{grid-column:1/-1;background:#005AA7;color:#fff;border:0}
 @media(max-width:520px){.calc{left:8px!important;right:8px;width:auto;top:auto!important;bottom:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- bibliotheek ---------- */
+.btabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.bzk{display:flex;gap:10px;align-items:center;margin:18px 0 0;flex-wrap:wrap}
+.bzk label{font-weight:700}
+.bzk input{flex:1 1 240px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;font:inherit;background:var(--card);color:var(--ink)}
+.bres{margin:12px 0 0;background:var(--bluesoft);border-radius:12px;padding:12px 14px}
+.bres ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.bresk{margin:0;font-size:14px;color:var(--muted)}
+.bhit{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.bhit:hover,.bhit:focus-visible{border-color:var(--blue)}
+.bhit small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.bdot{width:12px;height:30px;border-radius:3px;flex:none}
+.bzaal{position:relative;margin:22px 0 0;border-radius:14px;padding:18px clamp(10px,2vw,22px) 0;background:linear-gradient(#f3ead9,#eadcc2);overflow:hidden;color:#2b1d10}
+.bzbord{display:table;margin:0 auto 16px;background:#3b2a1a;color:#f6e8cf;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:8px;box-shadow:0 3px 0 #22170d}
+.bkasten{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px 16px;position:relative;z-index:1}
+.bkast{display:flex;flex-direction:column;align-items:stretch}
+.bbord{align-self:center;background:var(--c1);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:7px 7px 0 0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.bframe{background:#7a4f2c;border:8px solid #5b3a1f;border-top-width:10px;border-radius:6px 6px 2px 2px;box-shadow:0 8px 14px rgba(60,35,15,.25);padding:0 6px}
+.bplank{display:flex;align-items:flex-end;gap:2px;min-height:122px;padding:8px 2px 0;border-bottom:9px solid #5b3a1f;background:linear-gradient(#5e3b1f,#6f4726 18%,#7a4f2c)}
+.bplank:last-child{border-bottom-width:6px}
+.brug{position:relative;flex:1 1 0;max-width:24px;min-width:13px;border:0;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,var(--c2),var(--c1) 35%,var(--c1) 70%,var(--c2));box-shadow:inset 0 6px 0 rgba(255,255,255,.18),inset 0 -12px 0 rgba(0,0,0,.14);cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff;transition:transform .18s;transform-origin:bottom}
+.brug:hover,.brug:focus-visible{transform:translateY(-8px)}
+.brug:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.brt{writing-mode:vertical-rl;transform:rotate(180deg);font-size:8.5px;font-weight:700;line-height:1;max-height:calc(100% - 22px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-top:4px;opacity:.95}
+.brn{font-size:10px;font-weight:800;margin-bottom:2px}
+.brug.lees::after{content:'';position:absolute;top:-1px;right:2px;width:6px;height:16px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.brug.hit{transform:translateY(-10px);box-shadow:0 0 0 3px #fff,0 0 0 6px #005AA7}
+.bkn{margin:6px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:#5b3a1f}
+.bvloer{height:34px;margin:16px calc(-1*clamp(10px,2vw,22px)) 0;background:repeating-linear-gradient(90deg,#b98b5a 0 70px,#a97c4d 70px 72px);border-top:4px solid #8d6338}
+/* lees-scene */
+.bov{position:fixed;inset:0;z-index:320;display:grid;place-items:center;background:rgba(10,30,60,.76);opacity:0;transition:opacity .22s}
+.bov.in{opacity:1}
+.bst{position:relative;width:min(94vw,760px);height:min(78vh,430px);border-radius:16px;overflow:hidden;background:linear-gradient(#f3ead9,#e6d5b8);box-shadow:0 20px 60px rgba(0,0,0,.35);transition:opacity .25s,transform .25s}
+.bov.lees .bst{opacity:.25;transform:scale(.97)}
+.bmuur{position:absolute;inset:0 0 18%;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(120,80,40,.06) 120px 122px)}
+.braam{position:absolute;top:12%;left:28%;width:86px;height:70px;background:linear-gradient(#cfe6f7,#9cc9ea);border:7px solid #8d6338;border-radius:4px}
+.braam.r2{left:44%}
+.bdeur{position:absolute;left:3%;bottom:18%;width:86px;height:60%;max-height:230px;background:#3b2a1a;border:7px solid #8d6338;border-bottom:0;border-radius:44px 44px 0 0;overflow:hidden}
+.bdeur span{position:absolute;inset:0;background:linear-gradient(90deg,#fff7df,#ffe7a8);opacity:.9}
+.bst .bkast{position:absolute;right:4%;bottom:18%;width:min(52%,320px)}
+.bst .bplank{min-height:108px}
+.bst .brug{max-width:26px}
+.brug.doel{box-shadow:0 0 0 3px #fff,0 0 14px 4px #ffd36a}
+.brug.uit{transform:translate(-10px,-30px) rotate(-8deg)}
+.brug.terug{animation:bterug .5s ease}
+@keyframes bterug{0%{transform:translateY(-12px)}60%{transform:translateY(2px)}100%{transform:none}}
+.bvl{position:absolute;left:0;right:0;bottom:0;height:18%;background:repeating-linear-gradient(90deg,#b98b5a 0 70px,#a97c4d 70px 72px);border-top:4px solid #8d6338}
+.bav{position:absolute;left:4%;bottom:12%;width:auto;height:min(62%,260px);aspect-ratio:200/345;z-index:2}
+.bavi,.bavi svg{width:100%;height:100%;display:block}
+.bav.loop .bavi{animation:bloop .46s ease-in-out infinite}
+@keyframes bloop{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+.bskip{position:absolute;top:10px;right:10px;z-index:3;border:0;border-radius:999px;background:rgba(255,255,255,.9);color:#1d2733;font:700 13px Montserrat,system-ui,sans-serif;padding:8px 14px;min-height:36px;cursor:pointer}
+.bov.lees .bskip{display:none}
+.bvlieg{position:fixed;z-index:330;border-radius:4px;background:linear-gradient(90deg,var(--c2),var(--c1) 40%,var(--c1) 70%,var(--c2));box-shadow:0 10px 30px rgba(0,0,0,.35);pointer-events:none}
+.bvlieg.dicht{border-radius:6px 12px 12px 6px;background:linear-gradient(90deg,var(--c2) 0 9%,var(--c1) 9%);box-shadow:inset -10px 0 0 rgba(255,255,255,.85),0 18px 40px rgba(0,0,0,.4)}
+/* opengeslagen boek */
+.bboek{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;pointer-events:none}
+.bblad{pointer-events:auto;position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(96vw,1000px);max-height:calc(100vh - 110px);overflow:auto;background:#5b3a1f;padding:10px;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.45);transform:scale(.4) rotateY(70deg);opacity:0;transition:transform .45s cubic-bezier(.2,1.1,.3,1),opacity .3s}
+.bboek.open .bblad{transform:none;opacity:1}
+.bboek.dicht .bblad{transform:scale(.5);opacity:0;transition:transform .35s ease-in,opacity .35s}
+.bpag{position:relative;background:#fffdf6;color:#1d2733;padding:clamp(18px,3vw,34px) clamp(18px,3vw,34px) 42px;font-size:16px;line-height:1.55;min-height:min(62vh,520px)}
+.bpag.l{border-radius:6px 0 0 6px;box-shadow:inset -18px 0 22px -14px rgba(0,0,0,.28)}
+.bpag.r{border-radius:0 6px 6px 0;box-shadow:inset 18px 0 22px -14px rgba(0,0,0,.28)}
+.bpag h2{margin:0 0 12px;color:#005AA7;font-size:clamp(19px,2.2vw,24px);line-height:1.25}
+.bpag h3{margin:16px 0 6px;color:#005AA7;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.bpag h3:first-child{margin-top:0}
+.bpag p{margin:0 0 8px}
+.bpag ol{margin:0;padding-left:22px}
+.bpag li{margin:0 0 5px}
+.bpk{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5b6673}
+.bvq{background:#eaf4fb;border-left:5px solid #005AA7;border-radius:8px;padding:10px 12px}
+.bvw{border-left:3px dashed #6FB3DF;padding:2px 0 2px 12px;margin:0 0 10px}
+.bvw p{margin:0 0 4px}
+.bva{background:#eef7ee;border-radius:8px;padding:8px 12px}
+.blet{margin:14px 0 0;background:#fff4e5;border-left:5px solid #F39200;border-radius:8px;padding:10px 12px}
+.blet b{display:block;color:#b36b00;margin-bottom:2px}
+.blet p{margin:0}
+.bpn{position:absolute;bottom:12px;font-size:12px;color:#8a7a66;font-weight:700}
+.bpag.l .bpn{left:20px}.bpag.r .bpn{right:20px}
+.bknop{pointer-events:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:0;transition:opacity .3s .25s}
+.bboek.open .bknop{opacity:1}
+.bknop #bnaar{text-decoration:none;display:inline-flex;align-items:center;background:#fff;color:#005AA7;border-color:#fff}
+.glees{margin:8px 0 0;border:0;background:none;padding:4px 0;font:700 14px Montserrat,system-ui,sans-serif;color:var(--blue);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.bblad{display:block;max-height:calc(100vh - 130px)}.bpag{min-height:0}.bpag.l{border-radius:6px 6px 0 0;box-shadow:inset 0 -14px 18px -14px rgba(0,0,0,.28)}.bpag.r{border-radius:0 0 6px 6px;box-shadow:inset 0 14px 18px -14px rgba(0,0,0,.28)}.bst .bkast{width:60%;right:3%}.braam{display:none}.bdeur{width:64px}.bkasten{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 10px}}
+@media(prefers-reduced-motion:reduce){.bblad,.bov,.bst{transition:none}.bav.loop .bavi,.brug.terug{animation:none}}
 </style>
 </head>
 <body>
@@ -359,7 +444,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
   <div><p class="kick" id="kick">Albeda · Rekenen</p><h1><b>rekenen</b>metBDONK</h1><p class="sub serif">Opwarmen, oefenen en je leerdoelen bijhouden</p></div>
   <a class="wal" id="wal" href="#webshop" aria-label="Mijn munten en avatar"><span class="wava" id="wava"></span><span><span class="wl">Mijn munten</span><span class="wn"><svg class="coin" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F39200"/><text x="12" y="16.5" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#fff">M</text></svg><b>0</b></span></span></a>
 </div></header>
-<nav class="nav"><div class="nin"><a class="pill" href="#start" id="tB" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="nl" id="tBl">Niveaus</span></a><a class="pill" href="#start" id="tL"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="nl">Leerdoelen</span></a><a class="pill" href="#raadsel" id="tR"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg></span><span class="nl">Rekenraadsels</span></a><a class="pill" href="#overzicht" id="tO"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="nl">Mijn overzicht</span></a><a class="pill" href="#ranglijst" id="tK" role="button"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="nl">Ranglijst</span></a><a class="pill shopb" href="#webshop" id="tW"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><span class="nl">Webshop</span></a><button class="cicon" id="calcb" aria-expanded="false" aria-controls="calc" aria-label="Rekenmachine" title="Rekenmachine"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><rect x="7" y="5.5" width="10" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01M8 20h.01M12 20h4"/></svg></button></div></nav>
+<nav class="nav"><div class="nin"><a class="pill" href="#start" id="tB" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="nl" id="tBl">Niveaus</span></a><a class="pill" href="#start" id="tL"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="nl">Leerdoelen</span></a><a class="pill" href="#raadsel" id="tR"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg></span><span class="nl">Rekenraadsels</span></a><a class="pill" href="#overzicht" id="tO"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="nl">Mijn overzicht</span></a><a class="pill" href="#bibliotheek" id="tA"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h3v16H6a2 2 0 0 0-2 2"/><path d="M9 3h4v16H9"/><path d="M14.5 4.2l3.6-.9 3.4 14.3-3.7.9z"/></svg></span><span class="nl">Bibliotheek</span></a><a class="pill" href="#ranglijst" id="tK" role="button"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="nl">Ranglijst</span></a><a class="pill shopb" href="#webshop" id="tW"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><span class="nl">Webshop</span></a><button class="cicon" id="calcb" aria-expanded="false" aria-controls="calc" aria-label="Rekenmachine" title="Rekenmachine"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><rect x="7" y="5.5" width="10" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01M8 20h.01M12 20h4"/></svg></button></div></nav>
 <div class="card o calc" id="calc" role="dialog" aria-label="Rekenmachine" hidden>
   <div class="chd" id="chd"><b>Rekenmachine</b><button class="cx" id="cx" aria-label="Sluit rekenmachine">×</button></div>
   <div class="cdisp"><div id="chist"></div><output id="cout" aria-live="polite">0</output></div>
@@ -411,6 +496,15 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
       <div class="deals" id="wsdeals" hidden></div>
       <div class="kort" id="wsmsg" hidden></div>
       <div class="wsitems" id="wsitems"></div></div>
+  </div>
+</section>
+<section id="pB" hidden>
+  <div class="card"><p class="eye">Bibliotheek</p><h2><b>De</b> bibliotheek</h2>
+    <div class="kort"><b>In het kort</b><ul><li>Elk leerdoel heeft een eigen boek.</li><li>Kies een afdeling: Rekenen niveau 2, 3 of 4.</li><li>Klik op een boek. Je avatar pakt het boek voor je.</li><li>Zoek je iets? Typ een woord in het zoekvak.</li></ul></div>
+    <div class="btabs" id="btabs" role="group" aria-label="Kies een afdeling"><button class="pill" data-l="2" aria-pressed="false">Rekenen niveau 2</button><button class="pill" data-l="3" aria-pressed="false">Rekenen niveau 3</button><button class="pill" data-l="4" aria-pressed="false">Rekenen niveau 4</button></div>
+    <div class="bzk"><label for="bzoek">Zoek een boek</label><input id="bzoek" type="search" placeholder="Bijvoorbeeld: korting, btw, schaal" autocomplete="off"></div>
+    <div class="bres" id="bres" hidden aria-live="polite"></div>
+    <div class="bzaal" id="bzaal"></div>
   </div>
 </section>
 <section id="pO" hidden>
@@ -1026,10 +1120,11 @@ function renderGoals(){
   $('#intro').innerHTML=`<p class="eye">Overzicht · niveau ${lvl}</p><h2><b>Mijn</b> leerdoelen: ${low(dn)}</h2>
   <div class="kort"><b>In het kort</b><ul>${lvl===2?`<li>Dit ga je leren.</li><li>Het zijn ${GL.length} dingen.</li><li>Klik op <b>Probeer het</b>. Dan kun je oefenen.</li><li>Kies: Nog niet of Ik kan het!</li><li>Laat onderaan je lijst zien aan je docent.</li>`:lvl===3?`<li>Dit moet je kunnen voor de toets ${dn}.</li><li>Er zijn ${GL.length} leerdoelen.</li><li>Klik op <b>Probeer het</b> om te oefenen. Je krijgt steeds nieuwe getallen.</li><li>Kies bij elk leerdoel hoe goed je het kunt. Wees eerlijk.</li><li>Onderaan staat je overzicht. Laat dat zien aan je docent.</li>`:`<li>Dit zijn de ${GL.length} vaardigheden die je nodig hebt voor de toets ${dn} (niveau 4).</li><li>Oefen elk leerdoel met <b>Probeer het</b>. Je krijgt steeds nieuwe getallen.</li><li>Geef per leerdoel eerlijk aan hoe goed je het beheerst. Je keuzes worden in deze browser bewaard.</li><li>Laat het overzicht onderaan zien aan je docent.</li>`}</ul></div>
   ${grp.map(gn=>`<section class="grp"><h3>${gn}</h3>${GL.map((g,i)=>g[0]!==gn?'':`<article class="goal" id="g${i}">
-  <div class="gtop"><span class="gn">${i+1}</span><div><h3>Ik kan ${g[1]}</h3><p class="how">${g[2]}</p></div>
+  <div class="gtop"><span class="gn">${i+1}</span><div><h3>Ik kan ${g[1]}</h3><p class="how">${g[2]}</p><button class="glees" data-i="${i}" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Lees het boek</button></div>
   <div class="gact"><div class="st" role="group" aria-label="Hoe goed kun je dit?">${[1,3].map(s=>`<button data-i="${i}" data-s="${s}" aria-pressed="false">${SL[s]}</button>`).join('')}</div><span class="rkb" id="rk${i}" hidden></span><button class="btn alt sm try" data-i="${i}" aria-expanded="false">Probeer het</button></div></div>
   <div class="ex" id="ex${i}" hidden></div></article>`).join('')}</section>`).join('')}`;
   $('#intro').querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,s=+b.dataset.s;st[i]=st[i]===s?0:s;store.set(skey(lvl,dom),st);paintSt();if(st[i]===3)askProof(i)});
+  $('#intro').querySelectorAll('.glees').forEach(b=>b.onclick=()=>biebVanDoel(+b.dataset.i));
   $('#intro').querySelectorAll('.try').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ex=$('#ex'+i),open=ex.hidden;ex.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Sluit oefening':'Probeer het';if(open&&!cur[i])newEx(i);if(open){const f=ex.querySelector('input,.chs button');if(f)f.focus({preventScroll:true})}});
   paintSt();
 }
@@ -1797,30 +1892,850 @@ let wisArm=false;$('#wis').onclick=()=>{if(!wisArm){wisArm=true;$('#wis').textCo
 
 /* ---------- routing ---------- */
 let lastLd='#start';
+/* ---------- bibliotheek ---------- */
+const BOEKEN={};
+const BKORT={verhoudingen:'Verhoudingen',procenten:'Procenten',grootheden:'Grootheden',meetkunde:'Meetkunde',informatie:'Informatie'};
+const BKLEUR={verhoudingen:['#005AA7','#0a4f8f'],procenten:['#F39200','#d67f00'],grootheden:['#2f8f5b','#257349'],meetkunde:['#7b4bb0','#643a93'],informatie:['#c8423b','#a8342e']};
+let biebLvl=null,biebBusy=false;
+const bEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bGelezen=()=>{const g=store.get('gelezen',{});return g&&typeof g==='object'&&!Array.isArray(g)?g:{}};
+const bKey=(d,l,i)=>`${d}${l}-${i}`;
+function bDoel(d,l,i){const c=cfg(l,d);return c&&c.goals[i]}
+function bBoek(d,l,i){const B=BOEKEN[d+l]&&BOEKEN[d+l][i];if(B)return B;const g=bDoel(d,l,i);return g?{u:g[2],s:[],v:null,l:''}:null}
+function bRug(d,l,i,g,gl){const [c1,c2]=BKLEUR[d],h=86+((i*37+l*11)%5)*6,lees=gl[bKey(d,l,i)];
+  return `<button class="brug${lees?' lees':''}" data-d="${d}" data-l="${l}" data-i="${i}" style="--c1:${c1};--c2:${c2};height:${h}px" title="Ik kan ${bEsc(g[1])}" aria-label="Boek ${i+1}: Ik kan ${bEsc(g[1])}${lees?' (gelezen)':''}"><span class="brt">${bEsc(g[1].replace(/\.$/,''))}</span><span class="brn">${i+1}</span></button>`}
+function bKast(d,l,gl){const c=cfg(l,d);if(!c)return '';const G=c.goals,half=Math.ceil(G.length/2);
+  const plank=(a,b)=>`<div class="bplank">${G.slice(a,b).map((g,k)=>bRug(d,l,a+k,g,gl)).join('')}</div>`;
+  const n=G.filter((_,i)=>gl[bKey(d,l,i)]).length;
+  return `<div class="bkast" data-d="${d}"><div class="bbord" style="--c1:${BKLEUR[d][0]}">${BKORT[d]}</div><div class="bframe">${plank(0,half)}${plank(half,G.length)}</div><p class="bkn">${n} van ${G.length} gelezen</p></div>`}
+function renderBieb(){
+  if(!biebLvl)biebLvl=lvl||2;const gl=bGelezen();
+  $('#btabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===biebLvl));
+  $('#bzaal').innerHTML=`<p class="bzbord">Afdeling · Rekenen niveau ${biebLvl}</p><div class="bkasten">${DOMS.map(([d])=>bKast(d,biebLvl,gl)).join('')}</div><div class="bvloer"></div>`;
+  $('#bzaal').querySelectorAll('.brug').forEach(b=>b.onclick=()=>biebPak(b.dataset.d,+b.dataset.l,+b.dataset.i));
+  biebZoek();
+}
+function biebZoek(){const q=($('#bzoek').value||'').trim().toLowerCase(),out=$('#bres');
+  $('#bzaal').querySelectorAll('.brug').forEach(b=>b.classList.remove('hit'));
+  if(q.length<2){out.hidden=true;out.innerHTML='';return}
+  const hits=[];for(const l of [2,3,4])for(const [d] of DOMS){const c=cfg(l,d);if(!c)continue;c.goals.forEach((g,i)=>{const B=bBoek(d,l,i),txt=(g[1]+' '+g[0]+' '+DN[d]+' '+(B?B.u:'')).toLowerCase();if(q.split(/\s+/).every(w=>txt.includes(w)))hits.push([d,l,i,g])})}
+  $('#bzaal').querySelectorAll('.brug').forEach(b=>{if(hits.some(h=>h[0]===b.dataset.d&&h[1]===+b.dataset.l&&h[2]===+b.dataset.i))b.classList.add('hit')});
+  out.hidden=false;
+  out.innerHTML=hits.length?`<p class="bresk">${hits.length} ${hits.length===1?'boek':'boeken'} gevonden</p><ul>${hits.slice(0,12).map(([d,l,i,g])=>`<li><button class="bhit" data-d="${d}" data-l="${l}" data-i="${i}"><span class="bdot" style="background:${BKLEUR[d][0]}"></span><span><b>Ik kan ${bEsc(g[1])}</b><small>Rekenen niveau ${l} · ${BKORT[d]} · boek ${i+1}</small></span></button></li>`).join('')}</ul>${hits.length>12?'<p class="bresk">Typ meer woorden om te zoeken.</p>':''}`:`<p class="bresk">Geen boek gevonden. Probeer een ander woord, zoals <b>korting</b>, <b>btw</b> of <b>schaal</b>.</p>`;
+  out.querySelectorAll('.bhit').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l!==biebLvl){biebLvl=l;renderBieb()}biebPak(b.dataset.d,l,+b.dataset.i)});
+}
+/* lees-modus: avatar loopt naar de kast, pakt het boek, boek opent */
+const bWacht=ms=>new Promise(r=>setTimeout(r,ms));
+const bRust=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bAv(pose){return avatarSVG({...getAv(),voertuig:'geen',huisdier:'geen',_pose:pose||{}})}
+function bPagina(d,l,i){const g=bDoel(d,l,i),B=bBoek(d,l,i),c=cfg(l,d);
+  const p1=`<p class="bpk">Rekenen niveau ${l} · ${bEsc(DN[d])}</p><h2 id="bph">Ik kan ${bEsc(g[1])}</h2><h3>Wat is het?</h3><p>${B.u}</p>${B.s&&B.s.length?`<h3>Zo doe je het</h3><ol>${B.s.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}<span class="bpn">${2*i+1}</span>`;
+  const p2=(B.v?`<h3>Voorbeeld</h3><p class="bvq">${B.v.t}</p><div class="bvw">${B.v.w.map(x=>`<p>${x}</p>`).join('')}</div><p class="bva"><b>Antwoord:</b> ${B.v.a}</p>`:`<h3>Voorbeeld</h3><p><span class="ntb">n.t.b.</span> Dit boek wordt nog geschreven.</p>`)+(B.l?`<div class="blet"><b>Let op</b><p>${B.l}</p></div>`:'')+`<span class="bpn">${2*i+2}</span>`;
+  return [p1,p2]}
+async function biebPak(d,l,i,terug){
+  if(biebBusy)return;const g=bDoel(d,l,i);if(!g)return;biebBusy=true;
+  const ov=document.createElement('div');ov.className='bov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Bibliotheek: boek pakken');
+  const c=cfg(l,d),G=c.goals,half=Math.ceil(G.length/2),gl=bGelezen();
+  const plank=(a,b)=>`<div class="bplank">${G.slice(a,b).map((x,k)=>bRug(d,l,a+k,x,gl)).join('')}</div>`;
+  ov.innerHTML=`<div class="bst"><div class="bmuur"><span class="braam"></span><span class="braam r2"></span></div><div class="bdeur"><span></span></div><div class="bkast groot"><div class="bbord" style="--c1:${BKLEUR[d][0]}">${BKORT[d]} · niveau ${l}</div><div class="bframe">${plank(0,half)}${plank(half,G.length)}</div></div><div class="bvl"></div><div class="bav"><div class="bavi">${bAv()}</div></div><button class="bskip" type="button">Overslaan</button></div>`;
+  document.body.appendChild(ov);
+  const st=ov.querySelector('.bst'),av=ov.querySelector('.bav'),avi=ov.querySelector('.bavi'),rug=ov.querySelector(`.brug[data-i="${i}"]`);
+  let skip=false;ov.querySelector('.bskip').onclick=()=>{skip=true};
+  rug.classList.add('doel');
+  requestAnimationFrame(()=>ov.classList.add('in'));
+  const sr=st.getBoundingClientRect(),rr=rug.getBoundingClientRect(),aw=av.offsetWidth;
+  const doelX=Math.max(0,rr.left-sr.left+rr.width/2-aw*0.86);
+  if(!bRust()){
+    await bWacht(250);
+    av.classList.add('loop');let t=0;const sw=setInterval(()=>{t++;avi.innerHTML=bAv(t%2?{l:14,r:14}:{l:-14,r:-14})},230);
+    av.style.transition='transform 1.35s cubic-bezier(.35,.1,.55,1)';av.style.transform=`translateX(${doelX}px)`;
+    for(let k=0;k<14&&!skip;k++)await bWacht(100);
+    clearInterval(sw);av.classList.remove('loop');av.style.transition='none';av.style.transform=`translateX(${doelX}px)`;
+    if(!skip){avi.innerHTML=bAv({r:i>=half?-95:-150});rug.classList.add('uit');await bWacht(380)}
+  }
+  /* boek vliegt naar het midden en opent */
+  const r2=rug.getBoundingClientRect(),vl=document.createElement('div');vl.className='bvlieg';vl.style.cssText=`left:${r2.left}px;top:${r2.top}px;width:${r2.width}px;height:${r2.height}px;--c1:${BKLEUR[d][0]};--c2:${BKLEUR[d][1]}`;
+  document.body.appendChild(vl);rug.style.visibility='hidden';
+  if(!bRust()&&!skip){await bWacht(20);const W=Math.min(innerWidth*.5,300),H=W*1.35;vl.style.transition='all .55s cubic-bezier(.3,.8,.3,1)';vl.style.left=(innerWidth-W)/2+'px';vl.style.top=(innerHeight-H)/2+'px';vl.style.width=W+'px';vl.style.height=H+'px';vl.classList.add('dicht');await bWacht(560)}
+  vl.remove();
+  const [p1,p2]=bPagina(d,l,i);
+  const bk=document.createElement('div');bk.className='bboek';bk.setAttribute('role','document');bk.setAttribute('aria-labelledby','bph');
+  bk.innerHTML=`<div class="bblad"><div class="bpag l">${p1}</div><div class="bpag r">${p2}</div></div><div class="bknop"><button class="btn buy" type="button" id="bklaar">Klaar met lezen</button>${terug?'':`<a class="btn alt sm" href="#n${l}-${d}" id="bnaar">Oefen dit leerdoel</a>`}</div>`;
+  ov.appendChild(bk);ov.classList.add('lees');
+  requestAnimationFrame(()=>bk.classList.add('open'));
+  biebBusy=false;
+  const knop=bk.querySelector('#bklaar');knop.focus({preventScroll:true});bk.querySelector('.bblad').scrollTop=0;
+  const sleutel=e=>{if(e.key==='Escape')klaar()};document.addEventListener('keydown',sleutel);
+  const naar=bk.querySelector('#bnaar');if(naar)naar.onclick=e=>{e.preventDefault();document.removeEventListener('keydown',sleutel);ov.remove();biebMerk(d,l,i);location.hash=`#n${l}-${d}`;setTimeout(()=>{const x=$('#g'+i);if(x)x.scrollIntoView({block:'center'})},120)};
+  let klaarBezig=false;
+  async function klaar(){if(klaarBezig)return;klaarBezig=true;document.removeEventListener('keydown',sleutel);biebMerk(d,l,i);
+    bk.classList.remove('open');bk.classList.add('dicht');
+    if(!bRust()){await bWacht(380);
+      const r3=rug.getBoundingClientRect(),vt=document.createElement('div');vt.className='bvlieg dicht';const W=Math.min(innerWidth*.5,300),H=W*1.35;
+      vt.style.cssText=`left:${(innerWidth-W)/2}px;top:${(innerHeight-H)/2}px;width:${W}px;height:${H}px;--c1:${BKLEUR[d][0]};--c2:${BKLEUR[d][1]}`;bk.remove();ov.classList.remove('lees');document.body.appendChild(vt);
+      avi.innerHTML=bAv({r:i>=half?-95:-150});await bWacht(30);
+      vt.style.transition='all .6s cubic-bezier(.5,0,.6,1)';vt.style.left=r3.left+'px';vt.style.top=r3.top+'px';vt.style.width=r3.width+'px';vt.style.height=r3.height+'px';vt.classList.remove('dicht');
+      await bWacht(620);vt.remove();rug.style.visibility='';rug.classList.remove('uit');rug.classList.add('lees','terug');
+      avi.innerHTML=bAv({r:-120});await bWacht(260);avi.innerHTML=bAv();
+      av.classList.add('loop');av.style.transition='transform .8s ease-in';av.style.transform='translateX(-160px)';await bWacht(650)}
+    ov.classList.remove('in');await bWacht(220);ov.remove();
+    if(terug){location.hash=terug.h;setTimeout(()=>{const x=$('#g'+i);if(x)x.scrollIntoView({block:'center'})},120)}else if(view==='B')renderBieb()}
+  knop.onclick=klaar;
+}
+function biebMerk(d,l,i){const g=bGelezen();g[bKey(d,l,i)]=1;store.set('gelezen',g)}
+function biebVanDoel(i){biebLvl=lvl;const h=location.hash;biebPak(dom,lvl,i,{h})}
+/* boeken: per leerdoel 2 bladzijdes */
+Object.assign(BOEKEN,{
+procenten2:[
+{u:"Procent betekent: van de 100. 5% is 5 van elke 100. Wil je weten hoeveel 5% van een bedrag is? Reken dan eerst 1% uit.",
+ s:["Deel het bedrag door 100. Dat is 1%.","Doe dat keer het percentage.","Zet er € voor."],
+ v:{t:"Een hotelkamer kost € 80. De toeristenbelasting is 5%. Hoeveel is dat?",w:["1% = 80 : 100 = € 0,80","5% = 0,80 × 5 = € 4"],a:"€ 4"},
+ l:"Deel door 100, niet door het percentage. 5% van € 80 is niet 80 : 5."},
+{u:"Soms wil je weten welk deel iets is van het geheel. Dat kun je als procent zeggen. Het geheel is altijd 100%.",
+ s:["Zoek het deel (het kleine getal).","Zoek het geheel (het grote getal).","Deel het deel door het geheel.","Doe dat keer 100."],
+ v:{t:"In een bus zitten 40 toeristen. 12 toeristen komen uit Duitsland. Hoeveel procent is dat?",w:["12 : 40 = 0,3","0,3 × 100 = 30"],a:"30%"},
+ l:"Deel altijd het deel door het geheel. Andersom krijg je een te groot getal."},
+{u:"\"1 op de 5\" betekent: van elke 5 is er 1. Dat kun je ook als procent schrijven. Je kijkt hoeveel het is van 100.",
+ s:["Kijk naar het tweede getal. Hier is dat 5.","Doe 100 : 5 = 20.","Doe dat keer het eerste getal. 1 × 20 = 20.","Zet er % achter."],
+ v:{t:"1 op de 4 gasten bestelt een ontbijt. Hoeveel procent is dat?",w:["100 : 4 = 25","1 × 25 = 25"],a:"25%"},
+ l:"Bij \"3 op de 10\" doe je 100 : 10 = 10. Dan 3 × 10 = 30%."},
+{u:"Een procent is een deel van 100. Daarom kun je het als breuk schrijven. 20% is 20/100. Die breuk maak je zo klein mogelijk.",
+ s:["Zet het percentage boven de streep.","Zet 100 onder de streep.","Deel boven en onder door hetzelfde getal.","Ga door tot het niet meer kan."],
+ v:{t:"Schrijf 25% als breuk.",w:["25% = 25/100","25 : 25 = 1 en 100 : 25 = 4"],a:"1/4"},
+ l:"Deel boven én onder door hetzelfde getal. Anders klopt de breuk niet meer."},
+{u:"Je wilt weten wat groter is: een breuk of een procent. Dat is lastig als ze er anders uitzien. Maak daarom van de breuk een procent.",
+ s:["Kijk naar de breuk. Bijvoorbeeld 3/10.","Maak de onderkant 100. 10 × 10 = 100.","Doe de bovenkant ook keer 10. 3 × 10 = 30.","Nu heb je 30%. Vergelijk."],
+ v:{t:"Wat is meer: 1/4 van de plaatsen of 30% van de plaatsen?",w:["1/4 = 25/100 = 25%","25% is minder dan 30%"],a:"30% is meer"},
+ l:"Een breuk met een groot getal onder de streep is niet altijd groter. 1/10 is kleiner dan 1/2."},
+{u:"Bij korting betaal je minder. Je haalt de korting van de prijs af. Wat overblijft, betaal je.",
+ s:["Reken de korting uit: prijs : 100 × percentage.","Haal de korting van de prijs af.","Dat is de nieuwe prijs."],
+ v:{t:"Een zonnebril kost € 40. Je krijgt 25% korting. Wat betaal je?",w:["Korting: 40 : 100 × 25 = € 10","Betalen: 40 − 10 = € 30"],a:"€ 30"},
+ l:"De korting is niet wat je betaalt. Haal de korting nog van de prijs af."},
+{u:"Je weet hoeveel euro korting je krijgt. Nu wil je weten hoeveel procent dat is. Je vergelijkt de korting met de oude prijs.",
+ s:["Reken de korting uit: oude prijs min nieuwe prijs.","Deel de korting door de oude prijs.","Doe dat keer 100."],
+ v:{t:"Een rugzak kostte € 50. Nu kost hij € 40. Hoeveel procent korting is dat?",w:["Korting: 50 − 40 = € 10","10 : 50 = 0,2","0,2 × 100 = 20"],a:"20% korting"},
+ l:"Deel door de oude prijs, niet door de nieuwe prijs."},
+{u:"Soms wordt iets duurder. Je wilt weten hoeveel procent er bij komt. Je kijkt naar het verschil en de oude prijs.",
+ s:["Nieuwe prijs min oude prijs. Dat is het verschil.","Deel het verschil door de oude prijs.","Doe dat keer 100."],
+ v:{t:"Een kaartje voor het pretpark kostte € 40. Nu kost het € 44. Hoeveel procent duurder is het?",w:["Verschil: 44 − 40 = € 4","4 : 40 = 0,1","0,1 × 100 = 10"],a:"10% duurder"},
+ l:"Deel altijd door de oude prijs. Dat is de prijs van eerst."},
+{u:"In een rekenvraag staan vaak veel getallen. Je hebt ze niet allemaal nodig. Je zoekt alleen de getallen die bij de vraag horen.",
+ s:["Lees eerst de vraag. Wat moet je weten?","Zoek de getallen die daarbij horen.","Streep de andere getallen weg.","Reken dan pas."],
+ v:{t:"Een reis duurt 8 dagen. De reis kost € 600. Er gaan 30 mensen mee. Je krijgt 10% korting. Hoeveel korting krijg je?",w:["Nodig: € 600 en 10%","Niet nodig: 8 dagen en 30 mensen","600 : 100 × 10 = € 60"],a:"€ 60"},
+ l:"Een getal in de tekst is niet altijd nodig. Kijk steeds terug naar de vraag."},
+{u:"Een lange som maak je niet in één keer. Je maakt hem in kleine stappen. Zo maak je minder fouten.",
+ s:["Schrijf op wat je wilt weten.","Doe één stap. Schrijf de uitkomst op.","Doe de volgende stap met die uitkomst.","Kijk aan het eind: kan dit kloppen?"],
+ v:{t:"Een fiets huren kost € 15 per dag. Je huurt 2 dagen. Je krijgt 20% korting. Wat betaal je?",w:["Stap 1: 2 × 15 = € 30","Stap 2: korting 30 : 100 × 20 = € 6","Stap 3: 30 − 6 = € 24"],a:"€ 24"},
+ l:"Controleer je antwoord. Met korting moet het minder zijn dan € 30."}
+],
+procenten3:[
+{u:"Een percentage is een deel van 100. Om een percentage van een hoeveelheid te vinden, reken je eerst 1% uit. Of je rekent in één keer met een kommagetal.",
+ s:["Deel de hoeveelheid door 100. Dat is 1%.","Doe dat keer het percentage.","Sneller: schrijf het percentage als kommagetal (23% = 0,23) en doe keer de hoeveelheid."],
+ v:{t:"Een camping heeft 240 plaatsen. 35% is voor caravans. Hoeveel plaatsen zijn voor caravans?",w:["1% = 240 : 100 = 2,4","35% = 2,4 × 35 = 84","Of: 0,35 × 240 = 84"],a:"84 plaatsen"},
+ l:"Bij kommagetallen: 5% is 0,05 en niet 0,5."},
+{u:"Je wilt weten welk deel iets is van het geheel, in procenten. Soms staat het geheel niet in de tekst. Dan tel je eerst alle delen op.",
+ s:["Tel alle delen op. Dat is het geheel (100%).","Deel het deel door het geheel.","Doe dat keer 100."],
+ v:{t:"Een hotel heeft 45 gasten uit Nederland, 30 uit België en 25 uit Duitsland. Hoeveel procent komt uit België?",w:["Geheel: 45 + 30 + 25 = 100 gasten","30 : 100 × 100 = 30"],a:"30%"},
+ l:"Kijk goed wat het geheel is. Soms moet je het eerst uitrekenen."},
+{u:"Een percentage kun je schrijven als een breuk met 100 onder de streep. Daarna maak je de breuk zo klein mogelijk. Dat heet vereenvoudigen.",
+ s:["Schrijf het percentage boven de streep en 100 eronder.","Zoek een getal waar boven en onder allebei door kunnen.","Deel boven en onder door dat getal.","Herhaal tot het niet meer kan."],
+ v:{t:"Schrijf 60% als breuk, zo klein mogelijk.",w:["60% = 60/100","Deel door 20: 60 : 20 = 3 en 100 : 20 = 5"],a:"3/5"},
+ l:"Ben je klaar? Kijk of boven en onder nog door 2, 3 of 5 kunnen."},
+{u:"Soms gebruik je een breuk en een percentage na elkaar. Je doet dat in stappen. De uitkomst van stap 1 is de start van stap 2.",
+ s:["Reken eerst de breuk uit: deel door het getal onder de streep en doe keer het getal erboven.","Neem daarna het percentage van die uitkomst.","Lees de vraag nog een keer: wat moet je geven?"],
+ v:{t:"Er gaan 120 studenten op excursie. 3/4 gaat met de bus. Van die busreizigers neemt 20% een lunchpakket mee. Hoeveel lunchpakketten zijn er?",w:["3/4 van 120: 120 : 4 × 3 = 90","20% van 90: 0,2 × 90 = 18"],a:"18 lunchpakketten"},
+ l:"Neem het percentage van de uitkomst van stap 1, niet van het begingetal."},
+{u:"Als een prijs omhoog gaat, komt er een percentage bij. De nieuwe prijs is dan meer dan 100%. Je kunt in twee stappen of in één keer rekenen.",
+ s:["Reken uit hoeveel er bij komt: prijs × percentage.","Tel dat op bij de oude prijs.","In één keer: 3% erbij is × 1,03."],
+ v:{t:"Een vlucht kost € 250. De prijs gaat 6% omhoog. Wat is de nieuwe prijs?",w:["Erbij: 0,06 × 250 = € 15","Nieuw: 250 + 15 = € 265","Of: 250 × 1,06 = € 265"],a:"€ 265"},
+ l:"6% erbij is × 1,06, niet × 0,06. Met × 0,06 krijg je alleen het stukje dat erbij komt."},
+{u:"Je wilt weten hoeveel procent korting je krijgt. Je deelt de korting door de oude prijs. Soms weet je alleen de korting en de nieuwe prijs.",
+ s:["Weet je de oude prijs niet? Tel korting en nieuwe prijs op.","Deel de korting door de oude prijs.","Doe dat keer 100."],
+ v:{t:"Je betaalt € 68 voor een koffer. Je kreeg € 17 korting. Hoeveel procent korting was dat?",w:["Oude prijs: 68 + 17 = € 85","17 : 85 = 0,2","0,2 × 100 = 20"],a:"20% korting"},
+ l:"Deel niet door de prijs die je betaalt. Deel door de oude prijs."},
+{u:"Btw is belasting op wat je koopt. In Nederland is dat meestal 21% of 9%. De prijs zonder btw is 100%. Met btw betaal je meer dan 100%.",
+ s:["Kijk welk btw-tarief het is: 21% of 9%.","Bij 21%: prijs × 1,21.","Bij 9%: prijs × 1,09.","Rond af op centen."],
+ v:{t:"Een overnachting kost € 120 zonder btw. Het btw-tarief is 9%. Wat is de prijs met btw?",w:["120 × 1,09 = 130,80"],a:"€ 130,80"},
+ l:"Voor eten, drinken en hotels geldt vaak 9%. Voor de meeste andere dingen 21%."},
+{u:"Soms weet je de prijs met btw en wil je de prijs zonder btw. Dan reken je terug. De prijs met btw is meer dan 100%, dus je deelt.",
+ s:["Kijk welk btw-tarief het is.","Bij 21%: deel door 1,21.","Bij 9%: deel door 1,09.","Rond af op centen."],
+ v:{t:"Een diner kost € 54,50 met 9% btw. Wat is de prijs zonder btw?",w:["54,50 : 1,09 = 50"],a:"€ 50,00"},
+ l:"Haal niet zomaar 9% van de prijs af. Dan krijg je € 49,60 en dat is fout."},
+{u:"Je weet hoeveel een deel is en hoeveel procent dat deel is. Nu wil je het totaal weten. Je rekent eerst terug naar 1%.",
+ s:["Deel het deel door het percentage. Dan weet je 1%.","Doe dat keer 100. Dan weet je 100%."],
+ v:{t:"40% van de kamers is geboekt. Dat zijn 32 kamers. Hoeveel kamers heeft het hotel?",w:["1% = 32 : 40 = 0,8","100% = 0,8 × 100 = 80"],a:"80 kamers"},
+ l:"Het totaal moet groter zijn dan het deel. Is dat niet zo? Kijk je som na."},
+{u:"Bij aanbiedingen krijg je soms meer stuks voor een andere prijs. Je weet dan niet meteen wat het goedkoopst is. Reken daarom de prijs per stuk uit.",
+ s:["Reken per aanbieding uit wat je betaalt.","Deel door het aantal stuks dat je krijgt.","Vergelijk de prijs per stuk.","De laagste prijs per stuk is het goedkoopst."],
+ v:{t:"Winkel A: 6 flesjes water voor € 4,20. Winkel B: 4 flesjes voor € 3,00. Waar is water het goedkoopst?",w:["A: 4,20 : 6 = € 0,70 per flesje","B: 3,00 : 4 = € 0,75 per flesje"],a:"Winkel A is goedkoper"},
+ l:"Vergelijk altijd per stuk. Het laagste totaalbedrag is niet altijd het goedkoopst."},
+{u:"Een bon, grafiek of etiket heeft veel informatie. Je haalt er alleen uit wat je nodig hebt. Soms horen getallen bij elkaar.",
+ s:["Lees de vraag. Wat zoek je?","Zoek op de bon, grafiek of het etiket de juiste getallen.","Horen twee percentages bij elkaar? Tel ze dan eerst op.","Reken daarna."],
+ v:{t:"Op een etiket staat: 30% suiker en 15% vet. Het pak weegt 400 gram. Hoeveel gram is suiker en vet samen?",w:["30% + 15% = 45%","0,45 × 400 = 180 gram"],a:"180 gram"},
+ l:"Kijk naar de eenheid: gram, euro of stuks. Zet die ook bij je antwoord."},
+{u:"Een opgave met meer stappen los je op met een plan. Je schrijft elke stap op. Zo zie je ook waar het misgaat.",
+ s:["Schrijf op wat je moet weten.","Bedenk: wat doe ik eerst, wat daarna?","Reken stap voor stap en schrijf elke uitkomst op.","Controleer: kan het antwoord kloppen?"],
+ v:{t:"Een groepsreis kost € 450 per persoon. Er gaan 4 mensen mee. De groep krijgt 10% korting. Wat betaalt de groep?",w:["Stap 1: 4 × 450 = € 1.800","Stap 2: korting 0,10 × 1.800 = € 180","Stap 3: 1.800 − 180 = € 1.620"],a:"€ 1.620"},
+ l:"Schat eerst: 4 × ongeveer € 450 is bijna € 2.000. Met korting moet het iets minder zijn."}
+],
+procenten4:[
+{u:"Een deel als percentage van het geheel bereken je met: deel : geheel × 100. Het geheel is niet altijd gegeven. Dan tel je eerst de delen op die bij het geheel horen.",
+ s:["Bepaal het geheel; tel zo nodig delen op.","Bepaal het deel waar de vraag over gaat.","Bereken deel : geheel × 100.","Rond af zoals de vraag het vraagt."],
+ v:{t:"Een reisbureau verkoopt in een maand 84 stedentrips, 126 zonvakanties en 70 wintersportreizen. Welk percentage is zonvakantie?",w:["Geheel: 84 + 126 + 70 = 280","126 : 280 × 100 = 45"],a:"45%"},
+ l:"Hoort een groep niet bij het geheel van de vraag? Tel die dan ook niet mee."},
+{u:"Een percentage van een hoeveelheid vind je via 1% of via een factor. De factor is het percentage gedeeld door 100. Met de factor reken je in één keer.",
+ s:["Via 1%: hoeveelheid : 100 × percentage.","Via factor: percentage : 100 = factor (bijv. 17,5% = 0,175).","Factor × hoeveelheid.","Rond pas af aan het eind."],
+ v:{t:"Een festival verwacht 18.400 bezoekers. 17,5% koopt een weekendkaart. Hoeveel weekendkaarten zijn dat?",w:["Factor: 17,5 : 100 = 0,175","0,175 × 18.400 = 3.220"],a:"3.220 weekendkaarten"},
+ l:"Let op de plaats van de komma: 7,5% = 0,075 en 75% = 0,75."},
+{u:"Bij een combinatie van een percentage en een breuk werk je in stappen. De uitkomst van de eerste stap is de basis voor de tweede stap.",
+ s:["Bereken het percentage van de hoeveelheid.","Neem van die uitkomst de breuk: : noemer × teller.","Controleer of je antwoord past bij de vraag."],
+ v:{t:"Een cruiseschip heeft 2.400 passagiers. 35% boekt een excursie. Daarvan kiest 2/7 een stadswandeling. Hoeveel passagiers lopen de stadswandeling?",w:["35% van 2.400 = 0,35 × 2.400 = 840","2/7 van 840 = 840 : 7 × 2 = 240"],a:"240 passagiers"},
+ l:"Neem de breuk van de uitkomst, niet van de 2.400."},
+{u:"Afronden doe je zoals de vraag het vraagt: op hele procenten, op één decimaal, op honderdtallen of op centen. Je kijkt naar het cijfer direct na de afrondplek.",
+ s:["Bepaal de afrondplek uit de vraag.","Kijk naar het cijfer erna: 0 t/m 4 rond je omlaag, 5 t/m 9 omhoog.","Reken eerst helemaal uit en rond pas aan het eind af."],
+ v:{t:"Van 37 gasten boeken er 14 een spa-arrangement. Welk percentage is dat, op één decimaal?",w:["14 : 37 × 100 = 37,837…","Het cijfer na de eerste decimaal is 3, dus omlaag"],a:"37,8%"},
+ l:"Rond niet tussendoor af. Kleine afrondingen worden in latere stappen grotere fouten."},
+{u:"Bij korting houd je een deel van de prijs over. Bij 20% korting betaal je 80%. De nieuwe prijs is: oude prijs × (100% − korting) als factor.",
+ s:["Bereken wat je overhoudt: 100% − korting.","Maak er een factor van (80% = 0,8).","Oude prijs × factor = nieuwe prijs."],
+ v:{t:"Een all-inclusive week kost € 1.240. Er is 15% vroegboekkorting. Wat is de nieuwe prijs?",w:["100% − 15% = 85% = 0,85","1.240 × 0,85 = 1.054"],a:"€ 1.054,00"},
+ l:"× 0,15 geeft de korting zelf; × 0,85 geeft wat je betaalt."},
+{u:"Bij een verhoging komt er een percentage bij. Het nieuwe bedrag is: oud bedrag × (100% + verhoging) als factor.",
+ s:["Bereken 100% + verhoging.","Maak er een factor van (103,5% = 1,035).","Oud bedrag × factor = nieuw bedrag.","Rond af op centen."],
+ v:{t:"Het uurloon van een receptionist is € 14,80. Het stijgt met 3,5%. Wat is het nieuwe uurloon?",w:["Factor: 1,035","14,80 × 1,035 = 15,318"],a:"€ 15,32"},
+ l:"3,5% is factor 1,035 en niet 1,35."},
+{u:"Een procentuele stijging of daling bereken je met: (nieuw − oud) : oud × 100. Je deelt altijd door het oude getal. Is de uitkomst negatief, dan is het een daling.",
+ s:["Bereken nieuw − oud.","Deel door oud.","Doe × 100.","Positief = stijging, negatief = daling."],
+ v:{t:"Een hotel had vorig jaar 12.500 overnachtingen. Dit jaar 11.250. Met hoeveel procent is dat veranderd?",w:["11.250 − 12.500 = −1.250","−1.250 : 12.500 × 100 = −10"],a:"Een daling van 10%"},
+ l:"Deel niet door het nieuwe getal. Dan krijg je een ander, fout percentage."},
+{u:"Twee procentuele veranderingen na elkaar tel je niet op. De tweede verandering geldt voor het nieuwe bedrag. Je vermenigvuldigt daarom de factoren.",
+ s:["Maak van elke verandering een factor (20% eraf = 0,8; 10% erbij = 1,1).","Vermenigvuldig de factoren.","Lees de totale verandering af: 0,72 betekent 28% eraf."],
+ v:{t:"Een rondreis krijgt eerst 20% korting en daarna nog 10% extra korting. Hoeveel procent korting is dat in totaal?",w:["0,8 × 0,9 = 0,72","1 − 0,72 = 0,28"],a:"28% korting, niet 30%"},
+ l:"20% erbij en daarna 20% eraf is niet hetzelfde als niets veranderen: 1,2 × 0,8 = 0,96."},
+{u:"Je kent het nieuwe bedrag en het percentage van de verandering. Het oude bedrag vind je door terug te rekenen: nieuw bedrag : factor.",
+ s:["Bepaal de factor (12% meer = 1,12; 25% korting = 0,75).","Deel het nieuwe bedrag door de factor.","Controleer: oud × factor moet het nieuwe bedrag geven."],
+ v:{t:"Na een prijsstijging van 12% kost een vliegticket € 336. Wat kostte het eerst?",w:["336 : 1,12 = 300","Controle: 300 × 1,12 = 336"],a:"€ 300"},
+ l:"Haal niet 12% van € 336 af. Dat geeft € 295,68 en dat is fout."},
+{u:"Weet je hoeveel x% is, dan kun je het geheel uitrekenen. Je rekent eerst 1% uit en daarna 100%. In één stap: deel : percentage × 100.",
+ s:["Deel het bekende deel door het percentage: dat is 1%.","Doe × 100: dat is het geheel.","Controleer of het geheel groter is dan het deel (bij minder dan 100%)."],
+ v:{t:"Een vliegmaatschappij zegt: 62% van de stoelen is verkocht, dat zijn 155 stoelen. Hoeveel stoelen heeft het vliegtuig?",w:["1% = 155 : 62 = 2,5","100% = 2,5 × 100 = 250"],a:"250 stoelen"},
+ l:"Een geheel van stoelen, mensen of kamers is altijd een heel getal. Krijg je dat niet? Controleer je som."},
+{u:"Aanbiedingen als x% korting, 2e halve prijs of 4 halen 3 betalen vergelijk je pas goed als je voor hetzelfde aantal rekent. Daarna kun je ook de prijs per stuk vergelijken.",
+ s:["Kies een aantal dat bij alle aanbiedingen past.","Bereken per aanbieding wat je voor dat aantal betaalt.","Vergelijk de totalen of de prijs per stuk."],
+ v:{t:"Een dagkaart kost € 24. Aanbieding A: 30% korting. B: 2e kaart halve prijs. C: 4 halen, 3 betalen. Wat is het voordeligst voor 4 kaarten?",w:["A: 4 × 24 × 0,7 = € 67,20","B: 2 × (24 + 12) = € 72","C: 3 × 24 = € 72"],a:"Aanbieding A (€ 67,20)"},
+ l:"\"2e halve prijs\" is 25% korting per 2 stuks, niet 50%."},
+{u:"In een tabel, advertentie of afbeelding staan vaak meer gegevens dan je nodig hebt. Ook staan er voorwaarden in, zoals \"vanaf\" of \"per persoon\". Die bepalen je berekening.",
+ s:["Lees eerst de vraag en bepaal wat je zoekt.","Zoek alleen de gegevens die je nodig hebt.","Let op eenheden en voorwaarden (per nacht, per persoon, excl. btw).","Reken en zet de juiste eenheid bij je antwoord."],
+ v:{t:"Advertentie: \"Appartement € 85 per nacht, schoonmaakkosten € 40 eenmalig, toeristenbelasting € 2,50 p.p.p.n.\" Twee personen blijven 3 nachten. Wat betalen ze?",w:["Nachten: 3 × 85 = € 255","Schoonmaak: € 40","Belasting: 2 × 3 × 2,50 = € 15","Totaal: 255 + 40 + 15 = € 310"],a:"€ 310"},
+ l:"p.p.p.n. betekent per persoon per nacht. Vermenigvuldig dus met beide."},
+{u:"Bij een opgave met meerdere stappen maak je eerst een plan. Je schrijft de stappen onder elkaar en rekent met onafgeronde tussenuitkomsten. Aan het eind controleer je of het antwoord logisch is.",
+ s:["Bepaal wat er gevraagd wordt.","Maak een plan: welke stappen, in welke volgorde?","Voer de stappen uit en noteer elke tussenuitkomst.","Controleer met een schatting."],
+ v:{t:"Een groep van 12 personen boekt een diner van € 32,50 p.p. excl. 9% btw. Ze krijgen 10% groepskorting op het bedrag incl. btw. Wat betalen ze?",w:["12 × 32,50 = € 390","Incl. btw: 390 × 1,09 = € 425,10","Na korting: 425,10 × 0,9 = € 382,59"],a:"€ 382,59"},
+ l:"Schat: ongeveer € 400 plus btw, min 10%, is rond de € 380. Je antwoord past daarbij."}
+]
+});
+Object.assign(BOEKEN,{
+verhoudingen2:[
+{u:"Een breuk is een deel van iets. 3/4 betekent: verdeel in 4 stukken en neem er 3. Het onderste getal zegt in hoeveel stukken. Het bovenste getal zegt hoeveel stukken je neemt.",
+ s:["Deel door het onderste getal.","Doe dat keer het bovenste getal."],
+ v:{t:"Een bus heeft 60 stoelen. 2/3 van de stoelen is bezet. Hoeveel stoelen zijn bezet?",w:["60 : 3 = 20","20 × 2 = 40"],a:"40 stoelen"},
+ l:"Eerst delen, dan keer. Dan reken je met kleine getallen."},
+{u:"Welke breuk is groter? Dat zie je niet altijd meteen. Maak van elke breuk een kommagetal. Dan kun je ze makkelijk vergelijken.",
+ s:["Deel het bovenste getal door het onderste getal.","Doe dat bij elke breuk.","Het grootste kommagetal is de grootste breuk."],
+ v:{t:"Wat is meer: 3/5 of 2/3?",w:["3/5 = 3 : 5 = 0,6","2/3 = 2 : 3 = 0,67"],a:"2/3 is meer"},
+ l:"Een groot getal onder de streep maakt de stukken klein. 1/8 is kleiner dan 1/4."},
+{u:"Een verhouding zegt hoe twee getallen bij elkaar horen. Je kunt een verhouding kleiner maken. Dan is hij makkelijker te lezen. Hij betekent nog steeds hetzelfde.",
+ s:["Zoek een getal waar beide getallen door kunnen.","Deel beide getallen door dat getal.","Ga door tot het niet meer kan."],
+ v:{t:"Van de 12 gasten willen er 8 een kamer met balkon. Maak de verhouding kleiner.",w:["8 van de 12","8 : 4 = 2 en 12 : 4 = 3"],a:"2 van de 3"},
+ l:"Deel altijd beide getallen. Deel je er maar één, dan klopt het niet meer."},
+{u:"Een recept is voor een bepaalde hoeveelheid. Wil je meer of minder maken? Dan reken je het recept om. Een verhoudingstabel helpt daarbij.",
+ s:["Reken uit hoeveel je nodig hebt voor 1 (liter, persoon of portie).","Doe dat keer de hoeveelheid die je wilt maken."],
+ v:{t:"Voor 2 liter limonade heb je 300 ml siroop nodig. Hoeveel siroop heb je nodig voor 5 liter?",w:["1 liter: 300 : 2 = 150 ml","5 liter: 150 × 5 = 750 ml"],a:"750 ml siroop"},
+ l:"Doe bij alle getallen in het recept hetzelfde."},
+{u:"Je weet de prijs van een bepaalde hoeveelheid. Je wilt de prijs van meer of minder weten. Neem dan eerst de helft of het dubbele. Of reken uit wat 1 kost.",
+ s:["Kijk wat je weet en wat je wilt weten.","Neem een handige tussenstap: de helft, het dubbele of 1 stuk.","Reken dan door naar de hoeveelheid die je zoekt."],
+ v:{t:"4 entreekaartjes kosten € 36. Wat kosten 6 kaartjes?",w:["Helft: 2 kaartjes = € 18","6 = 4 + 2: 36 + 18 = € 54"],a:"€ 54"},
+ l:"Schrijf je stappen in een tabel. Zo zie je wat je doet."},
+{u:"In de winkel koop je hele pakken. Kom je uit op een kommagetal? Dan koop je een pak meer. Anders heb je te weinig.",
+ s:["Reken uit hoeveel pakken je nodig hebt.","Is het een kommagetal? Rond naar boven af.","Dat is het aantal pakken dat je koopt."],
+ v:{t:"Je hebt 5 liter melk nodig voor de koffie. Een pak is 1,5 liter. Hoeveel pakken koop je?",w:["5 : 1,5 = 3,33","Je kunt geen 0,33 pak kopen"],a:"4 pakken"},
+ l:"Hier rond je altijd naar boven af. Ook bij 3,1."},
+{u:"Bij aanbiedingen krijg je soms meer stuks voor een andere prijs. Welke is het goedkoopst? Reken uit wat 1 stuk kost.",
+ s:["Deel de prijs door het aantal stuks.","Doe dat bij elke aanbieding.","De laagste prijs per stuk is het goedkoopst."],
+ v:{t:"3 zakken chips kosten € 4,50. 5 zakken kosten € 6,50. Wat is het goedkoopst?",w:["3 zakken: 4,50 : 3 = € 1,50 per zak","5 zakken: 6,50 : 5 = € 1,30 per zak"],a:"5 zakken voor € 6,50"},
+ l:"Kijk naar de prijs per stuk, niet naar de totale prijs."},
+{u:"Je weet hoe lang een stuk duurt. Je wilt weten hoe lang het hele stuk duurt. Kijk hoe vaak het kleine stuk in het hele stuk past.",
+ s:["Deel de hele afstand door het kleine stuk.","Zo weet je hoe vaak het past.","Doe de tijd zo vaak."],
+ v:{t:"Een toeristentreintje rijdt 2 km in 10 minuten. Hoe lang doet hij over 8 km?",w:["8 : 2 = 4 keer","4 × 10 = 40 minuten"],a:"40 minuten"},
+ l:"Dit klopt alleen als de snelheid hetzelfde blijft."},
+{u:"Wie is sneller? Kijk niet alleen naar de totale tijd. Iemand kan ook meer rondjes hebben gedaan. Reken de tijd voor 1 rondje uit.",
+ s:["Deel de tijd door het aantal rondjes.","Doe dat voor iedereen.","Wie de minste tijd per rondje heeft, is het snelst."],
+ v:{t:"Sam fietst 3 rondjes in 15 minuten. Noor fietst 4 rondjes in 18 minuten. Wie is sneller?",w:["Sam: 15 : 3 = 5 minuten per rondje","Noor: 18 : 4 = 4,5 minuten per rondje"],a:"Noor is sneller"},
+ l:"Minder tijd per rondje betekent sneller."},
+{u:"Een som met meer stappen maak je rustig. Je doet één ding tegelijk. Je schrijft elke uitkomst op.",
+ s:["Lees de vraag. Wat moet je weten?","Tel eerst de bedragen op.","Reken daarna het deel uit.","Kijk aan het eind: kan dit kloppen?"],
+ v:{t:"Je huurt een kano voor € 25 en zwemvesten voor € 11. Je betaalt met 3 vrienden. Jullie delen eerlijk. Wat betaal jij?",w:["Samen: 25 + 11 = € 36","Jullie zijn met 4","36 : 4 = € 9"],a:"€ 9"},
+ l:"Tel jezelf ook mee. Jij en 3 vrienden zijn 4 mensen."}
+],
+verhoudingen3:[
+{u:"Een breuk van een bedrag reken je in twee stappen uit. Het getal onder de streep is de noemer. Het getal erboven is de teller.",
+ s:["Deel het bedrag door de noemer.","Doe dat keer de teller.","Zet de eenheid erbij, bijvoorbeeld €."],
+ v:{t:"Een reis kost € 840. Je betaalt nu 2/5 als aanbetaling. Hoeveel is de aanbetaling?",w:["840 : 5 = 168","168 × 2 = 336"],a:"€ 336"},
+ l:"Controleer: 2/5 is minder dan de helft. € 336 is minder dan € 420. Dat klopt."},
+{u:"Soms neem je een deel van een deel. Dan werk je in stappen. Het eerste antwoord is de start voor de tweede stap.",
+ s:["Reken het eerste deel uit van het geheel.","Neem het tweede deel van die uitkomst.","Lees de vraag: welk getal moet je geven?"],
+ v:{t:"Een hotel heeft 120 kamers. 3/4 is bezet. Van de bezette kamers heeft 1/3 ontbijt geboekt. Hoeveel kamers hebben ontbijt?",w:["3/4 van 120: 120 : 4 × 3 = 90","1/3 van 90: 90 : 3 = 30"],a:"30 kamers"},
+ l:"Neem het tweede deel niet van 120, maar van 90."},
+{u:"Een verhouding tussen een deel en het totaal schrijf je als \"deel op totaal\". Soms moet je het totaal eerst uitrekenen. Daarna maak je de verhouding zo klein mogelijk.",
+ s:["Tel alle groepen op. Dat is het totaal.","Schrijf: deel op totaal.","Deel beide getallen door hetzelfde getal tot het niet meer kan."],
+ v:{t:"Op een excursie gaan 18 meiden en 12 jongens. Hoeveel van de deelnemers zijn jongens? Geef een zo klein mogelijke verhouding.",w:["Totaal: 18 + 12 = 30","12 op de 30","Deel door 6: 2 op de 5"],a:"2 op de 5"},
+ l:"\"Jongens op meiden\" is iets anders dan \"jongens op totaal\". Lees de vraag goed."},
+{u:"Weet je hoeveel bijvoorbeeld 3 op de 5 is? Dan kun je het totaal uitrekenen. Je rekent eerst uit hoeveel 1 deel is.",
+ s:["Deel het bekende aantal door het aantal delen (hier 3).","Dan weet je 1 deel.","Doe 1 deel keer het totaal aantal delen (hier 5)."],
+ v:{t:"3 op de 5 gasten komt met de auto. Dat zijn 60 gasten. Hoeveel gasten zijn er in totaal?",w:["1 deel: 60 : 3 = 20","5 delen: 20 × 5 = 100"],a:"100 gasten"},
+ l:"Het totaal is altijd meer dan het deel dat je weet."},
+{u:"Een recept is gemaakt voor een aantal personen. Kook je voor meer of minder mensen? Reken dan alles om. Een verhoudingstabel helpt.",
+ s:["Reken uit hoeveel je nodig hebt voor 1 persoon.","Doe dat keer het aantal personen.","Doe dit voor elk ingrediënt."],
+ v:{t:"Voor 4 personen heb je 500 gram pasta nodig. Hoeveel pasta heb je nodig voor 14 personen?",w:["1 persoon: 500 : 4 = 125 gram","14 personen: 125 × 14 = 1.750 gram"],a:"1.750 gram (1,75 kg)"},
+ l:"Kijk of je antwoord in gram of kilogram moet."},
+{u:"Je weet de prijs van een hoeveelheid. Je wilt de prijs van een andere hoeveelheid. Zoek een handige tussenstap, zoals 1, 10 of 50.",
+ s:["Kies een tussenstap die goed deelt.","Reken de prijs voor de tussenstap uit.","Reken van daaruit verder naar wat je zoekt."],
+ v:{t:"200 gram kaas kost € 3,60. Wat kost 350 gram?",w:["50 gram: 3,60 : 4 = € 0,90","350 gram = 7 × 50 gram","7 × 0,90 = € 6,30"],a:"€ 6,30"},
+ l:"Schrijf elke stap in een verhoudingstabel. Doe boven en onder hetzelfde."},
+{u:"Je koopt hele verpakkingen. Kom je uit op een kommagetal? Dan rond je naar boven af. Met minder heb je te weinig.",
+ s:["Reken uit hoeveel je nodig hebt.","Deel door de inhoud van 1 verpakking.","Rond naar boven af op een heel getal."],
+ v:{t:"Je moet 14 m² muur verven. Met 1 blik verf doe je 6 m². Hoeveel blikken koop je?",w:["14 : 6 = 2,33","2 blikken is te weinig"],a:"3 blikken"},
+ l:"Hier rond je niet af zoals normaal. Ook 2,1 wordt 3."},
+{u:"Aanbiedingen kun je eerlijk vergelijken met de prijs per stuk. Deel de prijs door het aantal. De laagste prijs per stuk is het goedkoopst.",
+ s:["Reken bij elke aanbieding de prijs per stuk uit.","Rond af op centen als dat nodig is.","Vergelijk de prijzen per stuk."],
+ v:{t:"Pak A: 8 croissants voor € 5,20. Pak B: 12 croissants voor € 7,20. Welk pak is goedkoper per croissant?",w:["A: 5,20 : 8 = € 0,65","B: 7,20 : 12 = € 0,60"],a:"Pak B is goedkoper"},
+ l:"Het goedkoopste pak per stuk is niet altijd slim. Heb je zoveel nodig?"},
+{u:"Producten zitten in verschillende verpakkingen. Waar zit het meeste in? Reken voor elk product uit hoeveel er in 100 ml (of 100 gram) zit.",
+ s:["Kijk hoeveel er in de hele verpakking zit.","Reken om naar 100 ml.","Vergelijk de uitkomsten."],
+ v:{t:"Flesje A (250 ml) bevat 30 gram suiker. Flesje B (330 ml) bevat 33 gram suiker. In welk flesje zit naar verhouding de meeste suiker?",w:["A: 30 : 250 × 100 = 12 gram per 100 ml","B: 33 : 330 × 100 = 10 gram per 100 ml"],a:"Flesje A"},
+ l:"Vergelijk niet de grote getallen. Vergelijk per 100 ml."},
+{u:"Als je even snel blijft gaan, kun je uitrekenen hoe lang iets duurt. Reken eerst uit hoe lang 1 km duurt.",
+ s:["Deel de tijd door het aantal km. Dat is de tijd voor 1 km.","Doe dat keer het nieuwe aantal km.","Reken minuten om naar uren als dat handig is."],
+ v:{t:"Een wandelgroep loopt 6 km in 90 minuten. Hoe lang doen ze over 10 km?",w:["1 km: 90 : 6 = 15 minuten","10 km: 15 × 10 = 150 minuten","150 minuten = 2 uur en 30 minuten"],a:"2 uur en 30 minuten"},
+ l:"150 minuten is niet 1,5 uur. Een uur heeft 60 minuten."},
+{u:"Een opgave met meer stappen maak je met een plan. Vaak moet je eerst kiezen of vergelijken. Daarna reken je het totaal of het wisselgeld uit.",
+ s:["Schrijf op wat je moet weten.","Kies of vergelijk eerst.","Reken het totaal uit.","Reken als laatste het wisselgeld uit."],
+ v:{t:"Je koopt 6 flesjes water. Losse flesjes kosten € 1,20. Een sixpack kost € 5,40. Je betaalt de goedkoopste keus met € 10. Hoeveel wisselgeld krijg je?",w:["Los: 6 × 1,20 = € 7,20","Sixpack: € 5,40 (goedkoper)","Wisselgeld: 10 − 5,40 = € 4,60"],a:"€ 4,60"},
+ l:"Controleer: wisselgeld is altijd minder dan het bedrag waarmee je betaalt."}
+],
+verhoudingen4:[
+{u:"Een verhouding laat zien hoe hoeveelheden zich tot elkaar verhouden. De volgorde van de getallen volgt de volgorde in de vraag. Daarna vereenvoudig je zo ver mogelijk.",
+ s:["Zet de getallen in de volgorde van de vraag.","Zoek de grootste deler die in beide getallen past.","Deel beide getallen erdoor.","Controleer: is er nog een gemeenschappelijke deler?"],
+ v:{t:"Een vakantiepark heeft 84 bungalows en 36 chalets. Wat is de verhouding chalets : bungalows, zo ver mogelijk vereenvoudigd?",w:["chalets : bungalows = 36 : 84","Grootste deler: 12","36 : 12 = 3 en 84 : 12 = 7"],a:"3 : 7"},
+ l:"7 : 3 is een andere verhouding. Houd de volgorde van de vraag aan."},
+{u:"Een deel van een deel bereken je in stappen. Bij elke stap deel je door de noemer en vermenigvuldig je met de teller. De tweede breuk neem je van de uitkomst van de eerste.",
+ s:["Bereken het eerste deel van het geheel.","Bereken het tweede deel van die uitkomst.","Of in één keer: vermenigvuldig de breuken en neem dat deel van het geheel."],
+ v:{t:"Een festival verkoopt 3.600 tickets. 5/6 is online verkocht. Daarvan is 2/5 met een parkeerkaart. Hoeveel tickets zijn met parkeerkaart?",w:["5/6 van 3.600 = 3.600 : 6 × 5 = 3.000","2/5 van 3.000 = 3.000 : 5 × 2 = 1.200","Controle: 5/6 × 2/5 = 1/3; 1/3 van 3.600 = 1.200"],a:"1.200 tickets"},
+ l:"Een deel van een deel is altijd kleiner dan elk deel apart."},
+{u:"In een verhoudingstabel staan twee rijen die bij elkaar horen. Wat je in de ene rij doet, doe je ook in de andere rij. Zo vind je een onbekende hoeveelheid.",
+ s:["Zet de bekende verhouding in de tabel.","Zoek de factor van de bekende naar de gevraagde waarde.","Doe die bewerking in beide rijen.","Gebruik tussenstappen als de factor lastig is."],
+ v:{t:"Voor 250 gasten bestelt een cateraar 40 liter soep. Hoeveel liter is nodig voor 375 gasten?",w:["Gasten: 250 → 125 (: 2) → 375 (× 3)","Liters: 40 → 20 (: 2) → 60 (× 3)"],a:"60 liter"},
+ l:"Rond niet tussendoor af. Doe in beide rijen precies hetzelfde."},
+{u:"Een hoeveelheid verdelen in een verhouding doe je met delen. Bij 5 : 2 : 1 zijn er 5 + 2 + 1 = 8 delen. Je berekent eerst hoeveel één deel is.",
+ s:["Tel alle delen op.","Deel de totale hoeveelheid door het aantal delen: dat is één deel.","Vermenigvuldig met het aantal delen van elke groep.","Controleer: de groepen samen zijn het totaal."],
+ v:{t:"Een fooienpot van € 640 wordt verdeeld over bediening, keuken en afwas in de verhouding 5 : 2 : 1. Hoeveel krijgt de keuken?",w:["Delen: 5 + 2 + 1 = 8","Eén deel: 640 : 8 = € 80","Keuken: 2 × 80 = € 160"],a:"€ 160"},
+ l:"Deel niet door 3 omdat er 3 groepen zijn. Deel door het aantal delen."},
+{u:"Ken je de grootte van één groep en de verhouding, dan kun je het totaal berekenen. Je rekent eerst terug naar één deel.",
+ s:["Deel de bekende groep door zijn aantal delen.","Tel alle delen van de verhouding op.","Vermenigvuldig één deel met het totaal aantal delen."],
+ v:{t:"In een vliegtuig is de verhouding business : economy = 2 : 13. Er zijn 26 businessstoelen. Hoeveel stoelen zijn er in totaal?",w:["Eén deel: 26 : 2 = 13","Totaal delen: 2 + 13 = 15","Totaal: 13 × 15 = 195"],a:"195 stoelen"},
+ l:"Het totaal is alle delen samen, niet alleen het tweede getal van de verhouding."},
+{u:"Aanbiedingen met verschillende hoeveelheden of looptijden vergelijk je naar verhouding. Je rekent de prijs uit per stuk, per dag of per maand.",
+ s:["Kies een vaste eenheid (per stuk, per dag, per maand).","Deel elke prijs door het aantal eenheden.","Vergelijk; de laagste prijs per eenheid is naar verhouding het goedkoopst.","Let op eenmalige kosten: tel die eerst mee."],
+ v:{t:"Autohuur A: € 189 voor 7 dagen. Autohuur B: € 112 voor 4 dagen. Welke is per dag goedkoper?",w:["A: 189 : 7 = € 27 per dag","B: 112 : 4 = € 28 per dag"],a:"Autohuur A"},
+ l:"Een abonnement per jaar en per maand vergelijk je pas als beide per maand zijn."},
+{u:"Bij een vaste snelheid hangen tijd en afstand in een vaste verhouding samen. Bereken de tijd per km of de afstand per minuut en reken door.",
+ s:["Reken de tijd per km uit (of de afstand per uur).","Vermenigvuldig met de gevraagde afstand (of tijd).","Reken het antwoord om naar uren en minuten als dat gevraagd wordt."],
+ v:{t:"Een touringcar rijdt met gemiddeld 80 km per uur. Hoe lang doet hij over 220 km?",w:["220 : 80 = 2,75 uur","0,75 × 60 = 45 minuten"],a:"2 uur en 45 minuten"},
+ l:"2,75 uur is niet 2 uur en 75 minuten."},
+{u:"Tijd kun je schrijven in minuten, in uren en minuten of als kommagetal. 1 uur = 60 minuten. Het deel achter de komma is een deel van 60, niet van 100.",
+ s:["Kommagetal naar minuten: deel achter de komma × 60.","Minuten naar kommagetal: minuten : 60.","Uren en minuten naar minuten: uren × 60 + minuten."],
+ v:{t:"Een vlucht duurt 3,4 uur. Hoeveel uur en minuten is dat?",w:["0,4 × 60 = 24 minuten"],a:"3 uur en 24 minuten"},
+ l:"0,4 uur is 24 minuten, niet 40 minuten. En 1 uur en 30 minuten is 1,5 uur."},
+{u:"Een schaal geeft de verhouding tussen model (of kaart) en werkelijkheid. Bij 1 : 50 is 1 cm op het model 50 cm in het echt.",
+ s:["Van model naar echt: vermenigvuldig met het schaalgetal.","Van echt naar model: deel door het schaalgetal.","Reken het antwoord om naar een handige eenheid."],
+ v:{t:"Op een plattegrond met schaal 1 : 200 is de lobby 7,5 cm lang. Hoe lang is de lobby in het echt?",w:["7,5 × 200 = 1.500 cm","1.500 cm = 15 m"],a:"15 meter"},
+ l:"Het antwoord van × 200 is in dezelfde eenheid als het model (hier cm)."},
+{u:"Ken je een echte maat en de maat op het model, dan kun je de schaal uitrekenen. Beide maten moeten eerst in dezelfde eenheid staan.",
+ s:["Zet beide maten in dezelfde eenheid (meestal cm).","Deel de echte maat door de modelmaat.","Schrijf de schaal als 1 : uitkomst."],
+ v:{t:"Een cruiseschip is 300 m lang. Het model is 60 cm lang. Wat is de schaal?",w:["300 m = 30.000 cm","30.000 : 60 = 500"],a:"1 : 500"},
+ l:"Zonder gelijke eenheden krijg je een fout schaalgetal (300 : 60 = 5 is fout)."},
+{u:"Bij schaalberekeningen wissel je vaak tussen km, m, cm en mm. Elke stap naar een kleinere eenheid is keer, naar een grotere eenheid is gedeeld door.",
+ s:["1 km = 1.000 m, 1 m = 100 cm, 1 cm = 10 mm.","Naar kleiner: vermenigvuldigen. Naar groter: delen.","Kijk aan het eind welke eenheid de vraag wil."],
+ v:{t:"Op een wandelkaart met schaal 1 : 25.000 is een route 18 cm. Hoeveel km is de route?",w:["18 × 25.000 = 450.000 cm","450.000 cm = 4.500 m","4.500 m = 4,5 km"],a:"4,5 km"},
+ l:"Van cm naar km deel je door 100.000 (eerst : 100, dan : 1.000)."},
+{u:"Soms gebruik je meerdere verhoudingen na elkaar, bijvoorbeeld van geld naar gewicht naar aantal. Je schrijft elke stap apart op en kijkt goed of je moet afronden.",
+ s:["Bepaal welke verhoudingen je nodig hebt en in welke volgorde.","Reken elke stap apart uit en noteer de eenheid.","Rond alleen af waar dat moet, bijvoorbeeld op hele pakken (altijd naar boven)."],
+ v:{t:"Een kok wil 45 porties pasta van 120 gram maken. Een pak is 500 gram en kost € 1,85. Wat kost de pasta?",w:["45 × 120 = 5.400 gram","5.400 : 500 = 10,8 → 11 pakken","11 × 1,85 = € 20,35"],a:"€ 20,35"},
+ l:"Rond hele pakken altijd naar boven af, ook als het bijna past."}
+]
+});
+Object.assign(BOEKEN,{
+grootheden2:[
+{u:"Een maat kun je in een grote of kleine eenheid schrijven. 1 km is hetzelfde als 1000 m. Je rekent om met vaste getallen.",
+ s:["1 km = 1000 m. 1 m = 100 cm.","1 kg = 1000 g. 1 liter = 1000 ml.","Naar een kleinere eenheid: doe keer.","Naar een grotere eenheid: deel."],
+ v:{t:"Het strand is 3 km lang. Hoeveel meter is dat?",w:["1 km = 1000 m","3 × 1000 = 3000"],a:"3000 m"},
+ l:"Kijk goed welke eenheid de vraag wil."},
+{u:"Je kunt afstanden bij elkaar optellen. Staan ze in dezelfde eenheid? Tel dan eerst op. Reken daarna om als dat moet.",
+ s:["Kijk of alle afstanden dezelfde eenheid hebben.","Tel de afstanden op.","Reken om naar de eenheid van de vraag."],
+ v:{t:"Je loopt 2 km naar het museum en 1 km naar het restaurant. Hoeveel meter loop je?",w:["2 km + 1 km = 3 km","3 km = 3000 m"],a:"3000 m"},
+ l:"Staat er km én m? Maak eerst alles m. Daarna tel je op."},
+{u:"Soms weet je een maat niet precies. Dan kun je schatten. Je vergelijkt met iets waarvan je de maat kent.",
+ s:["Kies iets bekends. Een deur is ongeveer 2 m hoog.","Een volwassene weegt ongeveer 75 kg.","Kijk hoe vaak het bekende past.","Reken dat uit."],
+ v:{t:"Een muur is ongeveer 3 deuren hoog. Hoe hoog is de muur ongeveer?",w:["1 deur = ongeveer 2 m","3 × 2 = 6"],a:"ongeveer 6 m"},
+ l:"Een schatting is niet precies. Zeg daarom \"ongeveer\"."},
+{u:"Op de kalender tel je dagen verder. Een maand heeft 28, 29, 30 of 31 dagen. Is de maand op? Dan ga je naar dag 1 van de nieuwe maand.",
+ s:["Begin bij de datum van nu.","Tel de dagen verder.","Is de maand op? Ga verder bij 1 van de volgende maand."],
+ v:{t:"Je vertrekt op 28 juni. Je blijft 5 dagen weg. Op welke datum kom je terug? (juni heeft 30 dagen)",w:["28 juni + 2 dagen = 30 juni","Nog 3 dagen: 1, 2, 3 juli"],a:"3 juli"},
+ l:"Kijk hoeveel dagen de maand heeft. Juni heeft 30 dagen, juli 31."},
+{u:"Je weet hoe laat het is. Je wilt weten hoe laat het is na een tijd. Tel de minuten erbij. 60 minuten is 1 uur.",
+ s:["Tel de uren erbij.","Tel de minuten erbij.","Is het 60 minuten of meer? Maak er een uur van."],
+ v:{t:"De rondvaart begint om 14.40 uur. Hij duurt 45 minuten. Hoe laat is hij klaar?",w:["14.40 + 20 minuten = 15.00","Nog 25 minuten: 15.25"],a:"15.25 uur"},
+ l:"14.40 + 45 is niet 14.85. Een uur heeft 60 minuten."},
+{u:"Je wilt weten hoe lang het nog duurt. Tel eerst tot het hele uur. Tel dan de rest erbij.",
+ s:["Tel van de begintijd tot het hele uur.","Tel van het hele uur tot de eindtijd.","Tel beide stukken op."],
+ v:{t:"Het is 9.35 uur. De bus komt om 10.10 uur. Hoeveel minuten duurt het nog?",w:["9.35 tot 10.00 = 25 minuten","10.00 tot 10.10 = 10 minuten","25 + 10 = 35"],a:"35 minuten"},
+ l:"Doe niet 10.10 − 9.35 als gewone som. Dat gaat fout."},
+{u:"Soms moet er iets bij of af. Bijvoorbeeld: hoeveel gram mist er nog? Maak eerst de maten gelijk. Daarna reken je.",
+ s:["Zet alles in dezelfde eenheid, bijvoorbeeld gram.","Trek af wat je al hebt.","Dat moet er nog bij."],
+ v:{t:"Je hebt 1 kg meel nodig. Je hebt 650 gram. Hoeveel gram moet erbij?",w:["1 kg = 1000 g","1000 − 650 = 350"],a:"350 gram"},
+ l:"Reken niet met kg en gram door elkaar."},
+{u:"In de winkel koop je hele pakken. Kom je uit op een kommagetal? Dan koop je een pak extra. Anders heb je te weinig.",
+ s:["Reken uit hoeveel pakken je nodig hebt.","Is het een kommagetal? Rond naar boven af."],
+ v:{t:"Je hebt 3 kg suiker nodig. Een pak is 1 kg. Je hebt al 600 gram. Hoeveel pakken koop je?",w:["Nodig: 3000 − 600 = 2400 gram","2400 : 1000 = 2,4 pak"],a:"3 pakken"},
+ l:"Ook bij 2,1 pak koop je 3 pakken."},
+{u:"Een formule is een vaste rekenregel. Er staan woorden of letters in. Op die plek zet je het goede getal.",
+ s:["Lees de formule.","Zet elk getal op de goede plek.","Reken uit. Doe eerst keer, dan plus."],
+ v:{t:"Prijs = 3 × aantal uur + 5. Je huurt een fiets voor 4 uur. Wat betaal je?",w:["Prijs = 3 × 4 + 5","3 × 4 = 12","12 + 5 = 17"],a:"€ 17"},
+ l:"Doe keer voor plus. 3 × 4 + 5 is 17 en niet 27."},
+{u:"Het verschil tussen twee maten reken je uit met min. Je doet groot min klein. Je zet de eenheid erachter.",
+ s:["Maak de eenheden gelijk.","Doe groot min klein.","Zet de eenheid erachter, zoals kg of cm."],
+ v:{t:"Koffer A weegt 23 kg. Koffer B weegt 17 kg. Wat is het verschil?",w:["23 − 17 = 6"],a:"6 kg"},
+ l:"Een verschil is nooit negatief. Doe altijd groot min klein."}
+],
+grootheden3:[
+{u:"Lengtes schrijf je in mm, cm, m of km. Elke eenheid hoort bij een vaste stap. Naar een grotere eenheid deel je, naar een kleinere eenheid doe je keer.",
+ s:["1 km = 1000 m.","1 m = 100 cm.","1 cm = 10 mm.","Groter: delen. Kleiner: keer."],
+ v:{t:"Een wandelroute is 7.500 m. Hoeveel km is dat?",w:["m naar km is naar groter: delen","7.500 : 1000 = 7,5"],a:"7,5 km"},
+ l:"Controleer: een grotere eenheid geeft een kleiner getal."},
+{u:"Lengtes in verschillende eenheden kun je niet zomaar optellen. Je zet eerst alles in dezelfde eenheid. Daarna tel je op.",
+ s:["Kies één eenheid, meestal die van de vraag.","Reken alle lengtes om naar die eenheid.","Tel op."],
+ v:{t:"Een stuk lint is 1,2 m. Een ander stuk is 85 cm. Hoeveel cm is dat samen?",w:["1,2 m = 120 cm","120 + 85 = 205"],a:"205 cm"},
+ l:"1,2 m + 85 cm is niet 86,2. Eerst omrekenen."},
+{u:"Op een telefoon of laptop reken je met MB en GB. 1 GB = 1.000 MB. Je rekent eerst alles om naar MB. Daarna deel je.",
+ s:["Reken GB om naar MB: × 1.000.","Deel door de grootte van 1 bestand.","Rond naar beneden af als het om hele bestanden gaat."],
+ v:{t:"Je hebt nog 2,5 GB vrij. Een vakantievideo is 400 MB. Hoeveel video's passen er?",w:["2,5 GB = 2.500 MB","2.500 : 400 = 6,25"],a:"6 video's"},
+ l:"Een halve video past niet. Hier rond je naar beneden af."},
+{u:"Bij gewicht en inhoud reken je met kg en g, of met liter en ml. In de winkel koop je hele verpakkingen. Dan rond je naar boven af.",
+ s:["1 kg = 1000 g. 1 liter = 1000 ml.","Zet alles in dezelfde eenheid.","Deel door de inhoud van 1 verpakking.","Rond naar boven af."],
+ v:{t:"Voor een buffet heb je 4,5 kg rijst nodig. Een zak is 2 kg. Hoeveel zakken koop je?",w:["4,5 : 2 = 2,25 zak","2 zakken is te weinig"],a:"3 zakken"},
+ l:"Bij verpakkingen rond je altijd naar boven af."},
+{u:"Soms tel je terug op de kalender. Bijvoorbeeld: wanneer moet je beginnen? Let op: de eerste en de laatste dag tellen allebei mee.",
+ s:["Begin bij de einddatum.","Tel terug. De einddatum is dag 1.","Ga je over een maand heen? Kijk hoeveel dagen die maand heeft."],
+ v:{t:"Een cursus van 10 dagen eindigt op 4 mei. Op welke datum begint hij? Elke dag telt mee.",w:["4, 3, 2, 1 mei = 4 dagen","Nog 6 dagen in april: 30, 29, 28, 27, 26, 25"],a:"25 april"},
+ l:"April heeft 30 dagen. Begin het terugtellen in april dus bij 30."},
+{u:"Soms betaal je per kwartier. Een kwartier is 15 minuten. Een begonnen kwartier betaal je helemaal.",
+ s:["Reken de tijd uit in minuten.","Deel door 15.","Is het een kommagetal? Rond naar boven af.","Doe keer de prijs per kwartier."],
+ v:{t:"Je parkeert van 10.20 tot 11.25 uur. Parkeren kost € 0,75 per kwartier. Wat betaal je?",w:["10.20 tot 11.25 = 65 minuten","65 : 15 = 4,33 → 5 kwartier","5 × 0,75 = € 3,75"],a:"€ 3,75"},
+ l:"Ook 1 minuut in een nieuw kwartier betaal je helemaal."},
+{u:"Snelheid zegt hoeveel km je in 1 uur aflegt. Daarom reken je met de tijd in uren. Snelheid = afstand : tijd.",
+ s:["Zet de tijd om in uren. 30 minuten = 0,5 uur.","Snelheid = afstand : tijd.","Afstand = snelheid × tijd.","Tijd = afstand : snelheid."],
+ v:{t:"Een veerboot vaart 18 km in 45 minuten. Wat is de snelheid in km/u?",w:["45 minuten = 0,75 uur","18 : 0,75 = 24"],a:"24 km/u"},
+ l:"Deel niet door 45. Dan krijg je km per minuut."},
+{u:"Snelheid kan ook in meter per seconde (m/s). Dan is de tijd in seconden. Afstand = snelheid × tijd.",
+ s:["Zet de tijd om in seconden. 1 minuut = 60 seconden.","Afstand = snelheid × tijd.","Reken meters om naar km: deel door 1000."],
+ v:{t:"Een roltrap gaat 0,5 m/s. Je staat er 2 minuten op. Hoeveel meter ga je vooruit?",w:["2 minuten = 120 seconden","0,5 × 120 = 60"],a:"60 m"},
+ l:"Reken met seconden, niet met minuten."},
+{u:"Een rit kan uit twee delen bestaan. Bijvoorbeeld eerst snel, daarna langzamer. Je rekent elk deel apart uit.",
+ s:["Reken uit hoe ver je kwam in het eerste deel.","Haal dat van de hele afstand af.","Reken uit hoe lang de rest duurt.","Tel de tijden op."],
+ v:{t:"Een rit is 150 km. Je rijdt eerst 1 uur met 90 km/u. De rest rijd je met 60 km/u. Hoe lang duurt de hele rit?",w:["Deel 1: 90 km in 1 uur","Rest: 150 − 90 = 60 km","Deel 2: 60 : 60 = 1 uur","Totaal: 1 + 1 = 2 uur"],a:"2 uur"},
+ l:"De gemiddelde snelheid is niet (90 + 60) : 2. Reken elk deel apart."},
+{u:"In een formule zet je getallen op de goede plek. Staat er iets tussen haakjes? Dat reken je eerst uit.",
+ s:["Zet elk getal op de goede plek.","Reken eerst uit wat tussen haakjes staat.","Doe dan keer en delen.","Doe als laatste plus en min."],
+ v:{t:"Kosten = 25 + 0,30 × (km − 100). Je rijdt 160 km. Wat zijn de kosten?",w:["160 − 100 = 60","0,30 × 60 = 18","25 + 18 = 43"],a:"€ 43"},
+ l:"Haakjes eerst, dan keer, dan plus."},
+{u:"Een maat kun je schatten met iets waarvan je de maat weet. Bijvoorbeeld een deur van 2 m of een stap van 75 cm. Je kijkt hoeveel keer zo groot het is.",
+ s:["Kies een bekende maat.","Schat hoe vaak die maat erin past.","Reken het uit en zeg: ongeveer."],
+ v:{t:"Een hotel is ongeveer 12 keer zo hoog als een deur. Hoe hoog is het hotel ongeveer?",w:["Deur: ongeveer 2 m","12 × 2 = 24"],a:"ongeveer 24 m"},
+ l:"Kies een bekende maat die past bij wat je schat: geen deur voor een pen."}
+],
+grootheden4:[
+{u:"Gewicht, lengte en inhoud reken je om met vaste factoren. Voordat je optelt of aftrekt, zet je alle maten in dezelfde eenheid.",
+ s:["Gewicht: 1 kg = 1.000 g.","Lengte: 1 m = 100 cm = 1.000 mm.","Inhoud: 1 l = 10 dl = 100 cl = 1.000 ml.","Kies één eenheid en reken dan pas."],
+ v:{t:"Een barkeeper heeft 1,5 l sap. Hij schenkt 4 glazen van 25 cl en 3 glazen van 1,5 dl. Hoeveel ml blijft er over?",w:["1,5 l = 1.500 ml","4 × 25 cl = 100 cl = 1.000 ml","3 × 1,5 dl = 4,5 dl = 450 ml","1.500 − 1.000 − 450 = 50 ml"],a:"50 ml"},
+ l:"Zet eerst alles in ml. Dan zie je niet over het hoofd dat cl en dl verschillen."},
+{u:"In het buitenland gebruiken ze soms andere eenheden of een andere munt. Je rekent om met een omrekenfactor die gegeven is. Bepaal eerst of je moet vermenigvuldigen of delen.",
+ s:["Schrijf de factor op als: 1 ... = ... .","Van de eenheid links naar rechts: vermenigvuldigen.","Andersom: delen.","Rond pas aan het eind af."],
+ v:{t:"1 euro = 1,08 dollar. Een excursie in New York kost 162 dollar. Hoeveel euro is dat?",w:["Dollar naar euro: delen door 1,08","162 : 1,08 = 150"],a:"€ 150"},
+ l:"Controleer: een dollar is minder waard dan een euro, dus het aantal euro is kleiner."},
+{u:"Bij inhoud vul je soms iets tot een deel van de inhoud. Dan reken je eerst uit hoeveel dat deel is. Daarna trek je af wat er al in zit.",
+ s:["Zet alles in dezelfde eenheid (bijvoorbeeld dl).","Reken het deel van de totale inhoud uit.","Trek af wat er al in zit."],
+ v:{t:"Een soeppan van 8 liter moet tot 3/4 gevuld worden. Er zit al 25 dl in. Hoeveel dl moet erbij?",w:["8 l = 80 dl","3/4 van 80 = 60 dl","60 − 25 = 35 dl"],a:"35 dl"},
+ l:"Vul tot het deel, niet tot de rand. Lees goed wat de vraag zegt."},
+{u:"Bij tijdsduur tel je minuten en uren op. Elke 60 minuten is één uur erbij. Kloktijden kun je in 24-uurs notatie schrijven.",
+ s:["Tel alle tijdsduren op in minuten.","Reken om: minuten : 60 = uren, de rest zijn minuten.","Tel op bij de begintijd.","Ga je over 24.00? Dan begin je weer bij 0.00."],
+ v:{t:"Een busreis vertrekt om 21.50 uur. De rit duurt 6 uur en 25 minuten, plus een pauze van 40 minuten. Hoe laat komt de bus aan?",w:["Totaal: 6 u 25 + 40 min = 7 u 05","21.50 + 7 uur = 4.50 uur (volgende dag)","4.50 + 5 minuten = 4.55 uur"],a:"4.55 uur de volgende ochtend"},
+ l:"Na 23.59 komt 0.00. Je komt dan op de volgende dag uit."},
+{u:"Het aantal dagen tussen twee datums tel je per maand. Je moet weten hoeveel dagen elke maand heeft.",
+ s:["Tel de dagen die nog over zijn in de eerste maand.","Tel de hele maanden daartussen.","Tel de dagen in de laatste maand.","Lees de vraag: tellen begin- en einddag mee?"],
+ v:{t:"Een seizoenscontract loopt van 15 juni tot en met 31 augustus. Hoeveel dagen is dat?",w:["Juni: 15 t/m 30 = 16 dagen","Juli: 31 dagen","Augustus: 31 dagen","16 + 31 + 31 = 78"],a:"78 dagen"},
+ l:"Van 15 t/m 30 juni zijn 16 dagen, niet 15. Beide dagen tellen mee."},
+{u:"Snelheid, afstand en tijd hangen samen: afstand = snelheid × tijd. Je kunt ook rekenen met hoe lang 1 km duurt.",
+ s:["Afstand = snelheid × tijd (tijd in uren).","Tijd = afstand : snelheid.","Snelheid = afstand : tijd.","Of: tijd per km × aantal km."],
+ v:{t:"Een hardloper loopt 1 km in 5 minuten en 30 seconden. Hoe lang doet hij over 10 km?",w:["5 min 30 s = 5,5 minuten","5,5 × 10 = 55 minuten"],a:"55 minuten"},
+ l:"30 seconden is 0,5 minuut, niet 0,3."},
+{u:"km/u en m/s zijn twee manieren om snelheid te schrijven. 1 km/u = 1.000 m per 3.600 s. Daarom deel je km/u door 3,6 voor m/s.",
+ s:["Van km/u naar m/s: deel door 3,6.","Van m/s naar km/u: vermenigvuldig met 3,6.","Controleer: het getal in m/s is altijd kleiner."],
+ v:{t:"Een hogesnelheidstrein rijdt 288 km/u. Hoeveel m/s is dat?",w:["288 : 3,6 = 80"],a:"80 m/s"},
+ l:"Deel door 3,6 en niet door 60 of 3.600."},
+{u:"Past iets of niet? Dat vergelijk je pas goed als alle maten in dezelfde eenheid staan. Je vergelijkt breedte, hoogte en diepte apart.",
+ s:["Zet alle maten in dezelfde eenheid.","Vergelijk elke maat apart.","Past één maat niet? Dan past het niet (tenzij je het kunt draaien)."],
+ v:{t:"Een handbagagevak is 55 × 40 × 23 cm. Jouw koffer is 0,52 m × 380 mm × 25 cm. Past de koffer?",w:["0,52 m = 52 cm (past, ≤ 55)","380 mm = 38 cm (past, ≤ 40)","25 cm > 23 cm (past niet)"],a:"Nee, de koffer is 2 cm te dik"},
+ l:"Eén te grote maat is genoeg om niet te passen."},
+{u:"Op een etiket staan gegevens per 100 ml of per 100 gram. Wil je een andere hoeveelheid weten? Reken uit hoeveel keer 100 ml je hebt.",
+ s:["Zoek de waarde per 100 ml (of 100 g).","Deel je hoeveelheid door 100.","Vermenigvuldig met de waarde per 100 ml.","Reken om naar de gevraagde eenheid (1 g = 1.000 mg)."],
+ v:{t:"Een energiedrank bevat 32 mg cafeïne per 100 ml. Een blikje is 250 ml. Hoeveel gram cafeïne zit in 4 blikjes?",w:["Per blikje: 2,5 × 32 = 80 mg","4 blikjes: 4 × 80 = 320 mg","320 mg : 1.000 = 0,32 g"],a:"0,32 g"},
+ l:"mg naar g is delen door 1.000, niet door 100."},
+{u:"In een formule vul je elk getal in op de goede plek. Kijk goed welke eenheid de formule vraagt. Haakjes reken je eerst uit.",
+ s:["Kijk welke eenheden de formule gebruikt.","Reken je gegevens om naar die eenheden.","Vul in en reken eerst wat tussen haakjes staat.","Zet de juiste eenheid bij je antwoord."],
+ v:{t:"Benodigde kg ijs = (aantal gasten × 0,8 + 20) : 10. Een gala heeft 350 gasten. Hoeveel kg ijs is nodig?",w:["350 × 0,8 = 280","280 + 20 = 300","300 : 10 = 30"],a:"30 kg ijs"},
+ l:"Vraagt de formule cm en heb jij m? Reken dan eerst om."},
+{u:"Bij een opgave in meerdere stappen reken je eerst om en daarna deel of vermenigvuldig je. Je schrijft elke stap op.",
+ s:["Bepaal wat er gevraagd wordt.","Reken alle maten om naar dezelfde eenheid.","Deel of vermenigvuldig.","Rond af zoals het hoort bij de situatie."],
+ v:{t:"Een rol slingers is 12 m. Je knipt stukken van 45 cm. Hoeveel hele stukken krijg je, en hoeveel cm blijft over?",w:["12 m = 1.200 cm","1.200 : 45 = 26,67 → 26 hele stukken","26 × 45 = 1.170 cm","1.200 − 1.170 = 30 cm over"],a:"26 stukken, 30 cm over"},
+ l:"Hier rond je naar beneden af: een half stuk is geen heel stuk."}
+]
+});
+Object.assign(BOEKEN,{
+meetkunde2:[
+{u:"Een kaart is kleiner dan het echt is. Op de kaart staat hoeveel km 1 cm is. Daarmee reken je de echte afstand uit.",
+ s:["Meet de afstand op de kaart in cm.","Kijk hoeveel km 1 cm is.","Doe de cm keer dat aantal km.","Ga je heen en terug? Doe dan keer 2."],
+ v:{t:"Op de kaart is 1 cm 2 km. Het strand is 4 cm van de camping. Je fietst heen en terug. Hoeveel km fiets je?",w:["Heen: 4 × 2 = 8 km","Heen en terug: 8 × 2 = 16 km"],a:"16 km"},
+ l:"Lees goed of het om heen gaat, of om heen en terug."},
+{u:"De oppervlakte is hoeveel ruimte een vlak heeft. Bijvoorbeeld een vloer. Je rekent het uit in vierkante meter: m².",
+ s:["Meet de lengte.","Meet de breedte.","Doe lengte × breedte.","Zet m² achter je antwoord."],
+ v:{t:"Een hotelkamer is 5 m lang en 4 m breed. Wat is de oppervlakte?",w:["5 × 4 = 20"],a:"20 m²"},
+ l:"Oppervlakte is keer. Plus is voor de omtrek."},
+{u:"Een kubus is een blok dat even lang, breed en hoog is. Elke kant heet een ribbe. De inhoud is hoeveel erin past.",
+ s:["Meet 1 ribbe.","Doe ribbe × ribbe × ribbe.","Zet m³ of cm³ achter je antwoord."],
+ v:{t:"Een opbergkist is een kubus met ribbe 2 m. Wat is de inhoud?",w:["2 × 2 × 2 = 8"],a:"8 m³"},
+ l:"Doe 3 keer de ribbe keer, niet 3 × de ribbe."},
+{u:"Om een veld zet je een hek. Je wilt weten hoeveel hekken je nodig hebt. Tel alle kanten op. Dat is de omtrek.",
+ s:["Tel alle kanten op.","Deel door de lengte van 1 hek.","Is het een kommagetal? Koop een hek meer."],
+ v:{t:"Een speelveld is 20 m lang en 10 m breed. Een hek is 3 m. Hoeveel hekken heb je nodig?",w:["Omtrek: 20 + 10 + 20 + 10 = 60 m","60 : 3 = 20"],a:"20 hekken"},
+ l:"Vergeet geen kant. Een rechthoek heeft 4 kanten."},
+{u:"In een bak past een bepaalde hoeveelheid. Reken je in dm? Dan krijg je liters. 1 dm³ is 1 liter.",
+ s:["Zet de maten in dm. 1 m = 10 dm.","Doe lengte × breedte × hoogte. Dat zijn liters.","Deel door de liters van 1 zak.","Rond naar beneden af. Een halve zak past niet helemaal."],
+ v:{t:"Een plantenbak is 10 dm lang, 4 dm breed en 5 dm hoog. Een zak aarde is 40 liter. Hoeveel zakken passen erin?",w:["10 × 4 × 5 = 200 liter","200 : 40 = 5"],a:"5 zakken"},
+ l:"Wil je de bak helemaal vol? Rond dan naar boven af."},
+{u:"Op een foto zie je een kant van een gebouw. Waar stond de fotograaf? Aan de kant die je ziet.",
+ s:["Kijk welke kant van het gebouw op de foto staat.","Zoek die kant op de plattegrond.","Daar stond de fotograaf."],
+ v:{t:"Op de foto zie je de ingang van het museum. De ingang is aan de zuidkant. Waar stond de fotograaf?",w:["Je ziet de zuidkant","De fotograaf stond aan de zuidkant"],a:"Aan de zuidkant"},
+ l:"Zie je twee kanten? Dan stond de fotograaf op de hoek."},
+{u:"Een nieuwe vloer betaal je per m². Reken eerst de oppervlakte uit. Doe dat keer de prijs.",
+ s:["Doe lengte × breedte. Dat is de oppervlakte in m².","Doe de m² keer de prijs per m²."],
+ v:{t:"Een kamer is 6 m lang en 3 m breed. Laminaat kost € 15 per m². Wat kost de vloer?",w:["6 × 3 = 18 m²","18 × 15 = € 270"],a:"€ 270"},
+ l:"Reken eerst de m² uit. Pas daarna de prijs."},
+{u:"Je kunt een vloer schatten. Je vergelijkt met iets waarvan je de maat kent. Een bad is ongeveer 1,7 m lang. Een deur is ongeveer 2 m hoog.",
+ s:["Kies iets bekends.","Kijk hoe vaak het erin past, in de lengte en de breedte.","Reken lengte × breedte uit."],
+ v:{t:"Een badkamer is ongeveer 2 baden lang en 1 bad breed. Hoe groot is de vloer ongeveer?",w:["Lengte: 2 × 1,7 = 3,4 m","Breedte: ongeveer 1,7 m","3,4 × 1,7 = ongeveer 5,8 m²"],a:"ongeveer 6 m²"},
+ l:"Een schatting rond je af. Zeg \"ongeveer\"."},
+{u:"De inhoud van een doos reken je uit met lengte × breedte × hoogte. Wil je m³? Maak dan eerst alle maten meter.",
+ s:["Maak alle maten meter. 50 cm = 0,5 m.","Doe lengte × breedte × hoogte.","Zet m³ achter je antwoord."],
+ v:{t:"Een kist is 2 m lang, 1 m breed en 50 cm hoog. Wat is de inhoud in m³?",w:["50 cm = 0,5 m","2 × 1 × 0,5 = 1"],a:"1 m³"},
+ l:"Reken niet met m en cm door elkaar."},
+{u:"De omtrek is de lengte rondom. Je loopt een keer helemaal rond. Je telt alle kanten op.",
+ s:["Tel alle kanten op.","Staat het in cm? Deel door 100 voor meter."],
+ v:{t:"Een kamer is 400 cm lang en 300 cm breed. Wat is de omtrek in meter?",w:["400 + 300 + 400 + 300 = 1400 cm","1400 : 100 = 14"],a:"14 m"},
+ l:"Omtrek is plus. Oppervlakte is keer."},
+{u:"Een route volg je met links, rechts en windrichtingen. Noord is boven op de kaart. Draai je rechtsaf? Dan draai je met de klok mee.",
+ s:["Kijk welke kant je op loopt.","Rechtsaf: noord wordt oost, oost wordt zuid.","Linksaf: noord wordt west, west wordt zuid."],
+ v:{t:"Je loopt naar het noorden. Je gaat rechtsaf. Daarna weer rechtsaf. Welke kant loop je nu op?",w:["Noord, rechtsaf: oost","Oost, rechtsaf: zuid"],a:"Naar het zuiden"},
+ l:"Op de kaart: noord boven, zuid onder, oost rechts, west links."}
+],
+meetkunde3:[
+{u:"De inhoud van een bak reken je uit met lengte × breedte × hoogte. In cm krijg je cm³. 1.000 cm³ is 1 liter.",
+ s:["Meet alle maten in cm.","Doe lengte × breedte × hoogte = cm³.","Deel door 1.000 voor liters."],
+ v:{t:"Een koelbox is 50 cm lang, 30 cm breed en 40 cm hoog. Hoeveel liter is dat?",w:["50 × 30 × 40 = 60.000 cm³","60.000 : 1.000 = 60"],a:"60 liter"},
+ l:"1 liter = 1 dm³ = 1.000 cm³."},
+{u:"Bij grote bakken reken je in m³. Je zet alle maten eerst in meter. Daarna doe je lengte × breedte × hoogte.",
+ s:["Zet alle maten in meter.","Doe lengte × breedte × hoogte.","Zet m³ achter je antwoord."],
+ v:{t:"Een zwembadje is 4 m lang, 250 cm breed en 80 cm diep. Hoeveel m³ water past erin?",w:["250 cm = 2,5 m en 80 cm = 0,8 m","4 × 2,5 × 0,8 = 8"],a:"8 m³"},
+ l:"1 m³ is 1.000 liter. 8 m³ is dus 8.000 liter."},
+{u:"Oppervlakte reken je uit in m². Zet de maten eerst in meter. Met de prijs per m² weet je wat iets kost.",
+ s:["Zet de maten in meter.","Lengte × breedte = m².","Doe de m² keer de prijs per m²."],
+ v:{t:"Een terras is 6 m bij 450 cm. Tegels kosten € 22 per m². Wat kosten de tegels?",w:["450 cm = 4,5 m","6 × 4,5 = 27 m²","27 × 22 = € 594"],a:"€ 594"},
+ l:"Reken de m² uit voordat je met de prijs rekent."},
+{u:"Staat er iets in de tuin, zoals een schuur? Dan reken je eerst de hele tuin uit. Daarna haal je de schuur eraf.",
+ s:["Reken de oppervlakte van de hele tuin uit.","Reken de oppervlakte van de schuur uit.","Hele tuin min schuur."],
+ v:{t:"Een tuin is 12 m bij 8 m. Er staat een schuur van 3 m bij 2 m. Hoeveel m² gras kan er komen?",w:["Tuin: 12 × 8 = 96 m²","Schuur: 3 × 2 = 6 m²","96 − 6 = 90"],a:"90 m²"},
+ l:"Haal de schuur eraf, niet erbij."},
+{u:"Voor een hek reken je de omtrek uit. Soms komt er ergens geen hek, zoals bij een poort. Dat haal je eraf. Hekdelen koop je heel.",
+ s:["Tel alle zijden op.","Haal eraf waar geen hek komt.","Deel door de lengte van één hekdeel.","Rond naar boven af."],
+ v:{t:"Een terras is 15 m bij 9 m. Er komt een opening van 3 m. Een hekdeel is 2,5 m. Hoeveel hekdelen heb je nodig?",w:["Omtrek: 2 × 15 + 2 × 9 = 48 m","Zonder opening: 48 − 3 = 45 m","45 : 2,5 = 18"],a:"18 hekdelen"},
+ l:"Kom je uit op 18,2? Dan koop je 19 hekdelen."},
+{u:"Op een kaart staat soms: \"1 cm is 25 m\". Dan reken je de echte afstand uit met keer. Deel door 1.000 voor km.",
+ s:["Meet de afstand op de kaart in cm.","Doe keer het aantal meter per cm.","Deel door 1.000 voor km."],
+ v:{t:"Op een plattegrond van een pretpark is 1 cm 25 m. De ingang en de achtbaan liggen 18 cm uit elkaar. Hoe ver is dat echt?",w:["18 × 25 = 450 m","450 : 1.000 = 0,45 km"],a:"450 m (0,45 km)"},
+ l:"Kijk of de vraag meter of km wil."},
+{u:"Een schaalbalk is een streep op de kaart met een echte afstand erbij. Daarmee reken je uit hoeveel meter 1 cm is. Wandelen gaat ongeveer 5 km per uur.",
+ s:["Meet de schaalbalk. Hoeveel meter is 1 cm?","Meet de route en reken de echte afstand uit.","Looptijd: afstand : 5 km per uur."],
+ v:{t:"Een schaalbalk van 2 cm is 500 m. Een wandelroute is 30 cm op de kaart. Hoe lang loop je ongeveer?",w:["1 cm = 250 m","30 × 250 = 7.500 m = 7,5 km","7,5 : 5 = 1,5 uur"],a:"ongeveer 1,5 uur (1 uur en 30 minuten)"},
+ l:"1,5 uur is 1 uur en 30 minuten, niet 1 uur en 50 minuten."},
+{u:"Een model is kleiner dan het echt is. De schaal zegt hoeveel kleiner. Je zet beide maten in cm en deelt.",
+ s:["Zet de echte maat en de modelmaat in cm.","Deel de echte maat door de modelmaat.","Schrijf de schaal als 1 : uitkomst."],
+ v:{t:"Een bus is 12 m lang. Het speelgoedmodel is 30 cm. Wat is de schaal?",w:["12 m = 1.200 cm","1.200 : 30 = 40"],a:"1 : 40"},
+ l:"Zonder gelijke eenheden krijg je een verkeerde schaal."},
+{u:"Bij een route gebruik je links, rechts en windrichtingen. Rechtsaf draai je met de klok mee: noord wordt oost, oost wordt zuid. Linksaf gaat de andere kant op.",
+ s:["Bepaal welke kant je nu op gaat.","Rechtsaf: een kwartslag met de klok mee.","Linksaf: een kwartslag tegen de klok in.","Houd bij elke stap de richting bij."],
+ v:{t:"Je loopt vanaf het hotel naar het oosten. Je gaat linksaf en daarna weer linksaf. Welke richting loop je nu?",w:["Oost, linksaf: noord","Noord, linksaf: west"],a:"Naar het westen"},
+ l:"Twee keer dezelfde kant op draaien is omdraaien."},
+{u:"Op een foto zie je één of twee kanten van een gebouw. De fotograaf stond aan de kant die je ziet. Zie je twee kanten? Dan stond hij op de hoek.",
+ s:["Kijk welke kant(en) je ziet: met de ingang, de ramen, de toren.","Zoek die kant op de plattegrond.","Zet het standpunt aan die kant."],
+ v:{t:"Op de foto zie je de ingang (zuidkant) links en het terras (westkant) rechts. Waar stond de fotograaf?",w:["Je ziet de zuidkant en de westkant","Dat is de hoek tussen zuid en west"],a:"Aan de zuidwestkant"},
+ l:"Wat links op de foto staat, staat voor de fotograaf ook links."},
+{u:"Je kunt een oppervlakte schatten met maten die je kent. Een kamer is ongeveer 2,5 m hoog. Een deur is ongeveer 2 m hoog en 0,9 m breed.",
+ s:["Kies een bekende maat.","Schat hoe vaak die past in de lengte en de breedte.","Reken lengte × breedte uit.","Zeg: ongeveer."],
+ v:{t:"Een muur is ongeveer 5 deuren breed en zo hoog als een kamer. Hoe groot is de muur ongeveer?",w:["Breedte: 5 × 0,9 = 4,5 m","Hoogte: ongeveer 2,5 m","4,5 × 2,5 = 11,25 m²"],a:"ongeveer 11 m²"},
+ l:"Rond een schatting af. Een precies antwoord past niet bij een schatting."}
+],
+meetkunde4:[
+{u:"De oppervlakte van een rechthoek is lengte × breedte. Staan de maten in cm of mm, reken ze dan eerst om naar meter. Zo krijg je m².",
+ s:["Reken alle maten om naar meter (cm : 100, mm : 1.000).","Bereken lengte × breedte.","Zet m² achter je antwoord."],
+ v:{t:"Een balie heeft een blad van 2.400 mm bij 650 mm. Hoeveel m² is het blad?",w:["2.400 mm = 2,4 m","650 mm = 0,65 m","2,4 × 0,65 = 1,56"],a:"1,56 m²"},
+ l:"Reken eerst om en vermenigvuldig dan. cm² naar m² is delen door 10.000, niet door 100."},
+{u:"De omtrek is de lengte van alle zijden samen. Wil je materiaal in stukken kopen? Deel de omtrek door de lengte van één stuk en rond naar boven af.",
+ s:["Tel alle zijden op.","Haal openingen eraf als die er zijn.","Deel door de lengte van één stuk.","Rond naar boven af."],
+ v:{t:"Rond een zwembad van 25 m bij 12,5 m komt een rand van tegels van 60 cm lang. Hoeveel tegels zijn nodig?",w:["Omtrek: 2 × 25 + 2 × 12,5 = 75 m","75 m = 7.500 cm","7.500 : 60 = 125"],a:"125 tegels"},
+ l:"Een uitkomst als 124,3 wordt 125: met minder kom je niet rond."},
+{u:"De totale oppervlakte van een kubus of balk is de som van alle zijvlakken. Een kubus heeft 6 gelijke vlakken. Een balk heeft 3 paar gelijke vlakken.",
+ s:["Kubus: ribbe × ribbe × 6.","Balk: bereken l × b, l × h en b × h.","Tel die drie op en doe × 2."],
+ v:{t:"Een cadeaudoos is 40 cm lang, 30 cm breed en 20 cm hoog. Hoeveel cm² inpakpapier is minimaal nodig?",w:["40 × 30 = 1.200","40 × 20 = 800","30 × 20 = 600","2 × (1.200 + 800 + 600) = 5.200"],a:"5.200 cm²"},
+ l:"Verwar oppervlakte (cm²) niet met inhoud (cm³)."},
+{u:"De inhoud van een ruimte met een rechte vloer en rechte wanden bereken je met oppervlakte × hoogte. Alle maten moeten in meter staan.",
+ s:["Bereken de oppervlakte van de vloer in m².","Zet de hoogte in meter.","Inhoud = oppervlakte × hoogte, in m³."],
+ v:{t:"Een vergaderzaal heeft een vloer van 84 m² en is 320 cm hoog. Wat is de inhoud?",w:["320 cm = 3,2 m","84 × 3,2 = 268,8"],a:"268,8 m³"},
+ l:"Bij een L-vormige vloer reken je eerst de oppervlakte in twee rechthoeken uit."},
+{u:"Een cilinder heeft een ronde bodem. De inhoud is π × straal × straal × hoogte. De straal is de helft van de diameter. Met 1.000 cm³ = 1 liter reken je om.",
+ s:["Straal = diameter : 2.","Inhoud = π × r × r × h (π ≈ 3,14).","Werk je in cm, dan deel je door 1.000 voor liters.","Voor kg: 1 liter water weegt 1 kg."],
+ v:{t:"Een soepketel heeft een diameter van 40 cm en is 50 cm hoog. Hoeveel liter past erin?",w:["Straal: 40 : 2 = 20 cm","3,14 × 20 × 20 × 50 = 62.800 cm³","62.800 : 1.000 = 62,8"],a:"ongeveer 62,8 liter"},
+ l:"Gebruik de straal, niet de diameter. Met de diameter wordt je antwoord 4 keer te groot."},
+{u:"Met een kaartschaal reken je de echte afstand uit: kaartafstand × schaalgetal. Dat geeft centimeters. Deel door 100.000 voor kilometers.",
+ s:["Meet de kaartafstand in cm.","Vermenigvuldig met het schaalgetal: echte afstand in cm.","Deel door 100.000 voor km.","Reken daarna verder met wat de vraag wil."],
+ v:{t:"Op een kaart met schaal 1 : 50.000 is een fietsroute 23 cm. Een fietsverhuur rekent € 0,15 per km. Wat kost de rit?",w:["23 × 50.000 = 1.150.000 cm","1.150.000 : 100.000 = 11,5 km","11,5 × 0,15 = € 1,725"],a:"€ 1,73"},
+ l:"Tel de nullen goed: van cm naar km is 5 nullen."},
+{u:"Met schaal en snelheid reken je een reistijd uit. Eerst bepaal je de echte afstand. Daarna deel je door de snelheid.",
+ s:["Bereken de echte afstand; vergeet heen en terug niet.","Tijd in uren = afstand : snelheid.","Tijd in minuten = uren × 60."],
+ v:{t:"Op een kaart (1 : 100.000) ligt een strand 9 cm van het hotel. Een pendelbus rijdt heen en terug met 45 km/u. Hoeveel minuten rijdt de bus in totaal?",w:["9 × 100.000 = 900.000 cm = 9 km","Heen en terug: 18 km","18 : 45 = 0,4 uur","0,4 × 60 = 24 minuten"],a:"24 minuten"},
+ l:"0,4 uur is 24 minuten, niet 40 minuten."},
+{u:"Op een bouwtekening of plattegrond staan maten meestal in mm. Je rekent om naar meter en berekent dan hoeveel materiaal je nodig hebt. Pakken rond je naar boven af.",
+ s:["Zet de maten van mm naar m (: 1.000).","Bereken de benodigde oppervlakte of lengte.","Deel door de inhoud van één pak.","Rond naar boven af."],
+ v:{t:"Een receptievloer is 6.400 mm bij 3.750 mm. Een pak laminaat dekt 2,2 m². Hoeveel pakken zijn nodig?",w:["6,4 × 3,75 = 24 m²","24 : 2,2 = 10,9"],a:"11 pakken"},
+ l:"Leveranciers adviseren vaak 5 tot 10% extra voor zaagverlies. Kijk of de vraag dat noemt."},
+{u:"Hoeveel dozen passen in een ruimte? Je deelt per richting: lengte, breedte en hoogte. Elke uitkomst rond je omlaag af, want halve dozen passen niet. Daarna vermenigvuldig je.",
+ s:["Zet alle maten in dezelfde eenheid.","Deel lengte door lengte, breedte door breedte, hoogte door hoogte.","Rond elke uitkomst omlaag af.","Vermenigvuldig de drie aantallen."],
+ v:{t:"Een opslagruimte is 3 m lang, 2 m breed en 2,5 m hoog. Een doos is 60 × 40 × 50 cm. Hoeveel dozen passen erin (zo neergezet)?",w:["Lengte: 300 : 60 = 5","Breedte: 200 : 40 = 5","Hoogte: 250 : 50 = 5","5 × 5 × 5 = 125"],a:"125 dozen"},
+ l:"Deel niet de inhoud van de ruimte door de inhoud van een doos. Dan tel je halve dozen mee."},
+{u:"Materiaal met een vaste breedte, zoals tapijt van een rol, kun je in twee richtingen leggen. Je berekent voor beide richtingen hoeveel banen nodig zijn en hoeveel meter dat is.",
+ s:["Richting 1: breedte kamer : rolbreedte = aantal banen (naar boven afronden).","Elke baan is zo lang als de kamer in die richting.","Bereken de totale lengte; doe hetzelfde voor richting 2.","Kies de richting met de minste meters."],
+ v:{t:"Een kamer is 5 m bij 3,5 m. Tapijt is 4 m breed. Welke richting is voordeliger?",w:["Banen langs 5 m: 3,5 : 4 → 1 baan van 5 m = 5 m","Banen langs 3,5 m: 5 : 4 = 1,25 → 2 banen van 3,5 m = 7 m"],a:"Leg de baan in de lengte van 5 m: 5 m tapijt"},
+ l:"Rond het aantal banen altijd naar boven af."},
+{u:"Bij een foto of aanzicht bepaal je het standpunt met de plattegrond. Je zoekt welke kant van het gebouw zichtbaar is en wat links en rechts staat.",
+ s:["Bepaal welke gevel(s) je ziet.","Zoek kenmerken: ingang, toren, ramen, bomen.","Kijk wat links en rechts op de foto staat.","Plaats het standpunt aan die kant, op de juiste hoek."],
+ v:{t:"Op een foto staat de toren van het kasteel links en de brug rechts. Op de plattegrond zitten beide aan de oostgevel: de toren in het zuiden, de brug in het noorden. Waar stond de fotograaf?",w:["Je ziet de oostgevel, dus je staat aan de oostkant en kijkt naar het westen","Kijk je naar het westen, dan is zuid links en noord rechts","Toren (zuid) links en brug (noord) rechts: dat klopt"],a:"Aan de oostkant van het kasteel, kijkend naar het westen"},
+ l:"Kijk je naar het westen, dan heb je het noorden rechts. Kijk je naar het oosten, dan heb je het noorden links."},
+{u:"Een route stel je samen door stukken uit een tabel of kaart op te tellen. Met de totale afstand en de tijd bereken je de gemiddelde snelheid.",
+ s:["Kies de stukken van de route en tel de afstanden op (in km).","Bepaal de totale tijd in minuten.","Snelheid = afstand : tijd in minuten × 60 (km/u)."],
+ v:{t:"Een fietstocht gaat Hotel – Molen 7,5 km, Molen – Strand 6 km, Strand – Hotel 4,5 km. De tocht duurt 1 uur en 12 minuten. Wat is de gemiddelde snelheid?",w:["Afstand: 7,5 + 6 + 4,5 = 18 km","Tijd: 72 minuten","18 : 72 × 60 = 15"],a:"15 km/u"},
+ l:"Pauzes tellen niet mee als de vraag de fietstijd bedoelt."},
+{u:"Een oppervlakte kun je schatten met bekende maten. Een binnendeur is ongeveer 2 m hoog en 0,9 m breed. Een kamer is ongeveer 2,5 m hoog. Ramen en deuren trek je af.",
+ s:["Schat lengte en hoogte met bekende maten.","Bereken de oppervlakte van de muur.","Trek deuren en ramen af.","Rond af en zeg: ongeveer."],
+ v:{t:"Een muur is ongeveer 6 deuren breed en zo hoog als een kamer. In de muur zit één deur. Hoeveel m² moet je ongeveer schilderen?",w:["Breedte: 6 × 0,9 = 5,4 m","Muur: 5,4 × 2,5 = 13,5 m²","Deur: 2 × 0,9 = 1,8 m²","13,5 − 1,8 = 11,7 m²"],a:"ongeveer 12 m²"},
+ l:"Een schatting is niet exact. Rond logisch af."}
+]
+});
+Object.assign(BOEKEN,{
+informatie2:[
+{u:"Een prijs kan per maand of per jaar zijn. Wil je ze vergelijken? Maak dan van alles een prijs per jaar. Een jaar heeft 12 maanden.",
+ s:["Zoek de prijs per maand.","Doe die keer 12.","Nu heb je de prijs per jaar.","Vergelijk met de andere prijs per jaar."],
+ v:{t:"Een sportschool kost € 25 per maand. Of € 280 per jaar. Wat is goedkoper?",w:["Per maand: 25 × 12 = € 300 per jaar","Per jaar: € 280"],a:"€ 280 per jaar is goedkoper"},
+ l:"Vergelijk alleen prijzen die over dezelfde tijd gaan."},
+{u:"In een tabel staan veel producten. Je zoekt het product dat bij jou past. Streep weg wat niet past. Kies uit wat overblijft.",
+ s:["Schrijf op wat je wilt. Bijvoorbeeld: met wifi, onder € 80.","Streep producten weg die niet passen.","Kies uit wat overblijft."],
+ v:{t:"Hotel A: € 75, geen wifi. Hotel B: € 90, wel wifi. Hotel C: € 70, wel wifi. Je wilt wifi en niet meer dan € 80. Welk hotel kies je?",w:["A: geen wifi, wegstrepen","B: te duur, wegstrepen","C: past"],a:"Hotel C"},
+ l:"Kijk naar alle eisen. Niet alleen naar de prijs."},
+{u:"In een diagram staan groepen met getallen. Soms moet je een paar groepen samen nemen. Dan tel je ze op.",
+ s:["Lees de vraag. Welke groepen heb je nodig?","Lees de getallen van die groepen af.","Tel ze op."],
+ v:{t:"In een diagram staan bezoekers: maandag 40, dinsdag 35, zaterdag 90, zondag 85. Hoeveel bezoekers waren er in het weekend?",w:["Weekend: zaterdag en zondag","90 + 85 = 175"],a:"175 bezoekers"},
+ l:"Tel alleen de groepen op die bij de vraag horen."},
+{u:"In een grafiek gaat een lijn omhoog en omlaag. Waar daalt hij het meest? Reken steeds het verschil uit tussen twee punten.",
+ s:["Lees elk punt af.","Reken het verschil uit met het punt ervoor.","Het grootste verschil omlaag is de grootste daling."],
+ v:{t:"Gasten per maand: augustus 500, september 350, oktober 300, november 200. Waar daalt het aantal het meest?",w:["aug naar sep: 500 − 350 = 150","sep naar okt: 350 − 300 = 50","okt naar nov: 300 − 200 = 100"],a:"Van augustus naar september (150 minder)"},
+ l:"Een steile lijn betekent een groot verschil."},
+{u:"In een grafiek zoek je soms het hoogste punt. Dat is het grootste getal. Je leest af welk getal erbij hoort.",
+ s:["Zoek het hoogste punt van de lijn.","Ga recht naar links naar de as.","Lees het getal af.","Ga recht naar beneden. Daar staat wanneer het was."],
+ v:{t:"Een lijn laat de temperatuur zien. Het hoogste punt staat boven 14.00 uur. Links lees je 28 af. Wat zegt dat?",w:["Hoogste punt: 28","Tijd: 14.00 uur"],a:"Om 14.00 uur was het het warmst: 28 graden"},
+ l:"Kijk goed in welke stappen de as gaat: per 1, per 5 of per 10."},
+{u:"Je moet op tijd ergens zijn. Je kijkt in de busdienstregeling. Ook de looptijd na de bus telt mee.",
+ s:["Hoe laat moet je er zijn?","Haal de looptijd eraf.","Haal de reistijd van de bus eraf.","Kies de laatste bus die dan nog op tijd is."],
+ v:{t:"Je moet om 9.00 uur op stage zijn. De bus rijdt 20 minuten. Daarna loop je 5 minuten. Bussen: 8.15, 8.30, 8.45. Welke bus neem je?",w:["9.00 − 5 minuten = 8.55","8.55 − 20 minuten = 8.35","Laatste bus vóór 8.35: 8.30"],a:"De bus van 8.30 uur"},
+ l:"De bus van 8.45 is te laat. Dan ben je pas om 9.10 uur op stage."},
+{u:"Soms heb je een grafiek en een tabel. In de ene staat hoeveel je gebruikt. In de andere staat de prijs. Je hebt ze allebei nodig.",
+ s:["Zoek in de tabel de prijs.","Zoek in de grafiek hoeveel je gebruikt.","Doe die twee keer elkaar."],
+ v:{t:"Uit de grafiek: je belt 300 minuten. Uit de tabel: 1 minuut kost € 0,05. Wat betaal je?",w:["300 × 0,05 = 15"],a:"€ 15"},
+ l:"Kijk of de prijs per minuut of per uur is."},
+{u:"In een diagram staan soms procenten. Weet je het totaal? Dan kun je het aantal uitrekenen.",
+ s:["Zoek het totaal.","Deel het totaal door 100. Dat is 1%.","Doe dat keer het procent."],
+ v:{t:"Er zijn 600 gasten. In het diagram staat: 15% komt met de trein. Hoeveel gasten zijn dat?",w:["1% = 600 : 100 = 6","15% = 6 × 15 = 90"],a:"90 gasten"},
+ l:"Een procent is geen aantal. Reken het eerst om."},
+{u:"In een plaatjesdiagram staat elk plaatje voor een aantal. Bijvoorbeeld 1 plaatje is 10 gasten. Je telt de plaatjes en rekent het aantal uit.",
+ s:["Kijk wat 1 plaatje is.","Tel de plaatjes.","Een half plaatje is de helft.","Doe het aantal plaatjes keer wat 1 plaatje is."],
+ v:{t:"1 koffertje is 10 reizigers. Bij juli staan 4 en een half koffertje. Hoeveel reizigers zijn dat?",w:["4 koffertjes: 4 × 10 = 40","Half koffertje: 5","40 + 5 = 45"],a:"45 reizigers"},
+ l:"Een half plaatje telt ook mee."},
+{u:"Wat is het verschil tussen hoog en laag? Zoek het hoogste getal. Zoek het laagste getal. Doe hoogste min laagste.",
+ s:["Zoek het hoogste getal.","Zoek het laagste getal.","Doe hoogste min laagste."],
+ v:{t:"Prijzen van een vlucht: ma € 120, di € 95, wo € 80, do € 140. Wat is het verschil tussen de duurste en de goedkoopste dag?",w:["Duurste: € 140","Goedkoopste: € 80","140 − 80 = 60"],a:"€ 60"},
+ l:"Pak niet de eerste en de laatste. Zoek echt de hoogste en de laagste."},
+{u:"Met een prijstabel reken je uit wat alles samen kost. Je zoekt bij elk ding de goede prijs. Je doet keer het aantal. Daarna tel je alles op.",
+ s:["Zoek de goede prijs in de tabel.","Doe keer het aantal.","Doe dat bij alles.","Tel alles op."],
+ v:{t:"Prijstabel: volwassene € 12, kind € 8. Je gaat met 2 volwassenen en 3 kinderen. Wat kost het?",w:["Volwassenen: 2 × 12 = € 24","Kinderen: 3 × 8 = € 24","24 + 24 = 48"],a:"€ 48"},
+ l:"Kijk of er een andere prijs is voor kinderen of groepen."},
+{u:"In een staafdiagram is elke staaf een getal. Het verschil tussen twee staven reken je uit met min.",
+ s:["Lees de eerste staaf af.","Lees de tweede staaf af.","Doe groot min klein."],
+ v:{t:"De staaf van de camping is 80. De staaf van het hotel is 120. Wat is het verschil?",w:["120 − 80 = 40"],a:"40"},
+ l:"Kijk goed langs de as. Een staaf eindigt soms tussen twee getallen."}
+],
+informatie3:[
+{u:"Uit een diagram lees je getallen af. Soms staat bij de as een eenheid, zoals \"× 10.000\". Dan zijn de getallen groter dan ze lijken.",
+ s:["Lees de getallen af die je nodig hebt.","Tel ze op.","Kijk naar de as: staat er \"× 10.000\"? Doe je antwoord keer 10.000."],
+ v:{t:"Een diagram toont bezoekers (× 10.000): mei 4, juni 6, juli 9. Hoeveel bezoekers zijn er in deze drie maanden samen?",w:["4 + 6 + 9 = 19","19 × 10.000 = 190.000"],a:"190.000 bezoekers"},
+ l:"Vergeet de eenheid bij de as niet. Dat is een veelgemaakte fout."},
+{u:"Waar gaat iets het meest omhoog of omlaag? Je rekent bij elke stap het verschil uit: nieuw min oud.",
+ s:["Lees alle punten af.","Reken bij elke stap uit: nieuw − oud.","Positief = stijging, negatief = daling.","Kies het grootste verschil."],
+ v:{t:"Overnachtingen: 2021: 3.200, 2022: 4.100, 2023: 4.600, 2024: 4.300. Waar is de grootste stijging?",w:["2021→2022: +900","2022→2023: +500","2023→2024: −300"],a:"Van 2021 naar 2022"},
+ l:"De hoogste waarde is niet altijd de grootste stijging."},
+{u:"In een rooster zoek je een getal met de goede rij en de goede kolom. Daarna reken je verder, bijvoorbeeld keer het aantal weken.",
+ s:["Zoek de goede rij (bijvoorbeeld je naam of dag).","Zoek de goede kolom (bijvoorbeeld de dienst).","Lees het getal af waar ze elkaar kruisen.","Reken verder."],
+ v:{t:"In een rooster staat dat Lisa op zaterdag 6 uur werkt. Ze verdient € 13 per uur. Wat verdient ze op zaterdagen in 4 weken?",w:["Per zaterdag: 6 × 13 = € 78","4 weken: 4 × 78 = € 312"],a:"€ 312"},
+ l:"Kijk of het rooster per dag of per week is."},
+{u:"Het verschil tussen twee getallen is groot min klein. Let op de eenheid, zoals duizend of miljoen.",
+ s:["Lees beide getallen af.","Doe groot min klein.","Zet de eenheid erbij."],
+ v:{t:"Schiphol had in jaar A 52,5 miljoen reizigers en in jaar B 61,9 miljoen. Wat is het verschil?",w:["61,9 − 52,5 = 9,4"],a:"9,4 miljoen reizigers (9.400.000)"},
+ l:"9,4 miljoen is 9.400.000, niet 9.400."},
+{u:"\"100% meer\" betekent twee keer zo veel. Je hebt dan het oude getal plus nog eens 100% erbij. 50% meer is anderhalf keer zo veel.",
+ s:["100% meer: × 2.","50% meer: × 1,5.","25% meer: × 1,25.","Vergelijk met het oude getal."],
+ v:{t:"Een pretpark had 2.000 bezoekers op maandag en 4.000 op zaterdag. Hoeveel procent meer bezoekers waren er op zaterdag?",w:["4.000 is 2 × 2.000","Twee keer zo veel = 100% meer"],a:"100% meer"},
+ l:"Twee keer zo veel is niet 200% meer. Het is 100% meer (of 200% van)."},
+{u:"Soms gebruik je een getal uit een grafiek samen met een percentage. Je leest eerst het aantal af. Daarna neem je het percentage van dat aantal.",
+ s:["Lees het aantal af uit de grafiek.","Schrijf het percentage als kommagetal.","Doe percentage × aantal."],
+ v:{t:"In de grafiek lees je af: in juli waren er 1.800 gasten. 35% daarvan kwam uit het buitenland. Hoeveel buitenlandse gasten waren er?",w:["0,35 × 1.800 = 630"],a:"630 gasten"},
+ l:"Lees de grafiek precies af. Een fout aflezen geeft een fout antwoord."},
+{u:"Bij een conclusie controleer je elke zin apart met de getallen. Let op woorden als \"meer dan de helft\", \"het meest\" en \"altijd\".",
+ s:["Lees één zin.","Zoek de getallen die erbij horen.","Reken na of de zin klopt.","Doe dat bij elke zin."],
+ v:{t:"Van 80 gasten kozen er 42 voor ontbijt. Klopt de zin: \"Meer dan de helft koos ontbijt\"?",w:["De helft van 80 = 40","42 is meer dan 40"],a:"Ja, de zin klopt"},
+ l:"\"De helft\" is precies 50%. \"Meer dan de helft\" moet daarboven zitten."},
+{u:"Aanbieders hebben verschillende prijzen en kortingen. Je rekent bij elke aanbieder uit wat het voor jouw situatie kost. Daarna kies je de laagste.",
+ s:["Schrijf op wat jij nodig hebt.","Reken per aanbieder de prijs uit.","Verwerk de korting.","Kies de laagste prijs."],
+ v:{t:"Je huurt een auto voor 5 dagen. A: € 40 per dag, 10% korting. B: € 35 per dag, geen korting. Wat is goedkoper?",w:["A: 5 × 40 = 200, korting 20, dus € 180","B: 5 × 35 = € 175"],a:"B is goedkoper (€ 175)"},
+ l:"De grootste korting is niet altijd het goedkoopst."},
+{u:"In een tekst staan getallen. Je zoekt welke staaf in het diagram daarbij past. Vergelijk de totalen en de losse delen.",
+ s:["Haal de getallen uit de tekst.","Bereken zo nodig het totaal.","Vergelijk met elke staaf.","Kies de staaf die bij alle getallen past."],
+ v:{t:"Tekst: \"Er kwamen 30 gasten per trein en 50 per auto.\" Staaf P: trein 30, auto 40. Staaf Q: trein 30, auto 50. Welke staaf past?",w:["Trein 30: P en Q","Auto 50: alleen Q"],a:"Staaf Q"},
+ l:"Controleer alle getallen, niet alleen het eerste."},
+{u:"In een cirkeldiagram staan percentages. Weet je hoeveel één groep is? Dan kun je het totaal uitrekenen. Soms horen meer stukken bij één groep.",
+ s:["Tel de percentages op die bij de groep horen.","Deel het aantal door dat percentage. Dat is 1%.","Doe dat keer 100."],
+ v:{t:"In een cirkeldiagram: Duitsland 20%, België 15%. Samen zijn dat 140 gasten. Hoeveel gasten zijn er in totaal?",w:["20% + 15% = 35%","1% = 140 : 35 = 4","100% = 4 × 100 = 400"],a:"400 gasten"},
+ l:"Alle stukken van een cirkeldiagram samen zijn 100%."},
+{u:"Twee lijnen in een grafiek kun je vergelijken, zoals kopen of huren. Waar de lijnen elkaar raken, kosten ze evenveel. Voor en na dat punt is een andere keus goedkoper.",
+ s:["Zoek het punt waar de lijnen elkaar raken.","Lees af bij welk aantal dat is.","Kijk welke lijn ervoor lager ligt en welke erna."],
+ v:{t:"Een fiets huren kost € 12 per dag. Kopen kost € 180. Na hoeveel dagen is kopen goedkoper?",w:["180 : 12 = 15 dagen: dan even duur","Na 15 dagen is huren duurder"],a:"Bij meer dan 15 dagen is kopen goedkoper"},
+ l:"Lager in de grafiek betekent goedkoper."},
+{u:"Met een wisselkoers reken je een bedrag om naar een andere munt. In een tabel zoek je de koers bij de goede datum.",
+ s:["Zoek de goede datum in de tabel.","Lees de koers af.","Doe het bedrag × de koers (als de koers zegt: 1 ... = ... euro).","Rond af op centen."],
+ v:{t:"Op 3 maart is 1 Brits pond € 1,17. Je betaalt 40 pond voor een musical. Hoeveel euro is dat?",w:["40 × 1,17 = 46,80"],a:"€ 46,80"},
+ l:"Kijk hoe de koers geschreven is. Staat er 1 euro = ... pond? Dan deel je."}
+],
+informatie4:[
+{u:"Een infographic of tabel laat vaak één deel zien, zoals \"dagelijks\". Wordt naar het andere deel gevraagd, dan reken je eerst 100% − dat percentage. Daarna neem je dat percentage van het totaal.",
+ s:["Zoek de juiste regel in de tabel of infographic.","Bereken het andere deel: 100% − gegeven percentage.","Neem dat percentage van het totaal."],
+ v:{t:"Uit een infographic: 64% van 2.500 hotelgasten gebruikt dagelijks de app. Hoeveel gasten gebruiken de app niet dagelijks?",w:["100% − 64% = 36%","0,36 × 2.500 = 900"],a:"900 gasten"},
+ l:"\"Niet dagelijks\" kan ook \"nooit\" bevatten. Lees wat de vraag precies wil."},
+{u:"Met een schema plan je bijvoorbeeld hoeveel velden of zalen je nodig hebt. Je rekent eerst uit hoeveel er tegelijk gebeurt. Daarna deel je door wat er per veld past.",
+ s:["Bepaal hoeveel wedstrijden of activiteiten tegelijk plaatsvinden.","Deel door wat er per veld of zaal past.","Rond naar boven af."],
+ v:{t:"Een toernooi heeft 22 teams. In elke ronde speelt elk team één wedstrijd van 2 teams. Per veld past één wedstrijd tegelijk. Hoeveel velden zijn nodig?",w:["Wedstrijden tegelijk: 22 : 2 = 11","11 : 1 = 11 velden"],a:"11 velden"},
+ l:"Rond naar boven af: één wedstrijd te veel heeft toch een veld nodig."},
+{u:"Bij een conclusie uit een diagram of tabel vergelijk je de getallen per regel. \"Het hoogst\" gaat over de grootste waarde. \"Het grootste verschil\" gaat over twee waarden samen.",
+ s:["Lees de uitspraak nauwkeurig.","Zoek de getallen die erbij horen.","Reken verschillen of percentages uit als dat nodig is.","Beoordeel: waar of niet waar?"],
+ v:{t:"Bezoekers 2023 en 2024: museum A 40.000 → 44.000, museum B 25.000 → 31.000. Klopt: \"Museum A heeft de grootste groei\"?",w:["A: +4.000 (10%)","B: +6.000 (24%)"],a:"Nee, museum B groeit meer, absoluut en in procenten"},
+ l:"Het hoogste aantal bezoekers betekent niet de grootste groei."},
+{u:"Een gemiddelde is totaal : aantal. Bij twee gegevens, zoals opbrengst en bezoekers, deel je het ene door het andere. Let op eenheden zoals \"× 1.000\".",
+ s:["Zoek het totaal (bijvoorbeeld opbrengst).","Zoek het aantal (bijvoorbeeld bezoekers).","Reken eenheden om (× 1.000).","Gemiddelde = totaal : aantal."],
+ v:{t:"Een festival had een opbrengst van € 1.890 (× 1.000) en 42 (× 1.000) bezoekers. Wat gaf een bezoeker gemiddeld uit?",w:["€ 1.890.000 : 42.000 = 45"],a:"€ 45 per bezoeker"},
+ l:"Staan beide in × 1.000? Dan kun je ook 1.890 : 42 doen. De duizendtallen vallen weg."},
+{u:"Soms combineer je percentages uit een diagram. Je werkt stap voor stap: eerst het ene percentage, dan het andere percentage van die uitkomst. Aan het eind rond je af zoals gevraagd.",
+ s:["Neem het eerste percentage van het totaal.","Neem het tweede percentage van die uitkomst.","Rond pas aan het eind af, bijvoorbeeld op een honderdtal."],
+ v:{t:"Een stad heeft 2,4 miljoen toeristen. 38% komt uit het buitenland. Van hen komt 15% uit Azië. Hoeveel Aziatische toeristen zijn dat, op een honderdtal?",w:["0,38 × 2.400.000 = 912.000","0,15 × 912.000 = 136.800"],a:"136.800"},
+ l:"Tel percentages niet op (38% + 15%). Het tweede percentage geldt voor een deel."},
+{u:"Een prijstabel en een formule gebruik je samen. De tabel geeft een tarief, vaak afhankelijk van het aantal. De formule zegt hoe je de totaalprijs berekent.",
+ s:["Bepaal het totaal aantal (bijvoorbeeld personen).","Kies de goede rij in de tabel.","Vul de formule in; reken haakjes eerst.","Controleer of het antwoord logisch is."],
+ v:{t:"Tabel: 1–19 personen € 32 p.p., 20–49 personen € 28 p.p. Formule: totaal = aantal × prijs p.p. + 75 (zaalhuur). Een groep van 24 personen. Wat is het totaal?",w:["24 personen: rij 20–49, € 28","24 × 28 = 672","672 + 75 = 747"],a:"€ 747"},
+ l:"Kies de rij op het totaal aantal, niet op een deel van de groep."},
+{u:"Een tarief kies je uit een tabel op basis van een waarde, bijvoorbeeld verbruik of grootte. Daarna verwerk je een korting per maand en reken je pas dan om naar de hele periode.",
+ s:["Zoek de rij die bij de waarde past.","Trek de korting per maand af.","Doe daarna × aantal maanden."],
+ v:{t:"Tabel internet: tot 100 Mbit € 35/mnd, tot 500 Mbit € 45/mnd. Je kiest 300 Mbit en krijgt € 7,50 korting per maand, 12 maanden. Wat betaal je in totaal?",w:["300 Mbit: rij tot 500 Mbit, € 45","45 − 7,50 = € 37,50","12 × 37,50 = € 450"],a:"€ 450"},
+ l:"Geldt de korting alleen de eerste maanden? Reken die maanden dan apart."},
+{u:"In een gestapeld staafdiagram staan blokken op elkaar. Elk blok is een groep. Je leest per kleur af waar het blok begint en eindigt. De hele staaf is het totaal.",
+ s:["Zoek de onderkant van het blok.","Zoek de bovenkant van het blok.","Bovenkant − onderkant = waarde van dat blok.","Vergelijk de totalen met de tabel."],
+ v:{t:"Een staaf voor juni: blauw (hotel) van 0 tot 350, oranje (camping) van 350 tot 600, groen (B&B) van 600 tot 680. Hoeveel gasten sliepen op de camping?",w:["600 − 350 = 250"],a:"250 gasten"},
+ l:"Het oranje blok is niet 600. Dat is de bovenkant, niet de waarde."},
+{u:"In een lijndiagram lees je een waarde af. Je zoekt het jaar onderaan, gaat recht omhoog naar de lijn en leest links af. Let op de stappen op de as.",
+ s:["Zoek de waarde op de horizontale as.","Ga recht omhoog naar de lijn.","Ga recht naar links en lees af; let op de stapgrootte.","Reken verder met de afgelezen waarde."],
+ v:{t:"De lijn staat in 2024 halverwege 60 en 80 (× 1.000 passagiers). Een ticket kost gemiddeld € 85. Wat is de omzet?",w:["Afgelezen: 70 × 1.000 = 70.000 passagiers","70.000 × 85 = 5.950.000"],a:"€ 5.950.000"},
+ l:"Kijk hoe groot één stap op de as is. Halverwege 60 en 80 is 70."},
+{u:"Een gemiddelde verandering per jaar is het verschil tussen begin en eind, gedeeld door het aantal jaren ertussen.",
+ s:["Bereken eindwaarde − beginwaarde.","Tel het aantal jaren ertussen (eindjaar − beginjaar).","Deel het verschil door het aantal jaren."],
+ v:{t:"Een camping had in 2018 12.400 overnachtingen en in 2024 15.400. Wat is de gemiddelde groei per jaar?",w:["15.400 − 12.400 = 3.000","2024 − 2018 = 6 jaar","3.000 : 6 = 500"],a:"500 overnachtingen per jaar"},
+ l:"Van 2018 tot 2024 is 6 jaar, niet 7."},
+{u:"Soms combineer je twee bronnen: bijvoorbeeld een tabel met omzet per kwartaal en een cirkeldiagram met percentages. Je berekent eerst het totaal uit de ene bron en neemt daarna het percentage uit de andere.",
+ s:["Tel uit de eerste bron het totaal op.","Zoek in de tweede bron het juiste percentage.","Neem dat percentage van het totaal."],
+ v:{t:"Omzet per kwartaal: € 120.000, € 180.000, € 260.000, € 140.000. Uit het cirkeldiagram: 15% is drankomzet. Hoeveel is de drankomzet in het hele jaar?",w:["Totaal: 120 + 180 + 260 + 140 = € 700.000","0,15 × 700.000 = 105.000"],a:"€ 105.000"},
+ l:"Gebruik het jaartotaal, niet één kwartaal, als het percentage over het hele jaar gaat."},
+{u:"Een uitspraak over snelheid of tijd controleer je met de gegevens. Snelheid in km/u is afstand in km : tijd in minuten × 60.",
+ s:["Zoek per uitspraak afstand en tijd.","Reken de tijd om naar minuten.","Snelheid = afstand : minuten × 60.","Vergelijk met de uitspraak."],
+ v:{t:"Uitspraak: \"De boot van Harlingen naar Terschelling (28 km) vaart sneller dan 30 km/u.\" De boot doet er 1 uur en 15 minuten over. Klopt dat?",w:["1 uur 15 min = 75 minuten","28 : 75 × 60 = 22,4 km/u"],a:"Nee, de boot vaart ongeveer 22,4 km/u"},
+ l:"Controleer elke uitspraak apart, ook als de eerste al fout is."}
+]
+});
+
 function route(){
   const h=location.hash.slice(1),dk=DOMS.map(x=>x[0]).join('|');
   const m=h.match(new RegExp(`^n([234])(?:-(${dk}))?$`));
   if(h==='raadsel')view='R';
   else if(h==='overzicht')view='O';
   else if(h==='webshop')view='W';
+  else if(h==='bibliotheek')view='B';
   else if(!m){view='start';lastLd='#start'}
   else{lvl=+m[1];lastLd='#'+h;if(m[2]){store.set('resume','#'+h);const nd=m[2];view='L';dom=nd;renderGoals()}else{view='D';dom=null}}
-  $('#pS').hidden=view!=='start';$('#pD').hidden=view!=='D';$('#pL').hidden=view!=='L';$('#pR').hidden=view!=='R';$('#pO').hidden=view!=='O';$('#pW').hidden=view!=='W';
+  $('#pS').hidden=view!=='start';$('#pD').hidden=view!=='D';$('#pL').hidden=view!=='L';$('#pR').hidden=view!=='R';$('#pO').hidden=view!=='O';$('#pW').hidden=view!=='W';$('#pB').hidden=view!=='B';
   if(!$('#toets').hidden&&(view!=='L'||location.hash.split('-')[0]!==`#n${lvl}`||!location.hash.endsWith(dom)))ttClose();
-  const back=$('#tB');back.hidden=!(view==='D'||view==='L');
+  const back=$('#tB');back.hidden=!(view==='D'||view==='L');back.parentNode.classList.toggle('vol',!back.hidden);
   if(view==='D'){back.href='#start';$('#tBl').textContent='Niveaus'}
   if(view==='L'){back.href=`#n${lvl}`;$('#tBl').textContent='Domeinen'}
-  $('#tL').href=(view==='R'||view==='O'||view==='W')?lastLd:'#start';
-  ['#tL','#tR','#tO','#tW'].forEach(x=>$(x).removeAttribute('aria-current'));
-  (view==='R'?$('#tR'):view==='O'?$('#tO'):view==='W'?$('#tW'):$('#tL')).setAttribute('aria-current','page');
-  $('#kick').textContent=view==='W'?'Albeda · Rekenen · Webshop':view==='O'?'Albeda · Rekenen · Mijn overzicht':view==='R'?'Albeda · Rekenen · Rekenraadsels':view==='start'?'Albeda · Rekenen':view==='D'?`Albeda · Rekenen · Niveau ${lvl}`:`Albeda · Rekenen · Niveau ${lvl} · ${DN[dom]}`;
-  if(view==='start')renderStart();if(view==='O')renderOv();if(view==='W'){renderShop();if(!store.get('lichaam-gekozen',false))chooseBody()}if(view==='D')renderDoms();
+  $('#tL').href=(view==='R'||view==='O'||view==='W'||view==='B')?lastLd:'#start';
+  ['#tL','#tR','#tO','#tW','#tA'].forEach(x=>$(x).removeAttribute('aria-current'));
+  (view==='R'?$('#tR'):view==='O'?$('#tO'):view==='W'?$('#tW'):view==='B'?$('#tA'):$('#tL')).setAttribute('aria-current','page');
+  $('#kick').textContent=view==='B'?'Albeda · Rekenen · Bibliotheek':view==='W'?'Albeda · Rekenen · Webshop':view==='O'?'Albeda · Rekenen · Mijn overzicht':view==='R'?'Albeda · Rekenen · Rekenraadsels':view==='start'?'Albeda · Rekenen':view==='D'?`Albeda · Rekenen · Niveau ${lvl}`:`Albeda · Rekenen · Niveau ${lvl} · ${DN[dom]}`;
+  if(view==='start')renderStart();if(view==='O')renderOv();if(view==='W'){renderShop();if(!store.get('lichaam-gekozen',false))chooseBody()}if(view==='D')renderDoms();if(view==='B')renderBieb();
   paintSt();
 }
 try{betaaldBijwerken()}catch(e){}
 function openRanglijstMenu(){if(typeof window.rsyncOpenRanglijst==='function'){window.rsyncOpenRanglijst();return}
   const ov=document.createElement('div');ov.className='mbov in';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.innerHTML='<div class="mbwin" style="display:block"><p class="mbkop">Ranglijst</p><p class="mbsub">De ranglijst werkt alleen als je bent ingelogd op studenten.tlctools.nl.</p><button class="btn buy" id="rkok">Oké</button></div>';document.body.appendChild(ov);const c=()=>ov.remove();ov.querySelector('#rkok').onclick=c;ov.onclick=e=>{if(e.target===ov)c()};ov.querySelector('#rkok').focus()}
 $('#tK').onclick=e=>{e.preventDefault();openRanglijstMenu()};
+$('#btabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{biebLvl=+b.dataset.l;renderBieb()});$('#bzoek').oninput=biebZoek;
 if(location.hash==='#ranglijst'){history.replaceState(null,'',location.pathname+location.search);setTimeout(openRanglijstMenu,800)}
 window.addEventListener('hashchange',()=>{if(location.hash==='#ranglijst'){history.replaceState(null,'',location.pathname+location.search);openRanglijstMenu();return}route();window.scrollTo(0,0)});
 
