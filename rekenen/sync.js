@@ -2,7 +2,7 @@
    sync.js — koppelt rekenenmetBDONK aan de database
    - laadt bij het openen de voortgang van de server
    - slaat elke wijziging automatisch op (na 2 seconden)
-   - voegt een knop "Ranglijst" toe
+   - voegt een knop "Ranglijst" toe (met titel uit de Mysterybox, als de server die meestuurt)
    Laden in <head> van rekenen/index.html:  <script src="sync.js"></script>
    Alles wat het spel bewaart met de prefix "rekenen:" gaat mee.
    ============================================================ */
@@ -223,10 +223,10 @@
         var m = d.mijn || {};
         var rijen = (d.top || []).map(function (r) {
           var ik = m.spelnaam && r.naam === m.spelnaam;
-          return '<li class="' + (ik ? "rs-ik" : "") + '"><span class="rs-plek">' + r.plek + '</span><span class="rs-naam">' + esc(r.naam) + '</span><span class="rs-score">' + r.score + '</span></li>';
+          return '<li class="' + (ik ? "rs-ik" : "") + '"><span class="rs-plek">' + r.plek + '</span><span class="rs-naam">' + esc(r.naam) + (r.titel ? '<span class="rs-titel">' + esc(r.titel) + '</span>' : '') + '</span><span class="rs-score">' + r.score + '</span></li>';
         }).join("");
         var mijnRegel = m.spelnaam
-          ? (m.plek ? 'Jij staat op plek <b>' + m.plek + '</b> van ' + d.spelers + ' met <b>' + m.score + '</b> munten verdiend.'
+          ? (m.plek ? 'Jij staat op plek <b>' + m.plek + '</b> van ' + d.spelers + ' met <b>' + m.score + '</b> munten verdiend.' + (m.titel ? '<br>Jouw titel: <span class="rs-titel">' + esc(m.titel) + '</span>' : '')
                     : 'Verdien munten om in de ranglijst te komen.')
           : 'Je staat nog niet in de ranglijst. Kies een spelnaam om mee te doen.';
         vak.innerHTML =
@@ -277,7 +277,8 @@
       '#rsync-paneel .rs-lijst li:nth-child(odd){background:#f6f6f4}' +
       '#rsync-paneel .rs-lijst li.rs-ik{background:#ffe2b8;font-weight:700}' +
       '#rsync-paneel .rs-plek{width:26px;font-weight:800;color:#F39200}' +
-      '#rsync-paneel .rs-naam{flex:1}' +
+      '#rsync-paneel .rs-naam{flex:1;min-width:0}' +
+      '#rsync-paneel .rs-titel{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:#005AA7;border-radius:999px;padding:2px 8px;vertical-align:middle}' +
       '#rsync-paneel .rs-score{font-weight:700}' +
       '#rsync-paneel .rs-form{margin-top:14px;border-top:1px solid #eee;padding-top:12px}' +
       '#rsync-paneel label{font-weight:700;display:block;margin-bottom:6px}' +
