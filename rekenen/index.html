@@ -436,6 +436,28 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
 .glees{margin:8px 0 0;border:0;background:none;padding:4px 0;font:700 14px Montserrat,system-ui,sans-serif;color:var(--blue);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.bblad{display:block;max-height:calc(100vh - 130px)}.bpag{min-height:0}.bpag.l{border-radius:6px 6px 0 0;box-shadow:inset 0 -14px 18px -14px rgba(0,0,0,.28)}.bpag.r{border-radius:0 0 6px 6px;box-shadow:inset 0 14px 18px -14px rgba(0,0,0,.28)}.bst .bkast{width:60%;right:3%}.braam{display:none}.bdeur{width:64px}.bkasten{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 10px}}
 @media(prefers-reduced-motion:reduce){.bblad,.bov,.bst{transition:none}.bav.loop .bavi,.brug.terug{animation:none}}
+/* ---------- rekenklus ---------- */
+.klus{border-left:6px solid #F39200}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.kbolrij{display:flex;gap:8px;margin:14px 0}
+.kbol{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid var(--line);color:var(--muted);background:var(--card)}
+.kbol.ok{background:#2f8f5b;border-color:#2f8f5b;color:#fff}
+.kbol.nu{border-color:var(--blue);color:var(--blue)}
+.kklaar{margin:0;padding:10px 14px;border-radius:10px;background:#eef7ee;color:#1d2733}
+.kniv{display:inline-flex;gap:8px;align-items:center;margin:0 0 0 12px;font-size:14px;font-weight:700;color:var(--muted)}
+.kniv select{font:inherit;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card);color:var(--ink);min-height:38px}
+.kvlam{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:130px;padding:14px 16px;border-radius:16px;background:var(--orsoft)}
+.kvlam>b{font-size:34px;line-height:1;margin-top:4px;color:var(--ink)}
+.kvlam span{font-weight:700;font-size:14px}.kvlam small b{color:var(--ink)}
+.kvlam small{margin-top:6px;font-size:12.5px;color:var(--muted);max-width:140px}
+.kvlam.uit svg{filter:grayscale(1);opacity:.45}
+.kov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(10,30,60,.6);padding:12px}
+.kwin{position:relative;width:min(96vw,680px);max-height:calc(100vh - 24px);overflow:auto;background:var(--card);color:var(--ink);border-radius:16px;padding:22px clamp(16px,3vw,28px);box-shadow:0 20px 60px rgba(0,0,0,.35);border-top:6px solid #F39200}
+.kx{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:var(--bluesoft);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.kdoel{margin:4px 0 2px;font-size:clamp(18px,2.4vw,22px);color:var(--blue)}
+.kdom{margin:0;color:var(--muted);font-size:13.5px;font-weight:700}
+.kwin .ex{grid-template-columns:minmax(0,1fr)}
+@media(max-width:560px){.kgrid{grid-template-columns:1fr}.kvlam{flex-direction:row;gap:10px;justify-content:center;flex-wrap:wrap}.kvlam b{margin:0}.kvlam small{flex-basis:100%;max-width:none;margin-top:0}.kniv{margin:12px 0 0}}
 </style>
 </head>
 <body>
@@ -480,6 +502,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
 </section>
 <section id="pS">
   <div class="card o resume" id="resume" hidden></div>
+  <div class="card klus" id="klus"></div>
   <div class="card intro"><p class="eye">Start</p><h2><b>Kies</b> je niveau</h2>
   <p class="note" style="margin:8px 0 0">De rondjes 1 tot en met 5 zijn de vijf domeinen. Hoe voller het rondje, hoe meer leerdoelen je hebt bewezen.</p>
   <div class="lvls" id="lvls"></div></div>
@@ -1808,8 +1831,8 @@ function newEx(i){
 const num=raw=>parseFloat(raw.replace(/[€%\s]/g,'').replace(/[a-z]+/gi,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));
 function check(i){
   const p=cur[i],ex=$('#ex'+i),fb=ex.querySelector('.exf');fb.hidden=false;
-  const say=(c,t,m)=>{const bwm=st[i]===3&&!getProof(lvl,dom)[i];let x=c==='g'?reward(i,p):'';if(c==='g'&&bwm&&!getProof(lvl,dom)[i]){const nb=ex.querySelector('[data-a=new]');if(nb){nb.textContent='Volgende opgave';nb.className='btn sm buy';setTimeout(()=>nb.focus(),50)}}const rk=`${dom}${lvl}-${i}`;if(c!=='g'&&st[i]===3&&!getProof(lvl,dom)[i]&&reeks[rk]){reeks[rk]=0;saveReeks();paintSt();x=`<p class="note" style="margin-top:8px">Je reeks begint opnieuw. Maak ${REEKS} vragen achter elkaar goed om het leerdoel te bewijzen.</p>`}fb.innerHTML=`<strong class="${c}">${t}</strong><p>${m}</p>${x}`};
-  const goed=st[i]===3?'':'Kun je dit? Zet dit leerdoel op <b>Ik kan het!</b> en verdien 10 munten.';
+  const say=(c,t,m)=>{const bwm=st[i]===3&&!getProof(lvl,dom)[i];let x=c==='g'?(typeof i==='string'?klusGoed(i,p):reward(i,p)):'';if(c==='g'&&bwm&&!getProof(lvl,dom)[i]){const nb=ex.querySelector('[data-a=new]');if(nb){nb.textContent='Volgende opgave';nb.className='btn sm buy';setTimeout(()=>nb.focus(),50)}}const rk=`${dom}${lvl}-${i}`;if(c!=='g'&&st[i]===3&&!getProof(lvl,dom)[i]&&reeks[rk]){reeks[rk]=0;saveReeks();paintSt();x=`<p class="note" style="margin-top:8px">Je reeks begint opnieuw. Maak ${REEKS} vragen achter elkaar goed om het leerdoel te bewijzen.</p>`}fb.innerHTML=`<strong class="${c}">${t}</strong><p>${m}</p>${x}`};
+  const goed=typeof i==='string'?'':st[i]===3?'':'Kun je dit? Zet dit leerdoel op <b>Ik kan het!</b> en verdien 10 munten.';
   if(p.type==='choice'){if(!p.pick){say('f','Kies eerst een antwoord','');return}
     return p.pick===p.ans?say('g','Goed!',`${p.ans} is het juiste antwoord. ${goed}`):say('f','Nog niet goed','Reken bij elke keuze uit wat je per stuk, per dag of per maand betaalt, of koop een tip.')}
   if(p.type==='ratio'){const a=num($('#in'+i).value),b=num($('#in'+i+'b').value);
@@ -1983,6 +2006,74 @@ async function biebPak(d,l,i,terug){
   knop.onclick=klaar;
 }
 function biebMerk(d,l,i){const g=bGelezen();g[bKey(d,l,i)]=1;store.set('gelezen',g)}
+/* ---------- dagelijkse rekenklus ---------- */
+const KLUS_N=3,KLUS_MUNT=5,KLUS_BONUS={3:10,5:15,10:25,20:50};
+const kDag=d=>{const x=d||new Date();return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+function kVorigeSchooldag(){const d=new Date();d.setDate(d.getDate()-1);return kDag(d)}
+function kReeksObj(){const r=store.get('klusreeks',{});return r&&typeof r==='object'?r:{}}
+function kReeks(){const r=kReeksObj();if(!r.laatst||!r.n)return 0;return (r.laatst===kDag()||r.laatst>=kVorigeSchooldag())?r.n:0}
+function kBonus(n){if(KLUS_BONUS[n])return KLUS_BONUS[n];return n>20&&n%10===0?25:0}
+function kVolgendeBonus(n){for(let k=n+1;k<n+40;k++)if(kBonus(k))return [k,kBonus(k)];return null}
+function kLvl(){const v=+store.get('klus-lvl',0);return [2,3,4].includes(v)?v:(lvl||2)}
+function kVandaag(){let k=store.get('klus',null);const t=kDag();
+  if(!k||k.d!==t||!Array.isArray(k.it)||k.it.length!==KLUS_N){
+    const l=kLvl(),doms=DOMS.map(x=>x[0]).filter(d=>cfg(l,d)).sort(()=>Math.random()-.5).slice(0,KLUS_N);
+    k={d:t,l,it:doms.map(d=>[d,Math.floor(Math.random()*cfg(l,d).goals.length)]),ok:doms.map(()=>0),klaar:0};store.set('klus',k)}
+  return k}
+function kMet(d,l,fn){const sd=dom,sl=lvl;dom=d;lvl=l;try{return fn()}finally{dom=sd;lvl=sl}}
+const VLAM=(s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#F39200"/><path d="M12 12c.6 1.8 2.5 2.6 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.3.9-2.2 1.6-2.8.1 1 .5 1.4.9 1.4 0-1.2-.4-2.1 0-3.2z" fill="#ffd36a"/></svg>`;
+function renderKlus(){const el=$('#klus');if(!el)return;const k=kVandaag(),n=kReeks(),gedaan=k.ok.filter(Boolean).length,vb=kVolgendeBonus(k.klaar?n:n+0);
+  const bol=k.ok.map((x,j)=>`<span class="kbol${x?' ok':''}" aria-hidden="true">${x?'✓':j+1}</span>`).join('');
+  const knop=k.klaar?`<p class="kklaar"><b>Klus gedaan!</b> Kom morgen terug voor een nieuwe klus.</p>`:`<button class="btn buy" id="kstart">${gedaan?`Ga verder (${gedaan}/${KLUS_N})`:'Start de klus'}</button>`;
+  el.innerHTML=`<div class="kgrid"><div><p class="eye">Rekenklus van vandaag</p><h2><b>Jouw</b> dagelijkse klus</h2>
+    <p class="note" style="margin:6px 0 0">Elke dag ${KLUS_N} korte opgaven. Klus af = <b>+${KLUS_MUNT} munten</b>. Doe het elke dag en bouw je reeks op. Ook in het weekend en in de vakantie.</p>
+    <div class="kbolrij">${bol}</div>${knop}
+    ${k.klaar||gedaan?'':`<label class="kniv">Niveau <select id="kniv">${[2,3,4].map(l=>`<option value="${l}"${l===k.l?' selected':''}>Rekenen niveau ${l}</option>`).join('')}</select></label>`}</div>
+    <div class="kvlam${n?'':' uit'}">${VLAM(56)}<b>${n}</b><span>${n===1?'dag':'dagen'} op rij</span>${vb?`<small>Nog ${vb[0]-n} ${vb[0]-n===1?'dag':'dagen'} tot <b>+${vb[1]}</b> bonus</small>`:''}</div></div>`;
+  const b=$('#kstart');if(b)b.onclick=klusOpen;
+  const s=$('#kniv');if(s)s.onchange=()=>{store.set('klus-lvl',+s.value);store.set('klus',null);renderKlus()};
+}
+let klusOv=null;
+function klusOpen(){const k=kVandaag(),j=k.ok.findIndex(x=>!x);if(j<0){renderKlus();return}
+  if(klusOv)klusOv.remove();
+  const ov=document.createElement('div');ov.className='kov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','kkop');
+  ov.innerHTML=`<div class="kwin"><button class="kx" type="button" aria-label="Sluiten">×</button><div id="kin"></div></div>`;document.body.appendChild(ov);klusOv=ov;
+  const dicht=()=>{ov.remove();klusOv=null;document.removeEventListener('keydown',esc);if(view==='start')renderKlus()};
+  const esc=e=>{if(e.key==='Escape'&&!document.querySelector('.bov'))dicht()};document.addEventListener('keydown',esc);
+  ov.querySelector('.kx').onclick=dicht;ov.onclick=e=>{if(e.target===ov)dicht()};
+  klusStap(j,dicht)}
+function klusStap(j,dicht){const k=kVandaag(),[d,gi]=k.it[j],l=k.l,g=cfg(l,d).goals[gi],id='k'+j;
+  const p=kMet(d,l,()=>genFor(gi));cur[id]=p;
+  const inp=kMet(d,l,()=>inputHTML(p,'in'+id));
+  $('#kin').innerHTML=`<p class="eye">Rekenklus · opgave ${j+1} van ${KLUS_N}</p><div class="kbolrij">${k.ok.map((x,m)=>`<span class="kbol${x?' ok':''}${m===j?' nu':''}">${x?'✓':m+1}</span>`).join('')}</div>
+    <h2 id="kkop" class="kdoel">Ik kan ${g[1]}</h2><p class="kdom">Rekenen niveau ${l} · ${DN[d]}</p>
+    <div class="ex" id="ex${id}"><div><div class="exq">${p.q}</div><div class="exa">${inp}</div>
+    <div class="row" style="margin-top:12px"><button class="btn sm" data-a="chk">Controleer</button><button class="btn alt sm" data-a="new">Andere opgave</button><button class="btn alt sm" data-a="boek">Lees het boek</button></div>
+    <div class="exf fb" hidden></div></div></div>`;
+  const ex=$('#ex'+id);
+  ex.querySelectorAll('.chs button').forEach(b=>b.onclick=()=>{ex.querySelectorAll('.chs button').forEach(x=>x.setAttribute('aria-pressed',x===b));p.pick=b.dataset.c});
+  const doe=()=>{kMet(d,l,()=>check(id));};
+  ex.querySelector('[data-a=chk]').onclick=doe;
+  ex.querySelector('[data-a=new]').onclick=()=>klusStap(j,dicht);
+  ex.querySelector('[data-a=boek]').onclick=()=>biebPak(d,l,gi,{h:location.hash});
+  ex.querySelectorAll('input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();doe()}});
+  const f=ex.querySelector('input,.chs button');if(f)setTimeout(()=>f.focus(),30);
+  ex.dataset.stap=j;ex._dicht=dicht;
+}
+function klusGoed(id,p){if(p.paid)return '';p.paid=true;const j=+id.slice(1),k=kVandaag();k.ok[j]=1;store.set('klus',k);
+  const ex=$('#ex'+id),volg=k.ok.findIndex(x=>!x),dicht=ex&&ex._dicht;
+  ex.querySelectorAll('[data-a=chk],[data-a=new]').forEach(b=>b.remove());
+  setTimeout(()=>{const r=ex.querySelector('.row');if(!r)return;const b=document.createElement('button');b.className='btn buy sm';b.type='button';
+    if(volg>=0){b.textContent='Volgende opgave';b.onclick=()=>klusStap(volg,dicht)}else{b.textContent='Klus afronden';b.onclick=()=>{klusKlaar();dicht()}}
+    r.prepend(b);b.focus()},30);
+  return `<p class="earn">${VLAM(22)}<b>${k.ok.filter(Boolean).length} van de ${KLUS_N} gedaan</b><span>${volg>=0?'Op naar de volgende!':'Je klus is bijna af.'}</span></p>`}
+function klusKlaar(){const k=kVandaag();if(k.klaar||k.ok.some(x=>!x))return;k.klaar=1;store.set('klus',k);
+  const r=kReeksObj(),t=kDag();let n=(r.laatst&&r.laatst>=kVorigeSchooldag()&&r.laatst!==t)?(+r.n||0)+1:(r.laatst===t?(+r.n||1):1);
+  store.set('klusreeks',{n,laatst:t,max:Math.max(+r.max||0,n)});
+  const bonus=kBonus(n),tot=KLUS_MUNT+bonus;store.set('munten',wallet()+tot);paintWallet(true);
+  feest({kop:'Klus van vandaag af!',tit:n>1?`${n} dagen op rij!`:'Goed begin!',msg:bonus?`Je reeks is ${n} dagen. Daarom krijg je een bonus van ${bonus} munten!`:'Kom morgen terug. Dan groeit je reeks.',sub:`+${tot} munten`});
+}
+
 function biebVanDoel(i){biebLvl=lvl;const h=location.hash;biebPak(dom,lvl,i,{h})}
 /* boeken: per leerdoel 2 bladzijdes */
 Object.assign(BOEKEN,{
@@ -2728,7 +2819,7 @@ function route(){
   ['#tL','#tR','#tO','#tW','#tA'].forEach(x=>$(x).removeAttribute('aria-current'));
   (view==='R'?$('#tR'):view==='O'?$('#tO'):view==='W'?$('#tW'):view==='B'?$('#tA'):$('#tL')).setAttribute('aria-current','page');
   $('#kick').textContent=view==='B'?'Albeda · Rekenen · Bibliotheek':view==='W'?'Albeda · Rekenen · Webshop':view==='O'?'Albeda · Rekenen · Mijn overzicht':view==='R'?'Albeda · Rekenen · Rekenraadsels':view==='start'?'Albeda · Rekenen':view==='D'?`Albeda · Rekenen · Niveau ${lvl}`:`Albeda · Rekenen · Niveau ${lvl} · ${DN[dom]}`;
-  if(view==='start')renderStart();if(view==='O')renderOv();if(view==='W'){renderShop();if(!store.get('lichaam-gekozen',false))chooseBody()}if(view==='D')renderDoms();if(view==='B')renderBieb();
+  if(view==='start'){renderStart();renderKlus()}if(view==='O')renderOv();if(view==='W'){renderShop();if(!store.get('lichaam-gekozen',false))chooseBody()}if(view==='D')renderDoms();if(view==='B')renderBieb();
   paintSt();
 }
 try{betaaldBijwerken()}catch(e){}
