@@ -458,6 +458,30 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
 .kdom{margin:0;color:var(--muted);font-size:13.5px;font-weight:700}
 .kwin .ex{grid-template-columns:minmax(0,1fr)}
 @media(max-width:560px){.kgrid{grid-template-columns:1fr}.kvlam{flex-direction:row;gap:10px;justify-content:center;flex-wrap:wrap}.kvlam b{margin:0}.kvlam small{flex-basis:100%;max-width:none;margin-top:0}.kniv{margin:12px 0 0}}
+
+/* startscherm: niveaukeuze direct in beeld op telefoon */
+@media(max-width:560px){
+.kiesniv{padding-top:16px;padding-bottom:16px}
+.kiesniv h2{margin:0}
+.kiesniv .lvls{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kiesniv .lvl{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:12px 6px 10px;border-left-width:1px;border-top:5px solid var(--blue)}
+.kiesniv .lvl .gn{width:52px;height:52px;font-size:26px}
+.kiesniv .lvb{display:flex;flex-direction:column;align-items:center;gap:6px}
+.kiesniv .lvl h3{font-size:14px;line-height:1.2;margin:0}
+.kiesniv .lvl h3 b{display:block}
+.kiesniv .lvp{margin:0;gap:4px;justify-content:center}
+.kiesniv .lvp .note,.kiesniv .lvl .dots,.kiesniv>.note{display:none}
+.kiesniv .lvp svg{width:18px;height:18px}
+.hero .sub{display:none}
+.hero .wal{padding:4px 12px 4px 4px;gap:8px}
+}
+}
+.nwwin{text-align:center;max-width:420px}
+.nwlabel{display:inline-block;background:#F39200;color:#1d2733;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.nwava{width:96px;height:96px;margin:12px auto 4px;border-radius:50%;background:var(--bluesoft);overflow:hidden}
+.nwava svg{width:100%;height:100%;display:block}
+.nwknop{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.nwnote{margin:12px 0 0;font-size:13px}
 </style>
 </head>
 <body>
@@ -501,11 +525,11 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
   </div>
 </section>
 <section id="pS">
+  <div class="card intro kiesniv"><p class="eye">Start</p><h2><b>Kies</b> je niveau</h2>
+  <div class="lvls" id="lvls"></div>
+  <p class="note" style="margin:10px 0 0">De rondjes 1 tot en met 5 zijn de vijf domeinen. Hoe voller het rondje, hoe meer leerdoelen je hebt bewezen.</p></div>
   <div class="card o resume" id="resume" hidden></div>
   <div class="card klus" id="klus"></div>
-  <div class="card intro"><p class="eye">Start</p><h2><b>Kies</b> je niveau</h2>
-  <p class="note" style="margin:8px 0 0">De rondjes 1 tot en met 5 zijn de vijf domeinen. Hoe voller het rondje, hoe meer leerdoelen je hebt bewezen.</p>
-  <div class="lvls" id="lvls"></div></div>
 </section>
 <section id="pW" hidden>
   <div class="wsg">
@@ -2823,6 +2847,18 @@ function route(){
   paintSt();
 }
 try{betaaldBijwerken()}catch(e){}
+function nieuwsRanglijst(info){
+  if(!info||!info.ingelogd||info.spelnaam||store.get('nieuws-ranglijst',0)||document.querySelector('.nwov'))return;
+  setTimeout(()=>{if(document.querySelector('.nwov,.kov,.bov,#rsync-paneel')){setTimeout(()=>nieuwsRanglijst(info),4000);return}
+    store.set('nieuws-ranglijst',1);
+    const ov=document.createElement('div');ov.className='mbov in nwov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','nwkop');
+    ov.innerHTML=`<div class="mbwin nwwin" style="display:block"><span class="nwlabel">Nieuw</span><div class="nwava">${avatarSVG(getAv(),'head')}</div><p class="mbkop" id="nwkop">Vanaf nu kun je jezelf in de ranglijst zien!</p><p class="mbsub">Kies een eigen spelnaam en kijk op welke plek jij staat. Andere studenten zien deze naam, gebruik dus geen achternaam.</p><div class="nwknop"><button class="btn buy" id="nwja">Kies mijn spelnaam</button><button class="btn alt" id="nwnee">Later</button></div><p class="note nwnote">Je vindt de ranglijst altijd bovenaan bij <b>Ranglijst</b>.</p></div>`;
+    document.body.appendChild(ov);const dicht=()=>{ov.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')dicht()};document.addEventListener('keydown',esc);
+    ov.querySelector('#nwnee').onclick=dicht;ov.onclick=e=>{if(e.target===ov)dicht()};
+    ov.querySelector('#nwja').onclick=()=>{dicht();if(typeof window.rsyncOpenRanglijstNaam==='function')window.rsyncOpenRanglijstNaam();else openRanglijstMenu()};
+    ov.querySelector('#nwja').focus()},900)}
+window.addEventListener('rsync:ingelogd',e=>nieuwsRanglijst(e.detail));
+if(window.rsyncInfo)nieuwsRanglijst(window.rsyncInfo);
 function openRanglijstMenu(){if(typeof window.rsyncOpenRanglijst==='function'){window.rsyncOpenRanglijst();return}
   const ov=document.createElement('div');ov.className='mbov in';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.innerHTML='<div class="mbwin" style="display:block"><p class="mbkop">Ranglijst</p><p class="mbsub">De ranglijst werkt alleen als je bent ingelogd op studenten.tlctools.nl.</p><button class="btn buy" id="rkok">Oké</button></div>';document.body.appendChild(ov);const c=()=>ov.remove();ov.querySelector('#rkok').onclick=c;ov.onclick=e=>{if(e.target===ov)c()};ov.querySelector('#rkok').focus()}
 $('#tK').onclick=e=>{e.preventDefault();openRanglijstMenu()};

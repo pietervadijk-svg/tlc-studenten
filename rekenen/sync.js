@@ -141,6 +141,7 @@
     return fetch(API + "/voortgang", { credentials: "same-origin", cache: "no-store" })
       .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
       .then(function (s) {
+        meldIngelogd(s && s.spelnaam);
         var lokaal = lokaleData();
         var serverHeeft = s.data && aantal(s.data) > 0;
 
@@ -165,6 +166,13 @@
         klaar();
       })
       .catch(function () { actief = false; status("offline"); klaar(); });
+  }
+
+  function meldIngelogd(spelnaam) {
+    window.rsyncInfo = { ingelogd: true, spelnaam: spelnaam || null };
+    setTimeout(function () {
+      try { window.dispatchEvent(new CustomEvent("rsync:ingelogd", { detail: window.rsyncInfo })); } catch (e) {}
+    }, 0);
   }
 
   // ---------- laadscherm ----------
@@ -227,23 +235,34 @@
       .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
       .then(function (d) {
         var m = d.mijn || {};
+        var adm = !!d.admin;
         var rijen = (d.top || []).map(function (r) {
           var ik = m.spelnaam && r.naam === m.spelnaam;
-          return '<li class="' + (ik ? "rs-ik" : "") + '"><span class="rs-plek">' + r.plek + '</span>' + avaHtml(r.avatar) + '<span class="rs-naam">' + esc(r.naam) + (r.titel ? '<span class="rs-titel">' + esc(r.titel) + '</span>' : '') + '</span><span class="rs-score">' + r.score + '</span></li>';
+          var beheer = adm && r.id ? '<span class="rs-beheer"><button type="button" data-id="' + r.id + '" data-actie="verberg" data-naam="' + esc(r.naam) + '">Verbergen</button><button type="button" data-id="' + r.id + '" data-actie="naamwissen" data-naam="' + esc(r.naam) + '">Naam wissen</button></span>' : '';
+          return '<li class="' + (ik ? "rs-ik" : "") + '"><span class="rs-plek">' + r.plek + '</span>' + avaHtml(r.avatar) + '<span class="rs-naam">' + esc(r.naam) + (r.titel ? '<span class="rs-titel">' + esc(r.titel) + '</span>' : '') + beheer + '</span><span class="rs-score">' + r.score + '</span></li>';
         }).join("");
-        var mijnRegel = m.spelnaam
+        var beheerVak = adm
+          ? '<div class="rs-admin"><p class="rs-admin-kop">Beheer (alleen zichtbaar voor jou)</p>' +
+            ((d.verborgen || []).length
+              ? '<p>Verborgen spelers:</p><ul>' + d.verborgen.map(function (v) { return '<li><span>' + esc(v.naam) + ' · ' + v.score + '</span><button type="button" data-id="' + v.id + '" data-actie="terug" data-naam="' + esc(v.naam) + '">Terugzetten</button></li>'; }).join("") + '</ul>'
+              : '<p>Er zijn geen verborgen spelers.</p>') +
+            '<p class="rs-admin-melding" aria-live="polite"></p></div>'
+          : '';
+        var mijnRegel = m.verborgen ? 'Je staat op dit moment niet in de ranglijst. Vraag je docent waarom.' : m.spelnaam
           ? (m.plek ? 'Jij staat op plek <b>' + m.plek + '</b> van ' + d.spelers + ' met <b>' + m.score + '</b> munten verdiend.' + (m.titel ? '<br>Jouw titel: <span class="rs-titel">' + esc(m.titel) + '</span>' : '')
                     : 'Verdien munten om in de ranglijst te komen.')
           : 'Je staat nog niet in de ranglijst. Kies een spelnaam om mee te doen.';
         vak.innerHTML =
           '<p class="rs-mijn">' + mijnRegel + '</p>' +
           (rijen ? '<ol class="rs-lijst">' + rijen + '</ol>' : '<p class="rs-leeg">Nog niemand in de ranglijst. Wees de eerste!</p>') +
-          '<form class="rs-form"><label for="rs-naam">Jouw spelnaam <small>(zichtbaar voor andere studenten — gebruik geen achternaam)</small></label>' +
+          '<form class="rs-form"><label for="rs-naam">Jouw spelnaam <small>(andere studenten zien deze naam, gebruik dus geen achternaam)</small></label>' +
           '<div class="rs-rij"><input id="rs-naam" maxlength="20" placeholder="bijv. Rekenkoning" value="' + esc(m.spelnaam || "") + '">' +
           '<button type="submit">Opslaan</button></div>' +
           (m.spelnaam ? '<button type="button" class="rs-uit">Niet meer in de ranglijst</button>' : '') +
           '<p class="rs-melding" aria-live="polite"></p></form>' +
-          '<p class="rs-uitleg">De ranglijst telt alle munten die je hebt verdiend, ook als je ze in de webshop hebt uitgegeven.</p>';
+          '<p class="rs-uitleg">De ranglijst telt alle munten die je hebt verdiend, ook als je ze in de webshop hebt uitgegeven.</p>' + beheerVak;
+        if (adm) vak.querySelectorAll("[data-actie]").forEach(function (b) { b.addEventListener("click", function () { beheerActie(b); }); });
+        if (paneel && paneel.getAttribute("data-focus") === "naam") { paneel.removeAttribute("data-focus"); var inv = vak.querySelector("#rs-naam"); if (inv) inv.focus(); }
         var form = vak.querySelector(".rs-form");
         form.addEventListener("submit", function (e) { e.preventDefault(); zetNaam(vak.querySelector("#rs-naam").value); });
         var uit = vak.querySelector(".rs-uit");
@@ -251,6 +270,29 @@
       })
       .catch(function () { vak.innerHTML = '<p class="rs-leeg">De ranglijst kon niet worden geladen. Probeer het later opnieuw.</p>'; });
   }
+
+  var ACTIE_TEKST = { verberg: "verbergen", naamwissen: "naam wissen", terug: "terugzetten" };
+  function beheerActie(b) {
+    if (b.getAttribute("data-zeker") !== "1") {
+      b.setAttribute("data-zeker", "1");
+      b.textContent = "Zeker? Klik nog een keer";
+      b.classList.add("rs-zeker");
+      return;
+    }
+    var melding = paneel && paneel.querySelector(".rs-admin-melding");
+    b.disabled = true;
+    fetch(API + "/admin/speler", {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: Number(b.getAttribute("data-id")), actie: b.getAttribute("data-actie") })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) { b.disabled = false; if (melding) melding.textContent = res.j.fout || "Dat lukte niet."; return; }
+        vulRanglijst();
+      })
+      .catch(function () { b.disabled = false; if (melding) melding.textContent = "Dat lukte niet. Probeer het opnieuw."; });
+  }
+  window.rsyncOpenRanglijstNaam = function () { openRanglijst(); if (paneel) paneel.setAttribute("data-focus", "naam"); };
 
   function zetNaam(naam) {
     var melding = paneel && paneel.querySelector(".rs-melding");
@@ -272,6 +314,15 @@
       '#rsync-sluier{position:fixed;inset:0;z-index:99999;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font:600 16px Montserrat,system-ui,sans-serif;color:#1d1d1b}' +
       '#rsync-knop{position:fixed;left:16px;bottom:16px;z-index:9000;border:0;border-radius:999px;padding:11px 18px;background:#F39200;color:#fff;font:700 15px Montserrat,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}' +
       '#rsync-knop:hover{filter:brightness(.95)}' +
+      '#rsync-paneel .rs-beheer{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}' +
+      '#rsync-paneel .rs-beheer button,#rsync-paneel .rs-admin button{border:1px solid #c8423b;background:#fff;color:#a8342e;border-radius:999px;padding:3px 10px;font:700 12px Montserrat,system-ui,sans-serif;cursor:pointer}' +
+      '#rsync-paneel .rs-admin button{border-color:#2f8f5b;color:#257349}' +
+      '#rsync-paneel button.rs-zeker{background:#c8423b;color:#fff}' +
+      '#rsync-paneel .rs-admin{margin-top:16px;padding:12px 14px;border-radius:10px;background:#fff4e5;border-left:5px solid #F39200}' +
+      '#rsync-paneel .rs-admin-kop{margin:0 0 6px;font-weight:800}' +
+      '#rsync-paneel .rs-admin ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}' +
+      '#rsync-paneel .rs-admin li{display:flex;justify-content:space-between;align-items:center;gap:8px}' +
+      '#rsync-paneel .rs-admin p{margin:4px 0}' +
       '#rsync-paneel{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}' +
       '#rsync-paneel .rs-kaart{position:relative;background:#fff;border-radius:16px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:24px 22px;font:15px/1.45 Montserrat,system-ui,sans-serif;color:#1d1d1b}' +
       '#rsync-paneel h2{margin:0 0 10px;font-size:24px}' +
