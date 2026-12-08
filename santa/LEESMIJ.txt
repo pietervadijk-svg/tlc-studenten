@@ -1,0 +1,34 @@
+SANTA IS GEJAT! – RECHERCHEPORTAAL
+==================================
+
+Installeren op studenten.tlctools.nl
+1. Zet de map "santa" in de hoofdmap van de GitHub-repo tlc-studenten
+   (op github.com: Add file > Upload files, sleep de map erin, Commit changes).
+2. Na een minuut staat hij op https://studenten.tlctools.nl/santa/
+3. Zet een tegel op de startpagina die linkt naar /santa/
+4. Inlog: de studentenomgeving zit achter de mailcode-inlog. Wil je dat teams zonder
+   inloggen kunnen starten, voeg dan /santa/ toe aan OPEN_PATHS van de Worker
+   tlc-studenten-inlog. Anders logt elk team één keer in op de teamtelefoon.
+- Geen server of database nodig: alles draait op de telefoon van het team.
+
+Pagina's
+- /           startscherm voor een team (teamnaam + teamnummer)
+- #station-01 t/m #station-11   direct naar een kamer (via de QR-code)
+- #chocomel   bonusmissie Operatie Chocomel (lokaal 004)
+- #kluis      letters en het eindantwoord
+- #bar        Chocomelbar: codes van teams controleren (lokaal 005)
+- #beheer     pincode 1211: QR-codes printen, telefoon resetten, antwoord wijzigen
+
+Instellingen (bovenaan in index.html, blok CONFIG)
+- openVanaf: tot dit moment is de app dicht ('2026-12-17T08:00'). Testen kan eerder:
+  Beheer > 'Deze telefoon openzetten om te testen'.
+- duurMinuten, pin, aantalTeams
+- videoUrl: introfilm, bijv. 'film/intro.mp4' (zet het bestand in de map)
+- audio08: geluidsfragment voor kamer 8
+- ruimtes: lokaalnummer per kamer, dan staat dat in de app en op de QR-codes
+
+Goed om te weten
+- De voortgang wordt op de telefoon zelf bewaard. Niet wisselen van telefoon.
+- Na 3 foute codes moet een team 30 seconden wachten.
+- Antwoorden staan versleuteld in de app, dus studenten kunnen ze niet uit de broncode halen.
+- De Chocomelbar onthoudt uitgegeven codes alleen op het apparaat van de bar: gebruik daar steeds hetzelfde apparaat.
