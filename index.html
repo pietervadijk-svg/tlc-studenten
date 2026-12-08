@@ -43,6 +43,17 @@ div.tegel .binnenkort{display:inline-block;margin-top:14px;font-size:.72rem;font
 .tip{margin-top:30px;background:var(--wit);border-radius:var(--radius);box-shadow:var(--schaduw);
   border-left:8px solid var(--lichtblauw);padding:18px 22px;font-size:.83rem;color:var(--grijs)}
 .tip strong{color:var(--inkt)}
+/* Kersttegel Santa is gejat! */
+a.tegel.kerst{background:#8E1424;color:#fff;border-left:8px solid #F2C14E;
+  background-image:radial-gradient(rgba(255,255,255,.22) 1.4px,transparent 1.6px),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.2px);
+  background-size:34px 34px,17px 17px;background-position:0 0,9px 13px;padding-top:30px}
+a.tegel.kerst::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;
+  background:repeating-linear-gradient(-45deg,#F2C14E 0 10px,#14110F 10px 20px)}
+a.tegel.kerst .t-eyebrow{color:#F2C14E}
+a.tegel.kerst h3{color:#fff;font-size:1.25rem}
+a.tegel.kerst p{color:#FBE3E6}
+a.tegel.kerst .t-knop{background:#F2C14E;color:#14110F;border-radius:20px;padding:6px 14px}
+a.tegel.kerst .sneeuw{position:absolute;right:14px;top:22px;width:54px;height:54px;opacity:.9}
 </style>
 </head>
 <body>
@@ -109,11 +120,12 @@ div.tegel .binnenkort{display:inline-block;margin-top:14px;font-size:.72rem;font
       <span class="t-knop">Openen &#8594;</span>
     </a>
 
-    <a class="tegel" href="santa/" style="border-left-color:#E2384A">
-      <div class="t-eyebrow" style="color:#E2384A">Kerst &middot; 17 december</div>
+    <a class="tegel kerst" href="santa/">
+      <svg class="sneeuw" viewBox="-12 -12 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"><g id="sv-arm"><line x1="0" y1="-10" x2="0" y2="10"/><path d="M-3 -8 L0 -5 L3 -8 M-3 8 L0 5 L3 8"/></g><use href="#sv-arm" transform="rotate(60)"/><use href="#sv-arm" transform="rotate(120)"/></svg>
+      <div class="t-eyebrow">Kerst &middot; 17 december</div>
       <h3>Santa is gejat!</h3>
       <p>De kerstman is ontvoerd. Kraak met je team de codes in elf kamers en vind hem terug voordat de tijd om is.</p>
-      <span class="t-knop">Openen &#8594;</span>
+      <span class="t-knop">Start het onderzoek &#8594;</span>
     </a>
 
     <div class="tegel">
