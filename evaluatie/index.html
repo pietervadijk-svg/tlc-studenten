@@ -123,6 +123,7 @@ const API = 'https://evaluaties-api.tlctools.nl/api/e/';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
+let isVoorbeeld = false;
 let ev = null, antwoorden = {}, groep = params.get('g') || '', stappen = [], stap = 0, bezig = false;
 
 const SMILEYS = ['😣','🙁','😐','🙂','🤩'];
@@ -150,7 +151,21 @@ start();
 
 async function start(){
   const code = (params.get('c') || params.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if (params.get('demo') === '1') { ev = DEMO; return welkom(); }
+  const vb = location.hash.match(/^#voorbeeld=([A-Za-z0-9_-]+)/);
+  if (vb) {
+    try {
+      const b64 = vb[1].replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+      const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0))));
+      ev = { id: 'demo', code: 'VOORBEELD', titel: String(d.titel || 'Evaluatie'), omschrijving: String(d.omschrijving || ''),
+        groepen: Array.isArray(d.groepen) ? d.groepen.map(String) : [],
+        vragen: (Array.isArray(d.vragen) ? d.vragen : []).filter(v => v && v.tekst).map((v, i) => ({ ...v, id: String(v.id || 'v' + (i + 1)), opties: Array.isArray(v.opties) ? v.opties.map(String) : v.opties })) };
+      isVoorbeeld = true;
+      voorbeeldBalk();
+      return welkom();
+    } catch { /* ongeldig voorbeeld: gewoon verder */ }
+  }
+  if (params.get('demo') === '1') { ev = DEMO; isVoorbeeld = true; voorbeeldBalk(); return welkom(); }
   if (!code) return codeScherm();
   try {
     const r = await fetch(API + encodeURIComponent(code));
@@ -162,6 +177,13 @@ async function start(){
   } catch {
     codeScherm('Geen verbinding. Probeer het zo nog eens.', code);
   }
+}
+
+function voorbeeldBalk(){
+  const b = document.createElement('div');
+  b.textContent = '👀 Voorbeeld · antwoorden worden niet verstuurd';
+  b.style.cssText = 'position:relative;z-index:6;background:#F39200;color:#fff;font-weight:800;font-size:13px;text-align:center;padding:7px 10px;letter-spacing:.02em';
+  document.body.prepend(b);
 }
 
 function codeScherm(fout, waarde){
@@ -365,8 +387,10 @@ function bedankt(){
   app.innerHTML = `<div class="podium"><div class="welkom" style="width:100%">
     <div class="emoji" style="animation:none;font-size:84px">🎉</div>
     <h1>Dankjewel!</h1>
-    <p>Jouw mening is anoniem verstuurd en helpt ons echt verder.</p>
-    <p style="font-size:14px;opacity:.75">Je kunt dit venster nu sluiten.</p>
+    ${isVoorbeeld ? `<p>Zo eindigt het voor de student. Omdat dit een voorbeeld is, is er niets verstuurd.</p>
+      <button class="knop wit" style="margin-top:8px" onclick="location.reload()">↺ Opnieuw bekijken</button>` :
+    `<p>Jouw mening is anoniem verstuurd en helpt ons echt verder.</p>
+    <p style="font-size:14px;opacity:.75">Je kunt dit venster nu sluiten.</p>`}
   </div></div>`;
   scrollTo(0,0);
   confetti();
