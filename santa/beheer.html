@@ -105,6 +105,7 @@ tr.top1 td{background:#f2c14e14}
 <main id="main"></main>
 </div>
 <div id="board" class="board hide" aria-live="polite"></div>
+<script src="qrcode.js"></script>
 <script>
 {
 const API = new URL('api/', location.href.split('#')[0]).href;
@@ -162,7 +163,7 @@ function paintStatus() {
     <span class="chip">Kerstman gevonden: <b>${done}</b></span>
     <span class="chip">Open vragen: <b>${data.questions.filter(q => q.status === 'open').length}</b></span>`;
 }
-const TABS = [['stand', 'Live stand'], ['vragen', 'Vragen'], ['teams', 'Teams'], ['bar', 'Chocomelbar'], ['spel', 'Instellingen']];
+const TABS = [['stand', 'Live stand'], ['vragen', 'Vragen'], ['nieuws', 'Nieuwsflitsen'], ['teams', 'Teams'], ['bar', 'Chocomelbar'], ['qr', 'QR-codes'], ['spel', 'Instellingen']];
 function paintTabs() {
   const openN = data.questions.filter(q => q.status === 'open').length;
   document.getElementById('tabs').innerHTML = TABS.map(([k, n]) => `<button role="tab" aria-selected="${tab === k}" data-t="${k}">${n}${k === 'vragen' && openN ? `<span class="cnt">${openN}</span>` : ''}</button>`).join('') + `<button data-board="1">Scorebord voor de hal ↗</button>`;
@@ -172,7 +173,7 @@ function paintTabs() {
 
 function paint() {
   const m = document.getElementById('main');
-  ({ stand: x => { paintStand(x); bindStart(); }, vragen: paintVragen, teams: paintTeams, bar: paintBar, spel: paintSpel })[tab](m);
+  ({ stand: x => { paintStand(x); bindStart(); }, vragen: paintVragen, nieuws: paintNieuws, qr: paintQR, teams: paintTeams, bar: paintBar, spel: paintSpel })[tab](m);
 }
 
 function paintStand(m) {
@@ -227,18 +228,57 @@ function paintVragen(m) {
 }
 function alertBox(msg) { const d = document.createElement('div'); d.className = 'msg bad'; d.textContent = msg; document.getElementById('main').prepend(d); setTimeout(() => d.remove(), 4000); }
 
+function paintNieuws(m) {
+  const list = (data.config.nieuws || []).slice().sort((a, b) => b.at - a.at);
+  const top = data.board[0], done = data.board.filter(t => t.doneAt).sort((a, b) => a.doneAt - b.doneAt);
+  const ideas = [
+    top ? `${top.name} staat aan kop met ${top.total} punten!` : '',
+    done[0] ? `${done[0].name} heeft de kerstman gevonden!` : '',
+    'Nog 15 minuten! Lukt het jullie om de kluis te kraken?',
+    'Tip van de recherche: lees de opdracht in elke kamer heel goed.',
+    'De Chocomelbar in lokaal ' + data.config.barLokaal + ' is open!',
+    'Om 11.45 uur verzamelt iedereen in de hal voor de finale.'].filter(Boolean);
+  m.innerHTML = `<div class="grid"><form class="panel ribbon" id="nwForm"><h2 style="font-size:28px">Nieuwsflits plaatsen</h2>
+    <p class="small mut">Verschijnt op het scorebord in de hal eerst groot in beeld, daarna in de lopende balk onderaan.</p>
+    <label for="nwSoort">Soort</label><select id="nwSoort"><option>NIEUWSFLITS</option><option>BREAKING</option><option>TIP</option><option>SHOUT-OUT</option><option>LAATSTE NIEUWS</option></select>
+    <label for="nwTxt">Bericht</label><textarea id="nwTxt" maxlength="140" placeholder="Bijv. Team Kerstbal heeft al 8 kamers opgelost!"></textarea>
+    <div class="row"><button class="btn" type="submit">Plaatsen op het scorebord</button><span class="small mut" id="nwCnt">0/140</span></div>
+    <div class="small mut">Snel invullen:</div><div class="row">${ideas.map((t, i) => `<button type="button" class="btn ghost" data-idea="${i}" style="min-height:36px;font-size:13px">${esc(t.length > 42 ? t.slice(0, 40) + '…' : t)}</button>`).join('')}</div></form>
+  <div class="panel"><b>Geplaatst (${list.length})</b>${list.length ? list.map(n => `<div class="q done" style="flex-direction:row;align-items:center"><div style="flex:1"><span class="meta" style="display:block">${esc(n.soort || 'NIEUWSFLITS')} · ${time(n.at)}</span><b>${esc(n.text)}</b></div><button class="btn ghost" data-del-n="${n.id}" type="button">Weghalen</button></div>`).join('') : '<p class="mut">Nog geen nieuwsflitsen.</p>'}</div></div>`;
+  const ta = document.getElementById('nwTxt'); ta.oninput = () => { document.getElementById('nwCnt').textContent = ta.value.length + '/140'; };
+  m.querySelectorAll('[data-idea]').forEach(b => b.onclick = () => { ta.value = ideas[+b.dataset.idea]; ta.oninput(); ta.focus(); });
+  const saveN = async arr => { await api('admin/config', { config: { nieuws: arr.slice(-20) } }); await load(); paint(); };
+  document.getElementById('nwForm').addEventListener('submit', e => { e.preventDefault(); const t = ta.value.trim(); if (!t) return ta.focus(); saveN([...(data.config.nieuws || []), { id: Date.now().toString(36), at: Date.now() + offset, text: t, soort: document.getElementById('nwSoort').value }]); });
+  m.querySelectorAll('[data-del-n]').forEach(b => b.onclick = () => saveN((data.config.nieuws || []).filter(n => n.id !== b.dataset.delN)));
+}
+
+function paintQR(m) {
+  const base = new URL('./', location.href.split('#')[0].split('?')[0]).href;
+  const svg = url => { try { const q = qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { return esc(url); } };
+  const items = Object.keys(ROOMS).filter(k => k !== 'bonus').map(k => [`Kamer ${k} · ${ROOMS[k]}`, base + '#station-' + k]).concat([['Bonus · Operatie Chocomel · lokaal ' + data.config.bonusLokaal, base + '#chocomel'], ['Start: de app openen', base]]);
+  m.innerHTML = `<div class="panel ribbon"><h2 style="font-size:28px">QR-codes</h2><p class="small mut">Voor het Prowise-bord in de lokalen: <a href="start.html" target="_blank" style="color:var(--gold)">start.html</a> (dubbelklik = volledig scherm). Mooie A4-posters per kamer staan in de PDF “QR-posters per kamer”. Hieronder dezelfde codes, om snel te testen of te printen.</p></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">${items.map(([t, u]) => `<div class="panel" style="align-items:center;text-align:center"><div style="background:#fff;border-radius:10px;padding:8px;width:160px;height:160px">${svg(u)}</div><b style="font-size:14px">${esc(t)}</b></div>`).join('')}</div>`;
+}
+
 function paintTeams(m) {
   const b = [...data.board].sort((a, c) => a.nr - c.nr);
-  m.innerHTML = `<h2 style="font-size:28px">Teams</h2>
+  m.innerHTML = `<div class="row"><h2 style="font-size:28px;flex:1">Teams</h2></div>
+  <form class="panel ribbon" id="scForm"><b>Eindscore controleren</b><span class="small mut">Bij de finale: vul teamnummer, eindscore en controlecode van het scherm “Gevonden!” in.</span>
+    <div class="row"><input id="scN" inputmode="numeric" placeholder="Team" aria-label="Teamnummer" style="width:90px"><input id="scS" inputmode="numeric" placeholder="Eindscore" aria-label="Eindscore" style="width:130px"><input id="scC" placeholder="Code" aria-label="Controlecode" style="width:110px;text-transform:uppercase"><button class="btn" type="submit">Controleer</button></div><div id="scFb" aria-live="polite"></div></form>
   ${b.length ? '' : '<p class="mut">Nog geen teams.</p>'}
   <div class="grid">${b.map(t => `<div class="panel ribbon">
     <div class="row"><span class="medal m1">${pad(t.nr)}</span><b style="flex:1;font-size:17px">${esc(t.name)}</b><b style="color:var(--gold);font-size:22px">${t.total}</b></div>
     <div class="small mut">${t.solved}/11 kamers · ${t.fouten} fout · ${t.hints} hints · ${t.vragenBeantwoord} vragen · ${t.doneAt ? 'kerstman gevonden in ' + dur(t.start, t.doneAt) : 'nog bezig'} · bonus ${t.bonusStep}/3 · ${ago(t.last_seen)}</div>
     ${t.adj ? `<div class="small">Correcties: ${esc(t.adj_note)} (${t.adj > 0 ? '+' : ''}${t.adj})</div>` : ''}
     <form class="row" data-adj="${t.id}"><input name="d" type="number" step="5" placeholder="+/−" aria-label="Punten" style="width:90px"><input name="n" placeholder="Reden, bijv. creatief" aria-label="Reden" style="flex:1"><button class="btn ghost" type="submit">Punten</button></form>
+    ${!t.start ? `<button class="btn gold" data-cmd-start="${t.id}">Dit team nu laten starten</button>` : ''}
+    ${(t.closed || []).length ? `<div class="small">Gesloten kamers: tik om te heropenen</div><div class="row">${t.closed.slice().sort().map(nr => `<button class="btn ghost" data-reopen="${t.id}|${nr}" style="min-height:36px">Heropen ${nr}</button>`).join('')}</div>` : ''}
     <div class="row"><button class="btn ghost" data-rel="${t.id}">Nieuw toestel</button><button class="btn ghost" data-del="${t.id}">${ui.del === t.id ? 'Zeker? Tik nog een keer' : 'Verwijderen'}</button></div>
     ${ui.rel === t.id ? `<div class="msg win">Overdrachtcode voor team ${pad(t.nr)}: <b class="se" style="font-size:20px">${esc(ui.relCode)}</b><br><span class="small">Laat het team op de nieuwe telefoon starten met teamnummer ${pad(t.nr)} en deze code invullen.</span></div>` : ''}
   </div>`).join('')}</div>`;
+  document.getElementById('scForm').addEventListener('submit', async e => { e.preventDefault(); const n = +document.getElementById('scN').value, sc = +document.getElementById('scS').value; const code = (await sha(`${SALT}|SCORE|${pad(n)}|${sc}`)).slice(0, 4).toUpperCase(); const ok = code === document.getElementById('scC').value.trim().toUpperCase(); const live = data.board.find(t => t.nr === n); document.getElementById('scFb').innerHTML = ok ? `<div class="msg win">Klopt: team ${pad(n)} heeft echt ${sc} punten.${live && live.total !== sc ? ` (Live stand zegt ${live.total}; verschil door latere vragen of correcties.)` : ''}</div>` : '<div class="msg bad">Klopt niet: de score of de code is verkeerd overgetypt of aangepast.</div>'; });
+  m.querySelectorAll('[data-cmd-start]').forEach(b => b.onclick = async () => { await api('admin/team-cmd', { id: b.dataset.cmdStart, start: true }); await load(); });
+  m.querySelectorAll('[data-reopen]').forEach(b => b.onclick = async () => { const [id, nr] = b.dataset.reopen.split('|'); await api('admin/team-cmd', { id, reopen: nr }); b.textContent = 'Heropend'; b.disabled = true; setTimeout(load, 600); });
   m.querySelectorAll('[data-adj]').forEach(f => f.addEventListener('submit', async e => { e.preventDefault(); const d = +f.d.value; if (!d) return; await api('admin/adjust', { id: f.dataset.adj, delta: d, note: f.n.value }); await load(); }));
   m.querySelectorAll('[data-rel]').forEach(bn => bn.onclick = async () => { const r = await api('admin/team-release', { id: bn.dataset.rel }); ui.rel = bn.dataset.rel; ui.relCode = r.overdrachtcode; paint(); });
   m.querySelectorAll('[data-del]').forEach(bn => bn.onclick = async () => { if (ui.del !== bn.dataset.del) { ui.del = bn.dataset.del; return paint(); } await api('admin/team-delete', { id: bn.dataset.del }); ui = {}; await load(); });

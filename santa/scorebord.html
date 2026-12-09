@@ -107,7 +107,15 @@ canvas#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
 .tree .star{transform-origin:50% 50%;animation:star 3s ease-in-out infinite}
 @keyframes star{50%{filter:drop-shadow(0 0 1.2vw #f2c14e)}}
 .offline{position:fixed;right:1vw;bottom:5vw;z-index:7;background:#000a;border-radius:.6vw;padding:.4vw .8vw;font-size:.9vw;color:#ffb3ba}
-@media (prefers-reduced-motion:reduce){.bulb,.tree .light,.tree .star,.ticker .run,.cd.pulse,.bump,.plus{animation:none}.ticker .run{padding-left:2vw}}
+.nw{color:var(--gold);font-weight:800;margin-right:.4vw}
+.flash{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#07101ccc;opacity:0;transition:opacity .5s}
+.flash.on{opacity:1}
+.fbox{width:72vw;background:linear-gradient(135deg,#7d1020,#d72638);border:.35vw solid var(--gold);border-radius:2vw;padding:3vw 3.5vw;box-shadow:0 0 6vw #f2c14e55,0 2vw 4vw #000a;transform:scale(.85) rotate(-1.5deg);transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
+.flash.on .fbox{transform:scale(1) rotate(-1.5deg)}
+.flab{display:inline-block;background:var(--gold);color:var(--ink);font:400 2.6vw Anton,Impact,sans-serif;letter-spacing:.06em;padding:.3vw 1.6vw;border-radius:.6vw;margin-bottom:1.4vw;animation:blinkl 1s steps(2) infinite}
+@keyframes blinkl{50%{opacity:.55}}
+.ftxt{font:400 4.6vw/1.12 Anton,Impact,sans-serif;color:#fff;text-shadow:0 .3vw 0 #5a0b17}
+@media (prefers-reduced-motion:reduce){.flab{animation:none}.fbox{transition:none}.bulb,.tree .light,.tree .star,.ticker .run,.cd.pulse,.bump,.plus{animation:none}.ticker .run{padding-left:2vw}}
 </style>
 </head>
 <body>
@@ -117,10 +125,13 @@ canvas#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
 <svg class="holly l" viewBox="0 0 200 160" aria-hidden="true"><g id="hollyG"><path d="M20 150 C60 90 90 80 150 60 C120 90 100 110 90 150 Z" fill="#1f6b44"/><path d="M40 140 C70 60 110 40 180 30 C140 70 120 100 110 140 Z" fill="#145233"/><path d="M60 120 c-10-30 10-50 30-60 c-5 20 5 40 -5 60 z" fill="#2c8a5a"/><circle cx="96" cy="118" r="12" fill="#d72638"/><circle cx="116" cy="126" r="11" fill="#b81d2f"/><circle cx="104" cy="138" r="10" fill="#e2384a"/><circle cx="92" cy="114" r="3" fill="#fff8"/><circle cx="112" cy="122" r="3" fill="#fff8"/></g></svg>
 <svg class="holly r" viewBox="0 0 200 160" aria-hidden="true"><use href="#hollyG"/></svg>
 <div class="stage" id="stage"></div><div class="tickwrap" id="tick"></div>
+<div class="flash" id="flash" hidden aria-live="polite"></div>
 <div class="offline" id="off" hidden>Verbinding kwijt, probeer opnieuw…</div>
 <script>
 {
 const API = new URL('api/board', location.href.split('#')[0].split('?')[0]).href;
+const CFG = new URL('api/config', location.href.split('#')[0].split('?')[0]).href;
+let nieuws = [], seen = null, flashQ = [], flashing = false;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -207,6 +218,7 @@ function paintTicker() { const h = ticker(); if (h !== lastTick) { lastTick = h;
 function ticker() {
   const t = d.teams; const lines = [];
   if (d.omroep) lines.push(esc(d.omroep));
+  for (const n of nieuws.slice(0, 6)) lines.push(`<b class="nw">${esc(n.soort || 'NIEUWSFLITS')}</b> ${esc(n.text)}`);
   if (t[0] && mode === 'game') lines.push(`Aan kop: ${esc(t[0].name)} met ${t[0].total} punten`);
   const found = t.filter(x => x.doneAt); if (found.length) lines.push(`${esc(found.sort((a, b) => a.doneAt - b.doneAt)[0].name)} vond als eerste de kerstman`);
   lines.push('🏆 De prijs: een bioscoopbon voor iedereen in het winnende team!');
@@ -226,7 +238,20 @@ function paint(force) {
   if (m === 'go' && mode === 'go') return;
   mode = m; document.body.dataset.mode = m; ({ wait: paintWait, count: paintCountdown, go: paintGo, game: paintGame })[m](); paintTicker();
 }
+async function loadNews() {
+  try { const c = await (await fetch(CFG, { cache: 'no-store' })).json(); nieuws = (c.nieuws || []).slice().sort((a, b) => b.at - a.at);
+    if (seen === null) seen = new Set(nieuws.map(n => n.id));
+    for (const n of nieuws.slice().reverse()) if (!seen.has(n.id)) { seen.add(n.id); flashQ.push(n); }
+    if (mode) paintTicker(); runFlash(); } catch (e) {}
+}
+function runFlash() {
+  if (flashing || !flashQ.length) return; flashing = true; const n = flashQ.shift();
+  const el = document.getElementById('flash'); el.innerHTML = `<div class="fbox"><div class="flab">${esc(n.soort || 'NIEUWSFLITS')}</div><div class="ftxt">${esc(n.text)}</div></div>`;
+  el.hidden = false; void el.offsetWidth; el.classList.add('on');
+  setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.hidden = true; flashing = false; runFlash(); }, 600); }, 9000);
+}
 async function load() {
+  loadNews();
   try { const r = await fetch(API, { cache: 'no-store' }); d = await r.json(); offset = d.serverTime - Date.now(); document.getElementById('off').hidden = true; paint(mode !== 'count'); }
   catch (e) { document.getElementById('off').hidden = false; }
 }

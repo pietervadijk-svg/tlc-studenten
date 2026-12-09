@@ -175,7 +175,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 <div class="snow" aria-hidden="true"></div><div class="snow s2" aria-hidden="true"></div>
 <div class="bar noprint" id="bar"><div class="in"><span class="team" id="teamName">Santa is gejat!</span><span class="clock hide" id="clock" aria-live="off"></span><span class="clock hide" id="pts" style="color:#fff"></span><a class="btn ghost sm hide" href="#vragen" id="vragenBtn">Vraag</a><a class="btn ghost sm" href="#kluis" id="kluisBtn">Kluis</a></div><div class="garland" aria-hidden="true"><i style="left:calc(0*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:0.00s"></i><i style="left:calc(1*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:0.37s"></i><i style="left:calc(2*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:0.74s"></i><i style="left:calc(3*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:1.11s"></i><i style="left:calc(4*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:1.48s"></i><i style="left:calc(5*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:0.25s"></i><i style="left:calc(6*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:0.62s"></i><i style="left:calc(7*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:0.99s"></i><i style="left:calc(8*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:1.36s"></i><i style="left:calc(9*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:0.13s"></i><i style="left:calc(10*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:0.50s"></i><i style="left:calc(11*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:0.87s"></i><i style="left:calc(12*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:1.24s"></i><i style="left:calc(13*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:0.01s"></i><i style="left:calc(14*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:0.38s"></i><i style="left:calc(15*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:0.75s"></i><i style="left:calc(16*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:1.12s"></i><i style="left:calc(17*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:1.49s"></i><i style="left:calc(18*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:0.26s"></i><i style="left:calc(19*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:0.63s"></i><i style="left:calc(20*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:1.00s"></i><i style="left:calc(21*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:1.37s"></i><i style="left:calc(22*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:0.14s"></i><i style="left:calc(23*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:0.51s"></i><i style="left:calc(24*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:0.88s"></i><i style="left:calc(25*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:1.25s"></i><i style="left:calc(26*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:0.02s"></i><i style="left:calc(27*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:0.39s"></i><i style="left:calc(28*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:0.76s"></i><i style="left:calc(29*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:1.13s"></i></div><div id="omroep" class="omroep hide" role="status"></div></div>
 <main class="wrap" id="app"><p class="mut">Even laden…</p></main>
-<footer class="wrap noprint" style="padding-top:0"><a class="btn ghost sm" href="#beheer" id="beheerBtn" style="align-self:center">Beheer</a></footer>
+
 <script src="qrcode.js"></script>
 <script>
 {
@@ -220,7 +220,7 @@ let ui = {};          // tijdelijke schermstatus
 const roomMin = nr => (CONFIG.kamerMinuten && +CONFIG.kamerMinuten[nr]) || S.find(s => s.nr === nr).min || 5;
 const roomLeft = nr => { const o = (st.open || {})[nr]; return o ? o + roomMin(nr) * 60000 - Date.now() : null; };
 const letterOf = nr => { const s = S.find(x => x.nr === nr); return String.fromCharCode(parseInt(s.x, 16) ^ (parseInt(nr, 10) * 7 + 13)); };
-function closeRoom(nr, why) { st.open = st.open || {}; st.closed = st.closed || {}; if (st.solved[nr] || st.closed[nr]) return; st.closed[nr] = { at: Date.now(), why }; delete st.open[nr]; save(); }
+function closeRoom(nr, why) { st.open = st.open || {}; st.closed = st.closed || {}; if (st.solved[nr] || st.closed[nr]) return; st.closed[nr] = { at: Date.now() + (live.offset || 0), why }; delete st.open[nr]; save(); }
 const doneRooms = () => S.filter(s => st.solved[s.nr] || (st.closed || {})[s.nr]).length;
 function blockedFor(key) { const w = st.wrong[key]; if (!w || !w.until) return 0; return Math.max(0, Math.ceil((w.until - Date.now()) / 1000)); }
 function noteWrong(key) { if (!/^B/.test(key)) st.fouten = (st.fouten || 0) + 1; const w = st.wrong[key] || { n: 0 }; w.n++; if (w.n % 3 === 0) w.until = Date.now() + 30000; st.wrong[key] = w; save(); }
@@ -260,7 +260,7 @@ async function loadConfig() {
 }
 function summary() {
   const detail = {}; for (const [k, v] of Object.entries(st.solved)) detail[k] = { l: v.l, p: v.p, at: v.at };
-  return { start: st.start, solved: Object.keys(st.solved), hints: Object.keys(st.hints), closed: Object.keys(st.closed || {}), fouten: st.fouten || 0, quiz: quizGoed(), doneAt: st.done ? st.done.at : null, bonusStep: st.bonus.step, detail };
+  return { start: st.start, solved: Object.keys(st.solved), hints: Object.keys(st.hints), closed: Object.keys(st.closed || {}), closedAt: Object.fromEntries(Object.entries(st.closed || {}).map(([k, v]) => [k, v.at || 1])), fouten: st.fouten || 0, quiz: quizGoed(), doneAt: st.done ? st.done.at : null, bonusStep: st.bonus.step, detail };
 }
 let syncing = false, lastSnap = '';
 async function sync() {
@@ -272,11 +272,15 @@ async function sync() {
     const fresh = d.questions.filter(q => q.status !== 'open' && !q.seen).map(q => q.id);
     if (fresh.some(id => !(live.notified || []).includes(id))) { if (route() !== 'vragen') toast('Antwoord van de spelleiders!', true); try { navigator.vibrate && navigator.vibrate(200); } catch (e) {} }
     live.notified = fresh; live.questions = d.questions;
+    let changed = false;
+    if (d.teamStart && !st.start) { st.start = d.teamStart - live.offset; const go = st.pending || 'home'; st.pending = null; save(); toast('Jullie mogen beginnen!', true); location.hash = go; changed = true; }
+    for (const [nr, at] of Object.entries(d.reopened || {})) if (st.closed && st.closed[nr] && (st.closed[nr].at || 0) < at) { delete st.closed[nr]; toast(`Kamer ${nr} is weer open`, true); changed = true; }
+    if (changed) { save(); render(); }
     const snap = JSON.stringify([d.score, d.rank, d.teams, d.omroep, d.questions]);
     if (snap !== lastSnap) { lastSnap = snap; const a = document.activeElement; if (!(a && a.matches('input,textarea,select')) && ['home', 'vragen', 'kluis', 'gevonden'].includes(route())) render(); else paintChrome(); }
   } catch (e) {
     if (e.status === 409) { live.conflict = e.message; render(); }
-    else if (e.status === 401) { st.token = null; save(); }
+    else if (e.status === 401 && st.token) { st = fresh(); save(); location.hash = ''; render(); toast('Dit team is gestopt door de spelleiders', false); }
     else live.ok = false;
   }
   syncing = false;
@@ -350,10 +354,9 @@ function viewClosed() {
 }
 function render() {
   const r = route();
-  if (!isOpen() && !['beheer', 'qr'].includes(r)) { document.getElementById('kluisBtn').classList.add('hide'); document.getElementById('beheerBtn').classList.remove('hide'); document.getElementById('clock').classList.add('hide'); return viewClosed(); }
+  if (!isOpen() && !['beheer', 'qr'].includes(r)) { document.getElementById('kluisBtn').classList.add('hide'); document.getElementById('clock').classList.add('hide'); return viewClosed(); }
   document.getElementById('teamName').textContent = st.team ? `${st.team.name} · team ${pad(st.team.nr)}` : 'Santa is gejat!';
   document.getElementById('kluisBtn').classList.toggle('hide', !st.team);
-  document.getElementById('beheerBtn').classList.toggle('hide', r === 'beheer' || r === 'qr');
   const open = ['bar', 'beheer', 'qr'];
   if (!st.team && !open.includes(r)) { if (r.startsWith('station-') || r === 'chocomel') { st.pending = r; save(); } return viewStart(); }
   if (waiting() && !open.includes(r)) { if (r.startsWith('station-') || r === 'chocomel') { st.pending = r; save(); } viewWait(); paintChrome(); return; }
@@ -781,36 +784,19 @@ function viewBeheer() {
     return;
   }
   app.innerHTML = `
-  <h2>Beheer</h2>
-  <div class="panel"><b>Dit apparaat</b>
+  <h2>Noodmenu</h2>
+  <div class="panel"><b>Deze telefoon</b>
     <p>${st.team ? `${esc(st.team.name)} · team ${pad(st.team.nr)} · ${solvedCount()}/11 opgelost · bonus ${st.bonus.step}/3${st.done ? ' · kerstman gevonden' : ''}` : 'Nog geen team gestart.'}</p>
     ${waiting() ? '<button class="btn gold" id="forceStart">Dit team nu laten starten (zonder startsein)</button>' : ''}
     ${Object.keys(st.closed || {}).length ? `<div class="small mut">Kamer per ongeluk dicht (bijv. verkeerd getikt)? Heropen hem voor dit team:</div><div class="row" style="flex-wrap:wrap">${Object.keys(st.closed).sort().map(nr => `<button class="btn ghost" data-reopen="${nr}" type="button" style="width:auto;flex:0 0 auto">Heropen ${nr}</button>`).join('')}</div>` : ''}
     <button class="btn ghost" id="reset">${ui.confirmReset ? 'Zeker weten? Alle voortgang op deze telefoon gaat weg. Tik nog een keer.' : 'Telefoon resetten voor een nieuw team'}</button></div>
-  <div class="panel"><b>Toegang</b>
-    <p class="small">${Date.now() >= new Date(CONFIG.openVanaf).getTime() ? 'De app is open voor iedereen.' : `De app is dicht tot ${esc(CONFIG.openVanaf.replace('T', ' '))}.`} Op deze telefoon: <strong>${testOpen() ? 'open om te testen' : 'volgt de openingstijd'}</strong>.</p>
-    <button class="btn ghost" id="testBtn">${testOpen() ? 'Testmodus op deze telefoon uitzetten' : 'Deze telefoon openzetten om te testen'}</button></div>
   <div class="list">
-    <a class="card" href="beheer.html" target="_blank" rel="noopener"><span class="t"><b>Hoofdbureau (live)</b><span>Stand, vragen, teams, Chocomelbar en instellingen</span></span></a>
-    <a class="card" href="#qr"><span class="t"><b>QR-codes printen</b><span>Eén per kamer en voor de bonusmissie</span></span></a>
-    <a class="card" href="#bar"><span class="t"><b>Chocomelbar</b><span>Codes van teams controleren</span></span></a>
+    <a class="card" href="beheer.html"><span class="t"><b>Naar het Hoofdbureau</b><span>Live stand, vragen, nieuws, teams, kamers heropenen, Chocomelbar, scores en QR-codes</span></span></a>
   </div>
-  <form class="panel" id="scoreForm"><b>Score controleren</b><p class="small mut">Vul teamnummer, eindscore en controlecode van het scherm "Gevonden!" in.</p>
-    <div class="row"><input id="sn" inputmode="numeric" placeholder="Team" aria-label="Teamnummer"><input id="ss" inputmode="numeric" placeholder="Score" aria-label="Eindscore"><input id="sc" placeholder="Code" aria-label="Controlecode" style="text-transform:uppercase"></div>
-    <button class="btn ghost" type="submit">Controleer</button><div id="sfb" aria-live="polite"></div></form>
-  <form class="panel" id="genForm"><b>Antwoord wijzigen</b><p class="small mut">Maak hier de versleutelde regel voor een nieuw antwoord. Plak de uitkomst bij die kamer in de data (velden h en e).</p>
-    <label for="gk">Kamer</label><select id="gk">${S.map(s => `<option>${s.nr}</option>`).join('')}</select>
-    <label for="ga">Nieuw antwoord</label><input id="ga" autocomplete="off">
-    <label for="gl">Letter</label><input id="gl" maxlength="1" autocomplete="off">
-    <label for="gp">Tekst bewijsstuk</label><input id="gp" autocomplete="off">
-    <button class="btn ghost" type="submit">Maak regel</button><textarea id="gout" readonly style="width:100%;min-height:90px;border-radius:12px;background:#0f141b;color:#fff;border:1px solid var(--line);padding:10px;font:13px monospace" aria-label="Uitkomst"></textarea></form>`;
-  document.getElementById('testBtn').onclick = () => { try { if (testOpen()) localStorage.removeItem(KEY + '-test'); else localStorage.setItem(KEY + '-test', '1'); } catch (e) {} render(); };
+  <p class="small mut">Dit is het noodmenu van deze telefoon. Gebruik het alleen als het Hoofdbureau of de verbinding niet werkt.</p>`;
   document.querySelectorAll('[data-reopen]').forEach(x => x.onclick = () => { delete st.closed[x.dataset.reopen]; save(); toast('Kamer ' + x.dataset.reopen + ' weer open', true); render(); });
   const fs = document.getElementById('forceStart'); if (fs) fs.onclick = () => { st.start = Date.now(); save(); sync(); location.hash = st.pending || 'home'; st.pending = null; save(); };
   document.getElementById('reset').onclick = () => { if (ui.confirmReset) { st = fresh(); save(); ui = {}; location.hash = 'beheer'; render(); } else { ui.confirmReset = true; render(); } };
-  document.getElementById('scoreForm').addEventListener('submit', async e => { e.preventDefault(); const ok = (await scoreCode(+document.getElementById('sn').value, +document.getElementById('ss').value)) === document.getElementById('sc').value.trim().toUpperCase(); document.getElementById('sfb').innerHTML = ok ? '<div class="msg win">Klopt: deze score is echt.</div>' : '<div class="msg bad">Klopt niet: score of code is aangepast of verkeerd overgetypt.</div>'; });
-  document.getElementById('genForm').addEventListener('submit', async e => { e.preventDefault(); const k = gk.value, a = ga.value; document.getElementById('gout').value = `h: "${await hashOf(k, a)}",\ne: "${await encrypt(k, a, { l: gl.value.toUpperCase(), p: gp.value })}"`; });
-  const gk = document.getElementById('gk'), ga = document.getElementById('ga'), gl = document.getElementById('gl'), gp = document.getElementById('gp');
 }
 
 /* ---------- QR-blad ---------- */
