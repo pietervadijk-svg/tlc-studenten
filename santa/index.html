@@ -159,6 +159,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .kqsec{font:400 30px Anton,Impact,sans-serif;color:var(--gold);min-width:44px;text-align:center;background:#0b1118;border-radius:10px;padding:2px 8px}.kqsec.late{color:#fff;background:var(--red)}
 #kqt{transition:width .25s linear}
 .kq{border-color:#2c8a5a;background:linear-gradient(180deg,#14261d,#121a24)}
+.tile.miss b{background:#2a1418;border:2px dashed #7d1020;color:#ff8b96}.tile.miss b::after{content:"✕"}.tile.bought b{opacity:.85}
+.badge.miss{background:#5c0c18;color:#ffd6da}
+.roommin{font:400 54px/1 Anton,Impact,sans-serif;color:var(--gold);min-width:64px;text-align:center}
+.startroom{border-color:var(--gold)}
+.roomtimer #roomtime{font-size:30px;color:var(--gold)}.roomtimer #roomtime.late{color:#ff8b96}
+.closedroom{border-color:var(--red);background:linear-gradient(180deg,#3a1418,#1d1015)}
 .gobanner{background:linear-gradient(180deg,#ffd877,#e3a92f);color:var(--dark);font:400 34px Anton,Impact,sans-serif;text-align:center;border-radius:16px;padding:12px;box-shadow:0 6px 20px #f2c14e55}
 @media (prefers-reduced-motion:reduce){.cd.pulse,.bell,.dots i{animation:none}}
 @media (prefers-reduced-motion:reduce){.snow{animation:none;opacity:.25}.garland i{animation:none;opacity:1}}
@@ -188,7 +194,7 @@ const CONFIG = {
 };
 /* ================================================== */
 
-const DATA = {"salt": "santa2412", "stations": [{"nr": "01", "loc": "Hal", "title": "De gecodeerde kerstboom", "task": "Tussen de ballen in de kerstboom hangt een boodschap van de ontvoerders. Vier rode ballen dragen een cijfer. Zoek uit in welke volgorde je ze moet lezen.", "hint": "Tel de sneeuwvlokken op de rode ballen, niet de grootte van de bal.", "label": "Code van vier cijfers", "ph": "0000", "img": "img/k01.jpg", "h": "9847f1b1003e2e2193b1017fe1c866e0bd614b8414b60bba610b2d8bac8425ce", "e": "9885fcbffd298ea7294ba64b8c304fcd387f80a7f9355047512a017d0dcdd08997c2fbf8a929da846547e20cdc7d1b996c5880a1bd3847461a261c3301c6d9da90c9f5f8b27eda89640ca84b81"}, {"nr": "02", "loc": "Kamer onderwijsleider", "title": "Het geheime dossier", "task": "Op het bureau ligt de agenda van de onderwijsleider. Eén afspraak hoort bij de ontvoerders. Op welk tijdstip? Typ het zonder dubbele punt.", "hint": "Welke afspraak heeft hetzelfde symbool als de envelop?", "label": "Tijdstip zonder dubbele punt", "ph": "0000", "img": "img/k02.jpg", "h": "2969c81976fdb0aa63574a05f72b45b8f5ecedfb7552aad7b911ac054795d287", "e": "ceaee24359d1fd9766700c35b32568f38732117f1b54577635419301f6f1230595e8eb410894ada130314d79e37426bccb125429185e537221089a03a6eb2305d1a2ac1c"}, {"nr": "03", "loc": "Spreekkamer", "title": "Het verhoor", "task": "Getuige Robin zat die ochtend bij de entree. Jullie hebben drie minuten. Stel de juiste vragen en ontdek welk nummer bij de envelop hoort.", "hint": "Vraag specifiek naar de kleur van de envelop.", "label": "Nummer", "ph": "00", "img": "img/k03.jpg", "h": "85a8d32e0eb07e03cfab62717e7f48698a6454722eb3d69332e153171cf12711", "e": "a4bf46a7425c836c1695a41d4875f96aa27d5f5746bdaa33011286e828513993fff94fa51f0ece5b5adca45a5621a626ef481a5b0fb0ef23115b93e86b4e2880b6f804a705"}, {"nr": "04", "loc": "Receptiebalie", "title": "De onbekende gast", "task": "In en rond het hotel liggen reserveringsbrieven van Grand Hotel Travel. Eén gast checkte in onder een schuilnaam. Zoek de brief van die gast. In welke kamer verblijft de verdachte?", "hint": "Zoek op de brieven naar het herkenningsteken van de ontvoerders.", "label": "Kamernummer", "ph": "000", "img": "img/k04.jpg", "h": "84adcfe9222bee4fedd415e0126e8f052d63fc26b9630077d47b6eed74d538a7", "e": "a3d008b1917fb2543c03e5467e1521af4aafae2183d3bd14d9f47f70f58777dbb19910f68b3af57d3e5ca60c7b5e77e1099da26281e8"}, {"nr": "05", "loc": "Hotel", "title": "Het laatste kerstdiner", "task": "De verdachten aten vlak voor de ontvoering samen. De ober heeft de naamkaartjes door elkaar gegooid. Gebruik de aanwijzingen op de tafelkaart, leg elk kaartje op de goede plek en lees de cijfers van links naar rechts.", "hint": "Begin met Noor en Robin: hun plek staat er letterlijk.", "label": "Code van vier cijfers", "ph": "0000", "img": "img/k05.jpg", "h": "21356203519776f31d491f25aa2e005445dbe90da3ffc16bc6f2f43037a11d6b", "e": "2404f48969695c5add919933c4dc2085faff48adb1743a1384dc4699b158a1c03152f5c4363d0a76919ddc7ddf9f7bd7f8d944e7e7742d19c5d84b9db857efcb7f42f1c5363b503182"}, {"nr": "06", "loc": "Hotelkamer", "title": "De achtergelaten koffer", "task": "In de hotelkamer staat een koffer die niemand komt ophalen. Krijg hem open. Binnenin vinden jullie de code.", "hint": "Het bagagelabel bevat de sleutel voor het slot.", "label": "Code uit de koffer", "ph": "000", "img": "img/k06.jpg", "h": "16253e1f3b4df5db242c69513079189b2875d03c5ca68d9f046ce4c229f7823e", "e": "95715587100af265c2ba08c0265b4848d9ded6e1e3a1a5ffb7687df0ae1817d39a3619c04f44f05d8ff95a833059150d88f9dbb3edb8a6f7f27734e1b80713c381204acc4f58fe099d"}, {"nr": "07", "loc": "Hotelspreekkamer 1", "title": "Onzichtbaar bewijs", "task": "In deze donkere kamer hangt onzichtbaar bewijs. De ontvoerders schrijven met onzichtbare inkt. Gebruik het speciale licht op het juiste blad en reken uit wat er staat.", "hint": "Onderzoek het blad met het herkenningsteken van de ontvoerders.", "label": "Code", "ph": "000", "img": "img/k07.jpg", "h": "5363cea2df87032fa949138007f4a1beb34a2475819b632fb88a7033c07701f1", "e": "ef7e8142abe8bdcbe46be541ffb37fa9a183eecc3055fdf04703d9a250d1c0e5f12ecd02f4befef8b222e506eaff65ffe6b9e9d7625ff1ed1408d3a95bd1d0e4f52cc342ec"}, {"nr": "08", "loc": "Hotelspreekkamer 2", "title": "Het geheime gesprek", "task": "Er is een telefoongesprek onderschept, maar niet in het Nederlands. Zet de koptelefoon op, ontdek welke taal het is en vertaal de cijfers. Een vertaal-app mag.", "hint": "Luister naar de laatste drie woorden. Het is een taal uit Zuid-Europa.", "label": "Code", "ph": "000", "img": "img/k08.jpg", "h": "dd8da876fcec55c77d0274d4eab1657de6d224abbe42f4e49b67a6c580d01ec4", "e": "82186e5ba888220e54f0b64a977c12fbd500c7296cf559fafed64ad83595d6e6924e2203f7c4667d19acb60c827e40b49823d66c27e64ae7aadf4e96749fccfc8b5b6312bc8a7d"}, {"nr": "09", "loc": "Hotelspreekkamer 3", "title": "Het vernietigde bewijs", "task": "Iemand heeft een document in stukken gescheurd. Puzzel het weer in elkaar. Wat moest er verborgen blijven?", "hint": "Begin met de hoeken en de randen.", "label": "Code op het document", "ph": "000", "img": "img/k09.jpg", "h": "b13393640ce21856eb0d27580e91d1339baf3bbdd0104cc6b9c451ef2ad97228", "e": "2c44228b9cca25db3f1b1963d4741635dd72f4737811fbdbd1a5c64ad429dde730092bcdc18f6cf668455da324f00c789a42b1377058e0c9d6a49258da3ed7ae39016edfc78427f778175224d62558789e58bf7168"}, {"nr": "10", "loc": "Klaslokaal", "title": "Het onderzoeksteam", "task": "Vier verdachten, vier verklaringen. Vergelijk ze met de foto van het kerstdiner op tafel. Eén verdachte liegt. Typ het nummer van die verdachte.", "hint": "Kijk goed wie er op de foto aan tafel zit.", "label": "Nummer van de verdachte", "ph": "00", "img": "img/k10.jpg", "h": "13d170d93d0aeaf1f676d43cd6773c32efcd645db608f3195cc5b62cb4ab0505", "e": "d04a3493bc4b23fa548aca5b4de194ec58b5768c03ec69ea169c0bddd087a909ca1c78d9ef0121d71fccca1158b78ea81388729303ed6deb42c91f"}, {"nr": "11", "loc": "Kleedruimte", "title": "De vermomming", "task": "Aan het rek hangen drie kostuums. Eén ervan werd gedragen op de camerabeelden. Zoek het juiste kostuum en lees het label.", "hint": "Let op de kleur én het symbool op de revers.", "label": "Code op het label", "ph": "000", "img": "img/k11.jpg", "h": "744af139379f9883b8e4a7c55deae5017f2999830dfcab1f3cc259ae3f29a664", "e": "ddca0a88d67e253963906b0034294d50a1d94f97a4e43d6488b339f7f35e2d8ac38646dd8d2c621c61d72451307e021df0bd5cd8aff9736a88af7cb8f351278cc3c644d7"}], "final": {"h": "c2da870a17e0c9822754770e8a98fb9c59057dac933c66e081d411a5c105c987", "e": "563fd0b7520dd9cd38f1f7b5413d342dc65afb4b5f7744be7359856391e0930f483dc8f00448dbf138e4baf74a2e32368859ed03587d09be5156856391f8d745477880f70147dbe138a5a4a741233f21c159ed51433247e3"}, "bonus": {"d1": {"title": "Het versleutelde briefje", "text": "De ontvoerders bestelden iets bij de hotelbar: TMBHSPPN. Elke letter staat één plek verder in het alfabet dan bedoeld. Wat bestelden ze?", "label": "Het woord", "ph": "Typ het woord", "h": "74dd618dced56e6974218c7b260376bcc32fc3b0431cab8a6bf44db35bb65f80"}, "d2": {"title": "De rekening van de kerstman", "text": "Op de bon: 4× Chocomel à € 2,25, 3× kerstkrans à € 1,50 en 4× slagroom à € 0,75. Wat is het totaal? Typ alleen cijfers, zoals 999 voor € 9,99.", "label": "Totaal in cijfers", "ph": "Bijv. 999", "h": "78d40d5c42c5ad4e12e0579b7ae761f7aae550af5335288b5380fb2dc7264c88"}, "quiz": [{"q": "Wat is het herkenningsteken van de ontvoerders?", "o": ["Een sneeuwvlok", "Een kerstbal", "Een ster"]}, {"q": "Welke kleur had de envelop?", "o": ["Blauw", "Rood", "Groen"]}, {"q": "Onder welke schuilnaam checkte de verdachte in?", "o": ["Alex Snow", "Noor Winter", "Sam Frost"]}, {"q": "Wie zat aan het kerstdiner direct links van Alex?", "o": ["Sam", "Noor", "Robin"]}, {"q": "Wat waren de donkere pakken eigenlijk?", "o": ["Pakken van het hotelpersoneel", "Uniformen van de beveiliging", "Kostuums voor een opname"]}]}};
+const DATA = {"salt": "santa2412", "stations": [{"nr": "01", "loc": "Hal", "title": "De gecodeerde kerstboom", "task": "Tussen de ballen in de kerstboom hangt een boodschap van de ontvoerders. Vier ballen dragen een cijfer én sneeuwvlokjes. Zoek uit in welke volgorde je ze moet lezen.", "hint": "Alleen ballen met sneeuwvlokjes tellen mee. Het aantal sneeuwvlokjes geeft de volgorde.", "label": "Code van vier cijfers", "ph": "0000", "img": "img/k01.jpg", "h": "9847f1b1003e2e2193b1017fe1c866e0bd614b8414b60bba610b2d8bac8425ce", "e": "9885fcbffd298ea7294ba64b8c304fcd387f80a7f9355047512a017d0dcdd08997c2fbf8a929da846547e20cdc7d1b996c5880a1bd3847461a261c3301c6d9da90c9f5f8b27eda89640ca84b81", "min": 4, "x": "56"}, {"nr": "02", "loc": "Kamer onderwijsleider", "title": "Het geheime dossier", "task": "Het is donker: gebruik de zaklamp van je telefoon. Sst! De secretaresse is in slaap gevallen en mag niet wakker worden. In de kamer liggen stapels oude examenmappen. In één ervan zitten de afspraken van de onderwijsleider. Eén afspraak hoort bij de ontvoerders. Op welk tijdstip? Typ het zonder dubbele punt.", "hint": "Welke afspraak heeft hetzelfde symbool als de envelop?", "label": "Tijdstip zonder dubbele punt", "ph": "0000", "img": "img/k02.jpg", "h": "2969c81976fdb0aa63574a05f72b45b8f5ecedfb7552aad7b911ac054795d287", "e": "ceaee24359d1fd9766700c35b32568f38732117f1b54577635419301f6f1230595e8eb410894ada130314d79e37426bccb125429185e537221089a03a6eb2305d1a2ac1c", "min": 5, "x": "5e"}, {"nr": "03", "loc": "Spreekkamer", "title": "Het verhoor", "task": "Getuige Robin zat die ochtend bij de entree. Jullie hebben drie minuten. Stel de juiste vragen en ontdek welk nummer bij de envelop hoort.", "hint": "Vraag specifiek naar de kleur van de envelop.", "label": "Nummer", "ph": "00", "img": "img/k03.jpg", "h": "85a8d32e0eb07e03cfab62717e7f48698a6454722eb3d69332e153171cf12711", "e": "a4bf46a7425c836c1695a41d4875f96aa27d5f5746bdaa33011286e828513993fff94fa51f0ece5b5adca45a5621a626ef481a5b0fb0ef23115b93e86b4e2880b6f804a705", "min": 3, "x": "70"}, {"nr": "04", "loc": "Receptiebalie", "title": "De onbekende gast", "task": "In en rond het hotel liggen reserveringsbrieven van Grand Hotel Travel. Eén gast checkte in onder een schuilnaam. Zoek de brief van die gast. In welke kamer verblijft de verdachte?", "hint": "Zoek op de brieven naar het herkenningsteken van de ontvoerders.", "label": "Kamernummer", "ph": "000", "img": "img/k04.jpg", "h": "84adcfe9222bee4fedd415e0126e8f052d63fc26b9630077d47b6eed74d538a7", "e": "a3d008b1917fb2543c03e5467e1521af4aafae2183d3bd14d9f47f70f58777dbb19910f68b3af57d3e5ca60c7b5e77e1099da26281e8", "min": 5, "x": "6e"}, {"nr": "05", "loc": "Hotel", "title": "Het laatste kerstdiner", "task": "De verdachten aten vlak voor de ontvoering samen. De ober heeft de naamkaartjes door elkaar gegooid. Gebruik de aanwijzingen op de tafelkaart, leg elk kaartje op de goede plek en lees de cijfers van links naar rechts.", "hint": "Begin met Noor en Robin: hun plek staat er letterlijk.", "label": "Code van vier cijfers", "ph": "0000", "img": "img/k05.jpg", "h": "21356203519776f31d491f25aa2e005445dbe90da3ffc16bc6f2f43037a11d6b", "e": "2404f48969695c5add919933c4dc2085faff48adb1743a1384dc4699b158a1c03152f5c4363d0a76919ddc7ddf9f7bd7f8d944e7e7742d19c5d84b9db857efcb7f42f1c5363b503182", "min": 4, "x": "79"}, {"nr": "06", "loc": "Hotelkamer", "title": "De achtergelaten koffer", "task": "In de hotelkamer staat een koffer die niemand komt ophalen. Krijg hem open. Binnenin vinden jullie de code.", "hint": "Het bagagelabel bevat de sleutel voor het slot.", "label": "Code uit de koffer", "ph": "000", "img": "img/k06.jpg", "h": "16253e1f3b4df5db242c69513079189b2875d03c5ca68d9f046ce4c229f7823e", "e": "95715587100af265c2ba08c0265b4848d9ded6e1e3a1a5ffb7687df0ae1817d39a3619c04f44f05d8ff95a833059150d88f9dbb3edb8a6f7f27734e1b80713c381204acc4f58fe099d", "min": 5, "x": "79"}, {"nr": "07", "loc": "Hotelspreekkamer 1", "title": "Onzichtbaar bewijs", "task": "In deze donkere kamer hangt onzichtbaar bewijs. De ontvoerders schrijven met onzichtbare inkt. Gebruik het speciale licht op het juiste blad en reken uit wat er staat.", "hint": "Onderzoek het blad met het herkenningsteken van de ontvoerders.", "label": "Code", "ph": "000", "img": "img/k07.jpg", "h": "5363cea2df87032fa949138007f4a1beb34a2475819b632fb88a7033c07701f1", "e": "ef7e8142abe8bdcbe46be541ffb37fa9a183eecc3055fdf04703d9a250d1c0e5f12ecd02f4befef8b222e506eaff65ffe6b9e9d7625ff1ed1408d3a95bd1d0e4f52cc342ec", "min": 4, "x": "79"}, {"nr": "08", "loc": "Hotelspreekkamer 2", "title": "Het geheime gesprek", "task": "Er is een telefoongesprek onderschept, maar niet in het Nederlands. Zet de koptelefoon op, ontdek welke taal het is en vertaal de cijfers. Een vertaal-app mag.", "hint": "Luister naar de laatste drie woorden. Het is een taal uit Zuid-Europa.", "label": "Code", "ph": "000", "img": "img/k08.jpg", "h": "dd8da876fcec55c77d0274d4eab1657de6d224abbe42f4e49b67a6c580d01ec4", "e": "82186e5ba888220e54f0b64a977c12fbd500c7296cf559fafed64ad83595d6e6924e2203f7c4667d19acb60c827e40b49823d66c27e64ae7aadf4e96749fccfc8b5b6312bc8a7d", "min": 3, "x": "16"}, {"nr": "09", "loc": "Hotelspreekkamer 3", "title": "Het vernietigde bewijs", "task": "Iemand heeft een document in stukken gescheurd. Puzzel het weer in elkaar. Wat moest er verborgen blijven?", "hint": "Begin met de hoeken en de randen.", "label": "Code op het document", "ph": "000", "img": "img/k09.jpg", "h": "b13393640ce21856eb0d27580e91d1339baf3bbdd0104cc6b9c451ef2ad97228", "e": "2c44228b9cca25db3f1b1963d4741635dd72f4737811fbdbd1a5c64ad429dde730092bcdc18f6cf668455da324f00c789a42b1377058e0c9d6a49258da3ed7ae39016edfc78427f778175224d62558789e58bf7168", "min": 5, "x": "04"}, {"nr": "10", "loc": "Klaslokaal", "title": "Het onderzoeksteam", "task": "Vier verdachten, vier verklaringen. Vergelijk ze met de foto van het kerstdiner op tafel. Eén verdachte liegt. Typ het nummer van die verdachte.", "hint": "Kijk goed wie er op de foto aan tafel zit.", "label": "Nummer van de verdachte", "ph": "00", "img": "img/k10.jpg", "h": "13d170d93d0aeaf1f676d43cd6773c32efcd645db608f3195cc5b62cb4ab0505", "e": "d04a3493bc4b23fa548aca5b4de194ec58b5768c03ec69ea169c0bddd087a909ca1c78d9ef0121d71fccca1158b78ea81388729303ed6deb42c91f", "min": 5, "x": "1c"}, {"nr": "11", "loc": "Kleedruimte", "title": "De vermomming", "task": "Aan het rek hangen drie kostuums. Eén ervan werd gedragen op de camerabeelden. Zoek het juiste kostuum en lees het label.", "hint": "Let op de kleur én het symbool op de revers.", "label": "Code op het label", "ph": "000", "img": "img/k11.jpg", "h": "744af139379f9883b8e4a7c55deae5017f2999830dfcab1f3cc259ae3f29a664", "e": "ddca0a88d67e253963906b0034294d50a1d94f97a4e43d6488b339f7f35e2d8ac38646dd8d2c621c61d72451307e021df0bd5cd8aff9736a88af7cb8f351278cc3c644d7", "min": 4, "x": "11"}], "final": {"h": "c2da870a17e0c9822754770e8a98fb9c59057dac933c66e081d411a5c105c987", "e": "563fd0b7520dd9cd38f1f7b5413d342dc65afb4b5f7744be7359856391e0930f483dc8f00448dbf138e4baf74a2e32368859ed03587d09be5156856391f8d745477880f70147dbe138a5a4a741233f21c159ed51433247e3"}, "bonus": {"d1": {"title": "Het versleutelde briefje", "text": "De ontvoerders bestelden iets bij de hotelbar: TMBHSPPN. Elke letter staat één plek verder in het alfabet dan bedoeld. Wat bestelden ze?", "label": "Het woord", "ph": "Typ het woord", "h": "74dd618dced56e6974218c7b260376bcc32fc3b0431cab8a6bf44db35bb65f80"}, "d2": {"title": "De rekening van de kerstman", "text": "Op de bon: 4× Chocomel à € 2,25, 3× kerstkrans à € 1,50 en 4× slagroom à € 0,75. Wat is het totaal? Typ alleen cijfers, zoals 999 voor € 9,99.", "label": "Totaal in cijfers", "ph": "Bijv. 999", "h": "78d40d5c42c5ad4e12e0579b7ae761f7aae550af5335288b5380fb2dc7264c88"}, "quiz": [{"q": "Wat is het herkenningsteken van de ontvoerders?", "o": ["Een sneeuwvlok", "Een kerstbal", "Een ster"]}, {"q": "Welke kleur had de envelop?", "o": ["Blauw", "Rood", "Groen"]}, {"q": "Onder welke schuilnaam checkte de verdachte in?", "o": ["Alex Snow", "Noor Winter", "Sam Frost"]}, {"q": "Wie zat aan het kerstdiner direct links van Alex?", "o": ["Sam", "Noor", "Robin"]}, {"q": "Wat waren de donkere pakken eigenlijk?", "o": ["Pakken van het hotelpersoneel", "Uniformen van de beveiliging", "Kostuums voor een opname"]}]}};
 const S = DATA.stations;
 const KEY = 'santa2412-v1';
 const app = document.getElementById('app');
@@ -203,7 +209,7 @@ async function decrypt(key, ans, hex) { const k = hex2b(await sha(`${DATA.salt}|
 async function encrypt(key, ans, obj) { const k = hex2b(await sha(`${DATA.salt}|K|${key}|${norm(ans)}`)); const r = te.encode(JSON.stringify(obj)); return [...r.map((b, i) => b ^ k[i % 32])].map(x => x.toString(16).padStart(2, '0')).join(''); }
 
 /* ---------- opslag ---------- */
-const fresh = () => ({ team: null, start: null, solved: {}, hints: {}, wrong: {}, bonus: { step: 0, stopped: false, quiz: null }, done: null, pending: null, fouten: 0 });
+const fresh = () => ({ team: null, start: null, solved: {}, hints: {}, wrong: {}, open: {}, closed: {}, bonus: { step: 0, stopped: false, quiz: null }, done: null, pending: null, fouten: 0 });
 let st = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) st = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} clearTimeout(save.t); save.t = setTimeout(() => { try { sync(); } catch (e) {} }, 400); };
@@ -211,6 +217,11 @@ let unlocked = false; // beheer-pin, alleen deze sessie
 let ui = {};          // tijdelijke schermstatus
 
 /* ---------- foutpogingen: na 3 fouten 30 seconden wachten ---------- */
+const roomMin = nr => (CONFIG.kamerMinuten && +CONFIG.kamerMinuten[nr]) || S.find(s => s.nr === nr).min || 5;
+const roomLeft = nr => { const o = (st.open || {})[nr]; return o ? o + roomMin(nr) * 60000 - Date.now() : null; };
+const letterOf = nr => { const s = S.find(x => x.nr === nr); return String.fromCharCode(parseInt(s.x, 16) ^ (parseInt(nr, 10) * 7 + 13)); };
+function closeRoom(nr, why) { st.open = st.open || {}; st.closed = st.closed || {}; if (st.solved[nr] || st.closed[nr]) return; st.closed[nr] = { at: Date.now(), why }; delete st.open[nr]; save(); }
+const doneRooms = () => S.filter(s => st.solved[s.nr] || (st.closed || {})[s.nr]).length;
 function blockedFor(key) { const w = st.wrong[key]; if (!w || !w.until) return 0; return Math.max(0, Math.ceil((w.until - Date.now()) / 1000)); }
 function noteWrong(key) { if (!/^B/.test(key)) st.fouten = (st.fouten || 0) + 1; const w = st.wrong[key] || { n: 0 }; w.n++; if (w.n % 3 === 0) w.until = Date.now() + 30000; st.wrong[key] = w; save(); }
 
@@ -249,7 +260,7 @@ async function loadConfig() {
 }
 function summary() {
   const detail = {}; for (const [k, v] of Object.entries(st.solved)) detail[k] = { l: v.l, p: v.p, at: v.at };
-  return { start: st.start, solved: Object.keys(st.solved), hints: Object.keys(st.hints), fouten: st.fouten || 0, quiz: quizGoed(), doneAt: st.done ? st.done.at : null, bonusStep: st.bonus.step, detail };
+  return { start: st.start, solved: Object.keys(st.solved), hints: Object.keys(st.hints), closed: Object.keys(st.closed || {}), fouten: st.fouten || 0, quiz: quizGoed(), doneAt: st.done ? st.done.at : null, bonusStep: st.bonus.step, detail };
 }
 let syncing = false, lastSnap = '';
 async function sync() {
@@ -302,6 +313,8 @@ function remaining() { if (!st.start) return null; return st.start + CONFIG.duur
 function fmt(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; }
 function tick() {
   checkStart(); kqTick();
+  if (st.start && !st.done) for (const nr of Object.keys(st.open || {})) if (roomLeft(nr) <= 0) { closeRoom(nr, 'tijd'); toast(`Tijd om in kamer ${nr}`, false); if (route() === 'station-' + nr || route() === 'home') render(); }
+  const rt = document.getElementById('roomtime'); if (rt) { const nr = rt.dataset.nr; const ms = roomLeft(nr); if (ms !== null) { rt.textContent = fmt(ms); rt.classList.toggle('late', ms < 60000); const bar = document.getElementById('roombar'); if (bar) bar.style.width = Math.max(0, ms / (roomMin(nr) * 600)) + '%'; } }
   const cd = document.getElementById('cd');
   if (cd && live.startAt) { const left = Math.ceil((live.startAt - srvNow()) / 1000); if (left > 0) { const t = left >= 60 ? `${Math.floor(left / 60)}:${pad(left % 60)}` : String(left); if (cd.textContent !== t) { cd.textContent = t; cd.classList.remove('pulse'); void cd.offsetWidth; cd.classList.add('pulse'); if (left <= 3) beep(880, 180); } } }
   const c = document.getElementById('clock'); const r = remaining();
@@ -475,9 +488,10 @@ function uitlegHtml() {
   const stp = [
     ['⏱', `Jullie hebben <b>${CONFIG.duurMinuten} minuten</b>. De klok start voor alle teams tegelijk, bij het startsein.`],
     ['🔎', 'Ga naar een kamer, scan de QR-code bij de deur en los de opdracht op. Een goede code levert een letter op: <b>+' + P.kamer + '</b>.'],
-    ['✋', `Fout antwoord: <b>${P.fout}</b>. Na drie fouten moeten jullie 30 seconden wachten.`],
+    ['⏱', `Per kamer hebben jullie <b>een paar minuten en één kans</b>. Tik op Start als jullie in de kamer staan. Fout (<b>${P.fout}</b>) of te laat? Dan gaat de kamer dicht en gaan jullie door naar een andere kamer.`],
     ['💡', `Vast? Koop een hint (<b>${P.hint}</b>) of stel een vraag aan de spelleiders (<b>${CONFIG.punten.vraag || -15}</b> als we antwoorden).`],
     ['🎁', `Elf letters? Kraak de kluis (<b>+${P.kluis}</b>) en vind de kerstman. Elke minuut die over is: <b>+${P.perMinuutOver}</b>.`],
+    ['🏆', 'Het team met de meeste punten wint: <b>een bioscoopbon voor iedereen in het team</b>, voor een goede kerstfilm in de kerstvakantie (of iets anders).'],
     ['☕', `Bonus: Operatie Chocomel in lokaal ${esc(CONFIG.bonusLokaal)}. Je prijs haal je op in lokaal ${esc(CONFIG.barLokaal)}.`]];
   return `<div class="panel uitleg"><b class="big">Zo werkt het</b>${stp.map(([i, t], n) => `<div class="stap"><span class="ic" aria-hidden="true">${i}</span><span>${t}</span></div>`).join('')}<p class="mut small">Fictieve missie. Blijf in de speelruimtes, loop rustig en laat alles heel.</p></div>`;
 }
@@ -496,7 +510,7 @@ function viewWait() {
 
 /* ---------- overzicht ---------- */
 function tilesHtml() {
-  return `<div class="tiles">${S.map(s => { const v = st.solved[s.nr]; return `<div class="tile${v ? ' on' : ''}"><b>${v ? `<span>${esc(v.l)}</span>` : ''}</b><small>${s.nr}</small></div>`; }).join('')}</div>`;
+  return `<div class="tiles">${S.map(s => { const v = st.solved[s.nr]; const c = (st.closed || {})[s.nr]; const bought = st.hints['L' + s.nr]; return `<div class="tile${v ? ' on' : c ? (bought ? ' on bought' : ' miss') : ''}"><b>${v ? `<span>${esc(v.l)}</span>` : c && bought ? `<span>${esc(letterOf(s.nr))}</span>` : ''}</b><small>${s.nr}</small></div>`; }).join('')}</div>`;
 }
 function viewHome() {
   const n = solvedCount(); const b = st.bonus;
@@ -509,11 +523,11 @@ function viewHome() {
   ${st.done ? '' : `<div class="panel" style="flex-direction:row;align-items:center;gap:14px">
     <div style="flex:1"><span class="mut small">Tijd over</span><div id="bigclock" class="se" style="font-size:34px;color:var(--gold);line-height:1.1">--:--</div></div>
     <div style="text-align:right"><span class="mut small">Punten</span><div class="big">${score()}</div><span class="small mut">tijdbonus nu <b id="tbonus" style="color:var(--gold)">+${tijdbonus()}</b></span></div></div>
-  <p class="mut small">Elke kamer +${P.kamer}. Fout antwoord ${P.fout}. Hint ${P.hint}. Hoe sneller jullie de kluis kraken, hoe groter de tijdbonus.</p>`}
+  <p class="mut small">Per kamer hebben jullie een paar minuten en <b>één kans</b>. Goed is +${P.kamer}. Fout (${P.fout}) of te laat: de kamer gaat dicht en jullie gaan naar een andere kamer. Hint ${P.hint}. Hoe sneller jullie de kluis kraken, hoe groter de tijdbonus.</p>`}
   <div class="panel">
     <div class="row"><b style="flex:1">${n} van 11 bewijsstukken</b><a class="small" href="#kluis">Naar de kluis</a></div>
     ${tilesHtml()}
-    ${n === 11 && !st.done ? `<a class="btn gold" href="#kluis">Alle letters gevonden! Kraak de kluis</a>` : ''}
+    ${doneRooms() === 11 && !st.done ? `<a class="btn gold" href="#kluis">${n === 11 ? 'Alle letters gevonden!' : 'Alle kamers gehad!'} Kraak de kluis</a>` : ''}
     ${st.done ? `<a class="btn gold" href="#gevonden">Jullie hebben de kerstman gevonden</a>` : ''}
   </div>
   <p class="mut small">Scan de QR-code bij de deur van een kamer, of kies hieronder de kamer waar jullie nu zijn.</p>
@@ -521,7 +535,7 @@ function viewHome() {
     <a class="card" href="#station-${s.nr}">
       <img src="${s.img}" alt="" loading="lazy">
       <span class="t"><b>${s.nr} · ${esc(s.title)}</b><span>${esc(loc(s.nr))}</span></span>
-      <span class="badge${st.solved[s.nr] ? ' ok' : ''}">${st.solved[s.nr] ? 'Opgelost' : 'Open'}</span>
+      <span class="badge${st.solved[s.nr] ? ' ok' : (st.closed || {})[s.nr] ? ' miss' : ''}">${st.solved[s.nr] ? 'Opgelost' : (st.closed || {})[s.nr] ? 'Gesloten' : (st.open || {})[s.nr] ? 'Bezig' : roomMin(s.nr) + ' min'}</span>
     </a>`).join('')}
     <a class="card" href="#vragen"><span class="t" style="padding:6px"><b>Vraag aan de spelleiders</b><span>Vastgelopen? Stel een vraag. Een antwoord kost ${CONFIG.punten.vraag} punten.</span></span><span class="badge${unread() ? ' ok' : ''}">${unread() ? unread() + ' nieuw' : 'Vraag'}</span></a>
     <a class="card" href="#chocomel">
@@ -542,6 +556,7 @@ function bindTakeover() {
       st.token = d.token; st.team = { name: d.name, nr: d.nr }; if (d.state && d.state.start) st.start = d.state.start;
       for (const [k, v] of Object.entries((d.state && d.state.detail) || {})) st.solved[k] = v;
       for (const k of (d.state && d.state.hints) || []) st.hints[k] = true;
+      st.closed = st.closed || {}; for (const k of (d.state && d.state.closed) || []) if (!st.solved[k]) st.closed[k] = { at: Date.now(), why: 'tijd' };
       st.fouten = Math.max(st.fouten || 0, (d.state && d.state.fouten) || 0);
       live.conflict = ''; save(); toast('Welkom terug!', true); sync(); render();
     } catch (er) { document.getElementById('tfb').innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
@@ -577,16 +592,24 @@ function viewVragen() {
 /* ---------- station ---------- */
 function viewStation(nr) {
   const s = S.find(x => x.nr === nr); if (!s) return viewHome();
-  const v = st.solved[nr]; const blk = blockedFor(nr);
+  st.open = st.open || {}; st.closed = st.closed || {};
+  const v = st.solved[nr]; const cl = st.closed[nr]; const opened = !!st.open[nr]; const blk = 0;
   const audio = nr === '08' && CONFIG.audio08 ? `<audio controls src="${esc(CONFIG.audio08)}" style="width:100%"></audio>` : '';
   app.innerHTML = `
   <a href="#home" class="small">‹ Overzicht</a>
   <div class="hero"><img src="${s.img}" alt=""><span class="num">${s.nr}</span>${v ? '<span class="ok">Opgelost</span>' : ''}<div class="cap"><span class="kick">Kamer ${s.nr} · ${esc(loc(nr))}</span><h2>${esc(s.title)}</h2></div></div>
-  <p>${esc(s.task)}</p>${audio}
   ${v ? `
     <div class="paper reveal pop"><b>${esc(v.l)}</b><span><strong>Bewijsstuk ${s.nr} gevonden.</strong><br>${esc(v.p)}</span></div>
     <a class="btn" href="#home">Naar de volgende kamer</a>
+  ` : cl ? `
+    <div class="panel closedroom"><b class="big">Kamer gesloten</b><p>${cl.why === 'tijd' ? 'De tijd is om.' : 'Dat antwoord was fout.'} Deze kamer is dicht voor jullie team. Ga snel door naar een andere kamer!</p><p class="mut small">De letter van deze kamer mist nu. In de kluis kunnen jullie hem later kopen voor ${P.hint} punten.</p></div>
+    <a class="btn" href="#home">Naar een andere kamer</a>
+  ` : !opened ? `
+    <div class="panel startroom"><div class="row"><span class="roommin">${roomMin(nr)}</span><div style="flex:1"><b class="big">minuten voor deze kamer</b><p class="small" style="margin:4px 0 0">Tik pas op start als jullie in de kamer staan. Jullie hebben één kans: fout of te laat betekent dat de kamer dichtgaat en jullie naar een andere kamer gaan.</p></div></div>
+    <button class="btn gold" id="startRoom" type="button">Start kamer ${s.nr}</button></div>
   ` : `
+    <p>${esc(s.task)}</p>${audio}
+    <div class="panel roomtimer"><div class="row"><span class="small mut" style="flex:1">Tijd in deze kamer · één kans</span><b id="roomtime" class="se" data-nr="${nr}">${fmt(roomLeft(nr))}</b></div><div class="qbar"><i id="roombar" style="width:${Math.max(0, roomLeft(nr) / (roomMin(nr) * 600))}%"></i></div></div>
     <form class="panel" id="codeForm">
       <label for="code">${esc(s.label)}</label>
       <input id="code" class="code" inputmode="${/^\d+$/.test(s.ph) ? 'numeric' : 'text'}" autocomplete="off" placeholder="${esc(s.ph)}" maxlength="12" ${blk ? 'disabled' : ''}>
@@ -596,7 +619,8 @@ function viewStation(nr) {
       <div class="msg bad ${blk ? '' : 'hide'}" data-block="${nr}">${blk ? `Te veel foute pogingen. Wacht nog ${blk} seconden en overleg met je team.` : ''}</div>
     </form>
     ${live.ok === false ? '' : `<a class="small" href="#vragen">Vastgelopen? Stel een vraag aan de spelleiders (${P.vraag} punten als we antwoorden)</a>`}`}`;
-  if (v) return;
+  if (v || cl) return;
+  if (!opened) { document.getElementById('startRoom').onclick = () => { st.open[nr] = Date.now(); save(); sync(); render(); }; return; }
   const hb = document.getElementById('hintBtn');
   hb.onclick = () => {
     if (st.hints[nr]) { document.getElementById('hint').classList.remove('hide'); return; }
@@ -608,18 +632,18 @@ function viewStation(nr) {
     const inp = document.getElementById('code'); const val = inp.value; if (!norm(val)) return;
     if (await hashOf(nr, val) === s.h) {
       const d = await decrypt(nr, val, s.e);
-      st.solved[nr] = { l: d.l, p: d.p, at: Date.now() }; st.wrong[nr] = { n: 0 }; save(); toast(`+${P.kamer} punten`, true); render();
+      if (roomLeft(nr) <= 0) { closeRoom(nr, 'tijd'); return render(); }
+      st.solved[nr] = { l: d.l, p: d.p, at: Date.now() }; delete st.open[nr]; st.wrong[nr] = { n: 0 }; save(); toast(`+${P.kamer} punten`, true); render();
     } else {
-      noteWrong(nr); inp.classList.add('bad'); toast(`${P.fout} punten`, false); tick();
-      document.getElementById('fb').innerHTML = `<div class="msg bad">Dat klopt niet: ${P.fout} punten. Overleg nog eens met je team.</div>`;
-      if (blockedFor(nr)) render();
+      if (!ui.sure) { ui.sure = true; document.getElementById('fb').innerHTML = `<div class="msg">Weten jullie het zeker? Jullie hebben maar één kans. Tik nog een keer op Controleer code.</div>`; return; }
+      noteWrong(nr); closeRoom(nr, 'fout'); toast(`${P.fout} punten · kamer dicht`, false); render();
     }
   });
 }
 
 /* ---------- kluis ---------- */
 function viewKluis() {
-  const n = solvedCount(); const blk = blockedFor('FINAL');
+  const n = solvedCount(); const all = doneRooms() === 11; const blk = blockedFor('FINAL'); const missing = S.filter(s => (st.closed || {})[s.nr] && !st.hints['L' + s.nr]);
   app.innerHTML = `
   <a href="#home" class="small">‹ Overzicht</a>
   <div><span class="kick">${esc(st.team.name)}</span><h2>Bewijskluis</h2></div>
@@ -628,17 +652,19 @@ function viewKluis() {
     <div class="qbar"><i style="width:${n / 11 * 100}%"></i></div>
     ${tilesHtml()}
     <p class="mut small">Elke letter hoort bij het nummer van zijn kamer. Alle elf samen vormen de plek waar de kerstman zit.</p>
+    ${missing.length && !st.done ? `<p class="small">Letters gemist? Raad het woord, of koop een letter voor ${P.hint} punten:</p><div class="row" style="flex-wrap:wrap">${missing.map(s => `<button class="btn ghost" data-buy="${s.nr}" type="button" style="width:auto;flex:0 0 auto">Letter ${s.nr}</button>`).join('')}</div>` : ''}
   </div>
   ${scoreTable()}
   ${n ? `<div class="list">${S.filter(s => st.solved[s.nr]).map(s => `<div class="card" style="min-height:0;padding:10px 12px"><span class="se" style="color:var(--gold)">${s.nr}</span><span class="t"><span style="color:var(--ink);font-size:15px">${esc(st.solved[s.nr].p)}</span></span></div>`).join('')}</div>` : ''}
   ${st.done ? `<a class="btn gold" href="#gevonden">Jullie hebben de kerstman gevonden</a>` : `
   <form class="panel" id="finalForm">
     <label for="fin">Waar is de kerstman?</label>
-    <input id="fin" class="code" autocomplete="off" ${n < 11 || blk ? 'disabled' : ''} placeholder="${n < 11 ? 'Ontgrendelt na 11 bewijsstukken' : 'Typ de plek'}" maxlength="20" style="${n < 11 ? 'font-size:16px;letter-spacing:0;font-family:Inter' : ''}">
-    <button class="btn" type="submit" ${n < 11 || blk ? 'disabled' : ''}>Bevrijd de kerstman</button>
+    <input id="fin" class="code" autocomplete="off" ${!all || blk ? 'disabled' : ''} placeholder="${!all ? 'Ontgrendelt als alle 11 kamers gedaan zijn' : 'Typ de plek'}" maxlength="20" style="${!all ? 'font-size:16px;letter-spacing:0;font-family:Inter' : ''}">
+    <button class="btn" type="submit" ${!all || blk ? 'disabled' : ''}>Bevrijd de kerstman</button>
     <div id="fb" aria-live="polite"></div>
     <div class="msg bad ${blk ? '' : 'hide'}" data-block="FINAL">${blk ? `Te veel foute pogingen. Wacht nog ${blk} seconden.` : ''}</div>
   </form>`}`;
+  document.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { const nr = b.dataset.buy; if (ui.buy !== nr) { ui.buy = nr; b.textContent = `Zeker? ${P.hint}`; return; } st.hints['L' + nr] = true; ui.buy = null; save(); toast(`${P.hint} punten`, false); render(); });
   const f = document.getElementById('finalForm'); if (!f) return;
   f.addEventListener('submit', async e => {
     e.preventDefault(); const val = document.getElementById('fin').value; if (!norm(val)) return;
@@ -759,6 +785,7 @@ function viewBeheer() {
   <div class="panel"><b>Dit apparaat</b>
     <p>${st.team ? `${esc(st.team.name)} · team ${pad(st.team.nr)} · ${solvedCount()}/11 opgelost · bonus ${st.bonus.step}/3${st.done ? ' · kerstman gevonden' : ''}` : 'Nog geen team gestart.'}</p>
     ${waiting() ? '<button class="btn gold" id="forceStart">Dit team nu laten starten (zonder startsein)</button>' : ''}
+    ${Object.keys(st.closed || {}).length ? `<div class="small mut">Kamer per ongeluk dicht (bijv. verkeerd getikt)? Heropen hem voor dit team:</div><div class="row" style="flex-wrap:wrap">${Object.keys(st.closed).sort().map(nr => `<button class="btn ghost" data-reopen="${nr}" type="button" style="width:auto;flex:0 0 auto">Heropen ${nr}</button>`).join('')}</div>` : ''}
     <button class="btn ghost" id="reset">${ui.confirmReset ? 'Zeker weten? Alle voortgang op deze telefoon gaat weg. Tik nog een keer.' : 'Telefoon resetten voor een nieuw team'}</button></div>
   <div class="panel"><b>Toegang</b>
     <p class="small">${Date.now() >= new Date(CONFIG.openVanaf).getTime() ? 'De app is open voor iedereen.' : `De app is dicht tot ${esc(CONFIG.openVanaf.replace('T', ' '))}.`} Op deze telefoon: <strong>${testOpen() ? 'open om te testen' : 'volgt de openingstijd'}</strong>.</p>
@@ -778,6 +805,7 @@ function viewBeheer() {
     <label for="gp">Tekst bewijsstuk</label><input id="gp" autocomplete="off">
     <button class="btn ghost" type="submit">Maak regel</button><textarea id="gout" readonly style="width:100%;min-height:90px;border-radius:12px;background:#0f141b;color:#fff;border:1px solid var(--line);padding:10px;font:13px monospace" aria-label="Uitkomst"></textarea></form>`;
   document.getElementById('testBtn').onclick = () => { try { if (testOpen()) localStorage.removeItem(KEY + '-test'); else localStorage.setItem(KEY + '-test', '1'); } catch (e) {} render(); };
+  document.querySelectorAll('[data-reopen]').forEach(x => x.onclick = () => { delete st.closed[x.dataset.reopen]; save(); toast('Kamer ' + x.dataset.reopen + ' weer open', true); render(); });
   const fs = document.getElementById('forceStart'); if (fs) fs.onclick = () => { st.start = Date.now(); save(); sync(); location.hash = st.pending || 'home'; st.pending = null; save(); };
   document.getElementById('reset').onclick = () => { if (ui.confirmReset) { st = fresh(); save(); ui = {}; location.hash = 'beheer'; render(); } else { ui.confirmReset = true; render(); } };
   document.getElementById('scoreForm').addEventListener('submit', async e => { e.preventDefault(); const ok = (await scoreCode(+document.getElementById('sn').value, +document.getElementById('ss').value)) === document.getElementById('sc').value.trim().toUpperCase(); document.getElementById('sfb').innerHTML = ok ? '<div class="msg win">Klopt: deze score is echt.</div>' : '<div class="msg bad">Klopt niet: score of code is aangepast of verkeerd overgetypt.</div>'; });
