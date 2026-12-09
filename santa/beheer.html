@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoofdbureau · Santa is gejat!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: controlekamer van de spelleiders, kort en zakelijk
+   IDEA: het hoofdbureau van de recherche op kerstavond
+   PICTURE: live stand als scorebord met lampjes, vragen-inbox als telexstroken
+   COLOUR and TYPE: nachtblauw, kerstrood, dennengroen, goud; Anton, Special Elite, Inter
+   LAYOUT: tabbladen bovenaan, brede tabel voor de stand, kaarten voor vragen */
+:root{--bg:#0a0f16;--panel:#131b25;--panel2:#18222e;--line:#2a3646;--ink:#eef1f5;--mut:#a3adba;--red:#d72638;--deep:#7d1020;--green:#1f6b44;--gold:#f2c14e;--paper:#f6eedc;--dark:#14110f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(circle at 15% 0%,#1b2a3f 0,transparent 45%),radial-gradient(circle at 90% 10%,#2a1420 0,transparent 40%),radial-gradient(#ffffff12 1px,transparent 1.3px);background-size:auto,auto,26px 26px}
+h1,h2,.disp{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;letter-spacing:.01em;line-height:1.05}
+.se{font-family:'Special Elite',monospace}
+.lights{height:18px;background:radial-gradient(circle at 10px 8px,#ffd76a 0 4px,transparent 5px) 0 0/80px 18px,radial-gradient(circle at 30px 11px,#ff4d5e 0 4px,transparent 5px) 0 0/80px 18px,radial-gradient(circle at 50px 8px,#7fd1ff 0 4px,transparent 5px) 0 0/80px 18px,radial-gradient(circle at 70px 11px,#7dff9e 0 4px,transparent 5px) 0 0/80px 18px;filter:drop-shadow(0 0 4px #ffd76a88);animation:tw 2.4s ease-in-out infinite alternate}
+.lights::before{content:"";display:block;height:2px;background:#1f6b44;transform:translateY(8px)}
+@keyframes tw{from{opacity:.75}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lights{animation:none}}
+header{background:linear-gradient(180deg,#7d1020,#5c0c18);border-bottom:3px solid var(--gold)}
+header .in{max-width:1240px;margin:0 auto;padding:14px 20px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+header h1{font-size:30px;color:#fff;flex:1}
+header h1 small{display:block;font:13px 'Special Elite',monospace;color:#ffd9a8}
+.status{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#00000040;border:1px solid #ffffff30;border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.chip b{color:var(--gold)}
+nav{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;color:#ffd9a8;font:600 14px Inter;padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:#fff}
+nav .cnt{background:var(--gold);color:var(--dark);border-radius:999px;padding:1px 7px;margin-left:6px;font-size:12px}
+main{max-width:1240px;margin:0 auto;padding:22px 20px 60px;display:flex;flex-direction:column;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;position:relative}
+.panel.ribbon::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;border-radius:16px 0 0 16px;background:repeating-linear-gradient(180deg,var(--red) 0 14px,#fff 14px 20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 15px Inter;cursor:pointer}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-weight:600}
+.btn.gold{background:var(--gold);color:var(--dark)}
+.btn.green{background:var(--green)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{background:#0d131b;border:1.5px solid var(--line);border-radius:10px;color:#fff;font:15px Inter;padding:10px 12px;min-height:44px}
+textarea{width:100%;min-height:80px}
+label{font-weight:600;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
+.mut{color:var(--mut)}.small{font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mut);font-weight:600;text-transform:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.top1 td{background:#f2c14e14}
+.medal{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;font:400 16px Anton;background:var(--panel2)}
+.m1{background:var(--gold);color:var(--dark)}.m2{background:#cfd6de;color:var(--dark)}.m3{background:#c98a4b;color:var(--dark)}
+.bar{height:8px;background:#0d131b;border-radius:4px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#3fbf7f)}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:#222c38;color:var(--mut);white-space:nowrap}
+.pill.ok{background:var(--gold);color:var(--dark)}.pill.red{background:var(--red);color:#fff}.pill.green{background:var(--green);color:#fff}
+.q{background:var(--paper);color:var(--dark);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;position:relative}
+.q.done{background:var(--panel2);color:var(--ink)}
+.q .meta{font:13px 'Special Elite',monospace;color:#7d1020}
+.q.done .meta{color:var(--mut)}
+.q textarea{background:#fff;color:var(--dark);border-color:#d8c9a8}
+.msg{border-radius:10px;padding:10px 12px}
+.msg.bad{background:#3a1418;border:1px solid var(--red);color:#ffd6da}.msg.win{background:var(--gold);color:var(--dark)}
+.hide{display:none!important}
+.login{max-width:420px;margin:12vh auto;text-align:center}
+.login .panel{align-items:stretch}
+.tree{font-size:64px;line-height:1}
+.startp{border-color:var(--gold);background:linear-gradient(135deg,#1d2a1f,#131b25 60%)}
+.startp.live{background:linear-gradient(135deg,#5c0c18,#131b25 70%)}
+.cdbig{font:400 72px/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 4px 0 var(--red)}
+.boardcd{font:400 clamp(160px,32vw,420px)/1 Anton,Impact,sans-serif;text-align:center;color:#fff;text-shadow:0 10px 0 var(--red),0 0 80px #f2c14e66;margin:2vh 0}
+.boardcd.pulse{animation:cdp .9s ease-out}.boardcd.go{color:var(--gold)}
+@keyframes cdp{0%{transform:scale(1.2);color:var(--gold)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.boardcd.pulse{animation:none}}
+/* scorebord voor de hal */
+.board{position:fixed;inset:0;z-index:50;background:var(--bg);padding:24px 4vw;overflow:auto;background-image:radial-gradient(circle at 50% -10%,#2a1420 0,transparent 55%),radial-gradient(#ffffff16 1.2px,transparent 1.5px);background-size:auto,30px 30px}
+.board h2{font-size:clamp(40px,6vw,84px);text-align:center;color:#fff;text-shadow:0 5px 0 var(--red)}
+.board .sub{text-align:center;font:clamp(16px,2vw,24px) 'Special Elite';color:var(--gold);margin:6px 0 20px}
+.brow{display:grid;grid-template-columns:70px 1fr 140px 160px;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin-bottom:10px;font-size:clamp(18px,2.2vw,30px)}
+.brow .n{font:400 clamp(26px,3vw,42px) Anton;text-align:center}
+.brow .s{font:400 clamp(26px,3vw,42px) Anton;text-align:right;color:var(--gold)}
+.brow.r1{border:2px solid var(--gold);box-shadow:0 0 30px #f2c14e40}
+.close{position:fixed;top:14px;right:14px;z-index:51}
+@media(max-width:600px){.brow{grid-template-columns:44px 1fr 90px}.brow .k{display:none}}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <div class="tree" aria-hidden="true">🎄</div>
+  <h1 style="font-size:44px;margin:8px 0 4px">Hoofdbureau</h1>
+  <p class="se mut">Santa is gejat! · alleen voor spelleiders</p>
+  <form class="panel" id="loginForm"><label for="pin">Pincode</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" autofocus><button class="btn" type="submit">Open het hoofdbureau</button><div id="lfb" aria-live="polite"></div></form>
+</div>
+<div id="appwrap" class="hide">
+<div class="lights" aria-hidden="true"></div>
+<header>
+  <div class="in"><h1>Hoofdbureau<small>Santa is gejat! · 17 december · Zuster Hennekeplein</small></h1>
+  <div class="status" id="status"></div></div>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+<main id="main"></main>
+</div>
+<div id="board" class="board hide" aria-live="polite"></div>
+<script>
+{
+const API = new URL('api/', location.href.split('#')[0]).href;
+const SALT = 'santa2412';
+const ROOMS = { '01': 'De gecodeerde kerstboom', '02': 'Het geheime dossier', '03': 'Het verhoor', '04': 'De onbekende gast', '05': 'Het laatste kerstdiner', '06': 'De achtergelaten koffer', '07': 'Onzichtbaar bewijs', '08': 'Het geheime gesprek', '09': 'Het vernietigde bewijs', '10': 'Het onderzoeksteam', '11': 'De vermomming', bonus: 'Operatie Chocomel' };
+const TIER = ['', 'C', 'CK', 'CKS'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const te = new TextEncoder();
+async function sha(s) { const b = await crypto.subtle.digest('SHA-256', te.encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function barCode(nr, step) { const t = TIER[step]; const c = (await sha(`${SALT}|BAR|${pad(nr)}|${t}`)).slice(0, 3).toUpperCase(); return `CHOCO-${pad(nr)}-${t}-${c}`; }
+let pin = ''; try { pin = sessionStorage.getItem('santa-pin') || ''; } catch (e) {}
+let data = null, tab = 'stand', lastOpenIds = '', ui = {}, offset = 0;
+const srvNow = () => Date.now() + offset;
+const cdTxt = ms => { const l = Math.ceil(ms / 1000); return l >= 60 ? `${Math.floor(l / 60)}:${pad(l % 60)}` : String(l); };
+const time = t => t ? new Date(t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }) : '–';
+const ago = t => { if (!t) return '–'; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'nu' : m < 60 ? `${m} min geleden` : time(t); };
+const dur = (a, b) => { if (!a || !b) return '–'; const s = Math.round((b - a) / 1000); return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; };
+
+async function api(path, body) {
+  const headers = { 'content-type': 'application/json', 'x-pin': pin };
+  const r = await fetch(API + path, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(d.error || 'Er ging iets mis.'); e.status = r.status; throw e; }
+  return d;
+}
+
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); pin = document.getElementById('pin').value.trim();
+  try { await api('admin/login', {}); try { sessionStorage.setItem('santa-pin', pin); } catch (er) {} start(); }
+  catch (er) { document.getElementById('lfb').innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
+});
+
+function beep() { try { const c = new (window.AudioContext || window.webkitAudioContext)(); const o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.value = .08; o.start(); setTimeout(() => { o.frequency.value = 1320; }, 140); setTimeout(() => { o.stop(); c.close(); }, 300); } catch (e) {} }
+
+async function load() {
+  try { data = await api('admin/overview'); offset = data.serverTime - Date.now(); }
+  catch (e) { if (e.status === 401) { pin = ''; try { sessionStorage.removeItem('santa-pin'); } catch (er) {} location.reload(); } return; }
+  const openIds = data.questions.filter(q => q.status === 'open').map(q => q.id).join(',');
+  if (lastOpenIds && openIds && openIds !== lastOpenIds && openIds.split(',').some(id => !lastOpenIds.split(',').includes(id))) beep();
+  lastOpenIds = openIds;
+  const openN = data.questions.filter(q => q.status === 'open').length;
+  document.title = (openN ? `(${openN}) ` : '') + 'Hoofdbureau · Santa is gejat!';
+  paintStatus(); paintTabs();
+  const a = document.activeElement; if (!(a && a.matches('input,textarea,select')) || tab === 'stand') paint();
+  if (!document.getElementById('board').classList.contains('hide')) paintBoard();
+}
+
+function paintStatus() {
+  const b = data.board; const done = b.filter(t => t.doneAt).length;
+  document.getElementById('status').innerHTML = `
+    <span class="chip">Spel: <b>${data.open ? 'open' : 'dicht'}</b></span>
+    <span class="chip">Start: <b>${!data.config.startAt ? 'nog niet' : data.config.startAt > srvNow() ? 'aftellen…' : time(data.config.startAt - offset)}</b></span>
+    <span class="chip">Teams: <b>${b.length}</b></span>
+    <span class="chip">Kerstman gevonden: <b>${done}</b></span>
+    <span class="chip">Open vragen: <b>${data.questions.filter(q => q.status === 'open').length}</b></span>`;
+}
+const TABS = [['stand', 'Live stand'], ['vragen', 'Vragen'], ['teams', 'Teams'], ['bar', 'Chocomelbar'], ['spel', 'Instellingen']];
+function paintTabs() {
+  const openN = data.questions.filter(q => q.status === 'open').length;
+  document.getElementById('tabs').innerHTML = TABS.map(([k, n]) => `<button role="tab" aria-selected="${tab === k}" data-t="${k}">${n}${k === 'vragen' && openN ? `<span class="cnt">${openN}</span>` : ''}</button>`).join('') + `<button data-board="1">Scorebord voor de hal ↗</button>`;
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; ui = {}; paintTabs(); paint(); });
+  document.querySelector('[data-board]').onclick = () => window.open('scorebord.html', '_blank');
+}
+
+function paint() {
+  const m = document.getElementById('main');
+  ({ stand: x => { paintStand(x); bindStart(); }, vragen: paintVragen, teams: paintTeams, bar: paintBar, spel: paintSpel })[tab](m);
+}
+
+function paintStand(m) {
+  const b = data.board;
+  m.innerHTML = startPanel() + `<div class="panel ribbon"><div class="row"><h2 style="font-size:28px;flex:1">Live stand</h2><span class="mut small">ververst elke 5 seconden · ${time(Date.now())}</span></div>
+  ${b.length ? `<div class="scroll"><table><thead><tr><th>#</th><th>Team</th><th>Kamers</th><th class="num">Fouten</th><th class="num">Hints</th><th class="num">Quiz</th><th class="num">Vragen</th><th class="num">Tijdbonus</th><th>Kerstman</th><th class="num">Punten</th><th>Laatst gezien</th></tr></thead><tbody>
+  ${b.map((t, i) => `<tr class="${i === 0 ? 'top1' : ''}"><td><span class="medal ${i < 3 ? 'm' + (i + 1) : ''}">${i + 1}</span></td><td><b>${esc(t.name)}</b><br><span class="mut small">team ${pad(t.nr)}${t.openQ ? ` · <span class="pill red">${t.openQ} vraag</span>` : ''}</span></td>
+  <td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${t.solved / 11 * 100}%"></i></div><span class="small">${t.solved}/11</span></div></td>
+  <td class="num">${t.fouten}</td><td class="num">${t.hints}</td><td class="num">${t.quiz ? '+' + t.quiz * (data.config.punten.quiz || 0) : '–'}</td><td class="num">${t.vragenBeantwoord}</td><td class="num">${t.bonus ? '+' + t.bonus : '–'}</td>
+  <td>${t.doneAt ? `<span class="pill ok">${dur(t.start, t.doneAt)}</span>` : '<span class="pill">bezig</span>'}</td><td class="num"><b style="font-size:20px;color:var(--gold)">${t.total}</b></td><td class="small mut">${ago(t.last_seen)}</td></tr>`).join('')}
+  </tbody></table></div>` : '<p class="mut">Nog geen teams gestart. Zodra een team op “Start de missie” tikt, verschijnt het hier.</p>'}</div>`;
+}
+
+function startPanel() {
+  const sa = data.config.startAt; const wachten = data.board.filter(t => !t.start).length;
+  if (sa && sa > srvNow()) return `<div class="panel startp live"><div class="row"><div style="flex:1"><span class="se" style="color:var(--gold)">Startsein · alle telefoons tellen af</span><div class="cdbig" id="admcd">${cdTxt(sa - srvNow())}</div></div><button class="btn ghost" id="stopCd">Aftellen stoppen</button></div></div>`;
+  if (sa) return `<div class="panel startp"><div class="row"><b style="flex:1;font-size:18px">🎄 Gestart om ${time(sa - offset)}</b><span class="small mut">Teams die zich nu nog aanmelden, krijgen dezelfde klok.</span></div></div>`;
+  return `<div class="panel startp"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:240px"><h2 style="font-size:26px">Startsein</h2><p class="small mut">Na de film en de uitleg: start het aftellen. Op alle telefoons en op het hal-scherm tellen de seconden groot af; bij nul start de klok van ${data.config.duurMinuten} minuten voor iedereen tegelijk.</p><p class="small"><b>${b0(data.board.length)}</b> aangemeld${wachten ? `, ${wachten} wachten op het startsein` : ''}.</p></div>
+  <div class="row">${[[10, '10 sec'], [30, '30 sec'], [60, '1 min'], [180, '3 min']].map(([sec, l]) => `<button class="btn ${sec === 10 ? '' : 'ghost'}" data-cd="${sec}">${sec === 10 ? 'Start aftellen · ' : ''}${l}</button>`).join('')}</div></div></div>`;
+}
+const b0 = n => n === 1 ? '1 team' : n + ' teams';
+function bindStart() {
+  document.querySelectorAll('[data-cd]').forEach(x => x.onclick = async () => { await api('admin/start', { seconds: +x.dataset.cd }); await load(); paint(); });
+  const sc = document.getElementById('stopCd'); if (sc) sc.onclick = async () => { await api('admin/start', { cancel: true }); await load(); paint(); };
+}
+setInterval(() => {
+  if (!data) return; const sa = data.config.startAt; const el = document.getElementById('admcd');
+  if (el) { if (sa - srvNow() <= 0) { el.id = ''; load(); } else el.textContent = cdTxt(sa - srvNow()); }
+  const bc = document.getElementById('boardcd');
+  if (bc) { const left = sa - srvNow(); if (left > 0) { const t = cdTxt(left); if (bc.textContent !== t) { bc.textContent = t; bc.classList.remove('pulse'); void bc.offsetWidth; bc.classList.add('pulse'); } } else { bc.textContent = 'GO!'; bc.classList.add('go'); bc.id = ''; setTimeout(() => { bc.classList.remove('go'); if (!document.getElementById('board').classList.contains('hide')) paintBoard(); }, 4000); } }
+}, 250);
+
+function paintVragen(m) {
+  const qs = data.questions; const P = data.config.punten;
+  m.innerHTML = `<div class="row"><h2 style="font-size:28px;flex:1">Vragen van teams</h2><span class="mut small">Nieuwe vraag = piepje (klik eerst ergens op de pagina om geluid toe te staan)</span></div>
+  ${qs.length ? '' : '<p class="mut">Nog geen vragen.</p>'}
+  <div class="grid">${qs.map(q => q.status === 'open' ? `
+    <form class="q" data-q="${q.id}"><span class="meta">TEAM ${pad(q.nr)} · ${esc(q.name)} · ${esc(ROOMS[q.room] ? (q.room === 'bonus' ? '' : 'kamer ' + q.room + ' · ') + ROOMS[q.room] : 'algemeen')} · ${time(q.created)}</span>
+      <b style="font-size:17px">${esc(q.text)}</b>
+      <label for="a${q.id}" class="small">Antwoord</label><textarea id="a${q.id}" placeholder="Typ je antwoord of tip">${esc(ui['a' + q.id] || '')}</textarea>
+      <div class="row"><button class="btn" data-act="charge" type="submit">Beantwoorden (${P.vraag})</button><button class="btn green" data-act="free" type="button">Gratis beantwoorden</button><button class="btn ghost" data-act="reject" type="button" style="color:var(--dark);background:#e9dcc0;border-color:#d8c9a8">Afwijzen</button></div>
+    </form>` : `
+    <div class="q done"><span class="meta">TEAM ${pad(q.nr)} · ${esc(q.name)} · ${time(q.created)} · ${q.status}${q.charged ? ` (${P.vraag})` : ' (gratis)'}</span><b>${esc(q.text)}</b><span class="mut">${esc(q.answer || '–')}</span></div>`).join('')}</div>`;
+  m.querySelectorAll('textarea').forEach(t => t.oninput = () => { ui[t.id] = t.value; });
+  m.querySelectorAll('form.q').forEach(f => {
+    const id = +f.dataset.q; const ans = () => f.querySelector('textarea').value.trim();
+    const go = async body => { try { await api('admin/answer', { id, answer: ans(), ...body }); delete ui['a' + id]; await load(); paint(); } catch (e) { alertBox(e.message); } };
+    f.addEventListener('submit', e => { e.preventDefault(); if (!ans()) return f.querySelector('textarea').focus(); go({ charge: true }); });
+    f.querySelector('[data-act=free]').onclick = () => { if (!ans()) return f.querySelector('textarea').focus(); go({ charge: false }); };
+    f.querySelector('[data-act=reject]').onclick = () => go({ reject: true, answer: ans() || 'Daar kunnen we niets over zeggen. Zoek nog even verder!' });
+  });
+}
+function alertBox(msg) { const d = document.createElement('div'); d.className = 'msg bad'; d.textContent = msg; document.getElementById('main').prepend(d); setTimeout(() => d.remove(), 4000); }
+
+function paintTeams(m) {
+  const b = [...data.board].sort((a, c) => a.nr - c.nr);
+  m.innerHTML = `<h2 style="font-size:28px">Teams</h2>
+  ${b.length ? '' : '<p class="mut">Nog geen teams.</p>'}
+  <div class="grid">${b.map(t => `<div class="panel ribbon">
+    <div class="row"><span class="medal m1">${pad(t.nr)}</span><b style="flex:1;font-size:17px">${esc(t.name)}</b><b style="color:var(--gold);font-size:22px">${t.total}</b></div>
+    <div class="small mut">${t.solved}/11 kamers · ${t.fouten} fout · ${t.hints} hints · ${t.vragenBeantwoord} vragen · ${t.doneAt ? 'kerstman gevonden in ' + dur(t.start, t.doneAt) : 'nog bezig'} · bonus ${t.bonusStep}/3 · ${ago(t.last_seen)}</div>
+    ${t.adj ? `<div class="small">Correcties: ${esc(t.adj_note)} (${t.adj > 0 ? '+' : ''}${t.adj})</div>` : ''}
+    <form class="row" data-adj="${t.id}"><input name="d" type="number" step="5" placeholder="+/−" aria-label="Punten" style="width:90px"><input name="n" placeholder="Reden, bijv. creatief" aria-label="Reden" style="flex:1"><button class="btn ghost" type="submit">Punten</button></form>
+    <div class="row"><button class="btn ghost" data-rel="${t.id}">Nieuw toestel</button><button class="btn ghost" data-del="${t.id}">${ui.del === t.id ? 'Zeker? Tik nog een keer' : 'Verwijderen'}</button></div>
+    ${ui.rel === t.id ? `<div class="msg win">Overdrachtcode voor team ${pad(t.nr)}: <b class="se" style="font-size:20px">${esc(ui.relCode)}</b><br><span class="small">Laat het team op de nieuwe telefoon starten met teamnummer ${pad(t.nr)} en deze code invullen.</span></div>` : ''}
+  </div>`).join('')}</div>`;
+  m.querySelectorAll('[data-adj]').forEach(f => f.addEventListener('submit', async e => { e.preventDefault(); const d = +f.d.value; if (!d) return; await api('admin/adjust', { id: f.dataset.adj, delta: d, note: f.n.value }); await load(); }));
+  m.querySelectorAll('[data-rel]').forEach(bn => bn.onclick = async () => { const r = await api('admin/team-release', { id: bn.dataset.rel }); ui.rel = bn.dataset.rel; ui.relCode = r.overdrachtcode; paint(); });
+  m.querySelectorAll('[data-del]').forEach(bn => bn.onclick = async () => { if (ui.del !== bn.dataset.del) { ui.del = bn.dataset.del; return paint(); } await api('admin/team-delete', { id: bn.dataset.del }); ui = {}; await load(); });
+}
+
+function paintBar(m) {
+  const red = data.redeemed;
+  m.innerHTML = `<div class="grid"><form class="panel ribbon" id="barForm"><h2 style="font-size:28px">Chocomelbar · lokaal ${esc(data.config.barLokaal)}</h2>
+    <label for="bc">Code van het team</label><input id="bc" class="se" placeholder="CHOCO-07-CK-1A2" style="font-size:20px;text-transform:uppercase" autocomplete="off">
+    <button class="btn" type="submit">Controleer code</button><div id="bfb" aria-live="polite"></div></form>
+  <div class="panel"><b>Uitgegeven: ${red.length}</b><div class="scroll"><table><thead><tr><th>Tijd</th><th>Team</th><th>Code</th><th>Wat</th></tr></thead><tbody>${red.map(r => `<tr><td>${time(r.at)}</td><td>${pad(r.team_nr)}</td><td class="se">${esc(r.code)}</td><td>${{ C: 'Chocomel', CK: 'Chocomel + kerstkrans', CKS: 'Chocomel + kerstkrans + slagroom' }[r.tier] || ''}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+  document.getElementById('barForm').addEventListener('submit', async e => {
+    e.preventDefault(); const fb = document.getElementById('bfb'); const raw = document.getElementById('bc').value.toUpperCase().replace(/\s/g, '');
+    const mm = raw.match(/^CHOCO-?(\d{1,2})-?(CKS|CK|C)-?([0-9A-F]{3})$/); const step = mm ? TIER.indexOf(mm[2]) : -1;
+    if (!mm || step < 1 || (await barCode(+mm[1], step)) !== `CHOCO-${pad(mm[1])}-${mm[2]}-${mm[3]}`) { fb.innerHTML = '<div class="msg bad">Deze code is niet geldig.</div>'; return; }
+    const code = `CHOCO-${pad(mm[1])}-${mm[2]}-${mm[3]}`; const c = await api('admin/redeem', { code, check: true });
+    if (c.already) { fb.innerHTML = `<div class="msg bad">Al uitgegeven om ${time(c.at)}.</div>`; return; }
+    fb.innerHTML = `<div class="msg win"><b>Team ${pad(mm[1])} krijgt:</b> ${['Chocomel', 'kerstkrans', 'slagroom'].slice(0, step).join(' + ')}<br><button class="btn" id="give" type="button" style="margin-top:8px">Uitgegeven</button></div>`;
+    document.getElementById('give').onclick = async () => { await api('admin/redeem', { code, nr: +mm[1], tier: mm[2] }); await load(); paint(); };
+  });
+}
+
+function paintSpel(m) {
+  const c = data.config, P = c.punten;
+  const num = (k, v, l) => `<label class="small">${l}<br><input type="number" data-p="${k}" value="${v}" style="width:100%"></label>`;
+  m.innerHTML = `<div class="grid">
+  <form class="panel ribbon" id="omForm"><h2 style="font-size:24px">Omroepbericht</h2><p class="small mut">Verschijnt bovenin op elke teamtelefoon, binnen 15 seconden.</p>
+    <textarea id="om" placeholder="Bijv. Nog 10 minuten! Iedereen om 11.45 uur naar de hal.">${esc(c.omroep || '')}</textarea>
+    <div class="row"><button class="btn" type="submit">Versturen</button><button class="btn ghost" type="button" id="omClear">Weghalen</button></div></form>
+  <form class="panel ribbon" id="openForm"><h2 style="font-size:24px">Opening en tijd</h2>
+    <label class="small">Open vanaf<br><input id="ov" type="datetime-local" value="${esc(c.openVanaf)}" style="width:100%"></label>
+    <label class="small">Speeltijd per team (minuten)<br><input id="du" type="number" value="${c.duurMinuten}" style="width:100%"></label>
+    <div class="row"><button class="btn" type="submit">Opslaan</button><button class="btn ${c.forceOpen ? 'ghost' : 'gold'}" type="button" id="force">${c.forceOpen ? 'Weer volgens tijd openen' : 'Nu openen voor iedereen'}</button></div>
+    <span class="small mut">Nu: ${data.open ? 'open' : 'dicht'}.</span></form>
+  <form class="panel ribbon" id="ptForm"><h2 style="font-size:24px">Punten</h2><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px">
+    ${num('kamer', P.kamer, 'Kamer goed')}${num('kluis', P.kluis, 'Kluis gekraakt')}${num('perMinuutOver', P.perMinuutOver, 'Bonus per minuut')}${num('fout', P.fout, 'Fout antwoord')}${num('hint', P.hint, 'Hint kopen')}${num('vraag', P.vraag, 'Vraag beantwoord')}${num('quiz', P.quiz ?? 5, 'Kerstquiz goed')}</div>
+    <button class="btn" type="submit">Opslaan</button><span class="small mut">Telefoons nemen de nieuwe waarden over bij herladen; de stand rekent meteen opnieuw.</span></form>
+  <form class="panel ribbon" id="rmForm"><h2 style="font-size:24px">Lokalen</h2><div class="grid" style="grid-template-columns:repeat(2,1fr);gap:8px">
+    ${Object.keys(ROOMS).filter(k => k !== 'bonus').map(k => `<label class="small">${k} · ${ROOMS[k]}<br><input data-r="${k}" value="${esc(c.ruimtes[k] || '')}" placeholder="bijv. 1.12" style="width:100%"></label>`).join('')}
+    <label class="small">Operatie Chocomel<br><input id="bl" value="${esc(c.bonusLokaal)}" style="width:100%"></label><label class="small">Chocomelbar<br><input id="cl" value="${esc(c.barLokaal)}" style="width:100%"></label></div>
+    <button class="btn" type="submit">Opslaan</button></form>
+  <form class="panel" id="rsForm" style="border-color:var(--red)"><h2 style="font-size:24px">Alles wissen</h2><p class="small">Na het testen: wist alle teams, vragen en uitgegeven codes. Typ RESET.</p><input id="rs" placeholder="RESET" autocomplete="off"><button class="btn" type="submit">Alles wissen</button></form>
+  </div>`;
+  const save = async cfg => { await api('admin/config', { config: cfg }); await load(); paint(); };
+  document.getElementById('omForm').addEventListener('submit', e => { e.preventDefault(); save({ omroep: document.getElementById('om').value.trim() }); });
+  document.getElementById('omClear').onclick = () => save({ omroep: '' });
+  document.getElementById('openForm').addEventListener('submit', e => { e.preventDefault(); save({ openVanaf: document.getElementById('ov').value, duurMinuten: +document.getElementById('du').value || 90 }); });
+  document.getElementById('force').onclick = () => save({ forceOpen: !c.forceOpen });
+  document.getElementById('ptForm').addEventListener('submit', e => { e.preventDefault(); const p = {}; m.querySelectorAll('[data-p]').forEach(i => p[i.dataset.p] = +i.value); save({ punten: p }); });
+  document.getElementById('rmForm').addEventListener('submit', e => { e.preventDefault(); const r = {}; m.querySelectorAll('[data-r]').forEach(i => r[i.dataset.r] = i.value.trim()); save({ ruimtes: r, bonusLokaal: document.getElementById('bl').value.trim(), barLokaal: document.getElementById('cl').value.trim() }); });
+  document.getElementById('rsForm').addEventListener('submit', async e => { e.preventDefault(); try { await api('admin/reset-all', { confirm: document.getElementById('rs').value.trim() }); await load(); paint(); } catch (er) { alertBox(er.message); } });
+}
+
+function paintBoard() {
+  const b = data.board; const el = document.getElementById('board'); const sa = data.config.startAt;
+  if (sa && sa > srvNow()) { if (document.getElementById('boardcd')) return; el.innerHTML = `<button class="btn ghost close" id="bclose">Sluiten</button><div class="lights" aria-hidden="true" style="margin:-24px -4vw 20px"></div><h2>SANTA IS GEJAT!</h2><div class="sub">De missie start over</div><div class="boardcd" id="boardcd">${cdTxt(sa - srvNow())}</div><div class="sub">${b0(b.length)} staan klaar · ${data.config.duurMinuten} minuten · vind de kerstman</div>`; document.getElementById('bclose').onclick = () => { el.classList.add('hide'); try { document.exitFullscreen(); } catch (e) {} }; return; }
+  if (document.querySelector('.boardcd.go')) return;
+  el.innerHTML = `<button class="btn ghost close" id="bclose">Sluiten</button><div class="lights" aria-hidden="true" style="margin:-24px -4vw 20px"></div>
+  <h2>SANTA IS GEJAT!</h2><div class="sub">Live stand · ${b.filter(t => t.doneAt).length} van ${b.length} teams vonden de kerstman</div>
+  ${b.slice(0, 12).map((t, i) => `<div class="brow ${i === 0 ? 'r1' : ''}"><span class="n">${i + 1}</span><span><b>${esc(t.name)}</b> <span class="mut" style="font-size:.6em">team ${pad(t.nr)}</span></span><span class="k mut" style="font-size:.7em">${t.doneAt ? 'Gevonden' : t.solved + '/11 kamers'}</span><span class="s">${t.total}</span></div>`).join('') || '<p class="sub">Nog geen teams.</p>'}`;
+  document.getElementById('bclose').onclick = () => { el.classList.add('hide'); try { document.exitFullscreen(); } catch (e) {} };
+}
+
+function start() { document.getElementById('login').classList.add('hide'); document.getElementById('appwrap').classList.remove('hide'); load(); setInterval(load, 5000); }
+if (pin) api('admin/login', {}).then(start).catch(() => {});
+}
+</script>
+</body>
+</html>

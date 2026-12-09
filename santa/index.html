@@ -84,11 +84,90 @@ input.bad{border-color:var(--red)}
 .qr b{font-size:16px}.qr span{font-size:13px}
 .big{font-size:22px;font-weight:700}
 .hide{display:none!important}
+.omroep{background:var(--gold);color:var(--dark);font-weight:700;text-align:center;padding:8px 16px;font-size:15px}
+.bar .btn.gold{background:var(--gold);color:var(--dark)}
+textarea{width:100%;min-height:96px;border-radius:12px;border:2px solid var(--line);background:#0f141b;color:#fff;font:16px Inter,sans-serif;padding:12px}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:20;padding:10px 18px;border-radius:999px;font:700 17px Inter,sans-serif;animation:pop .4s ease-out;box-shadow:0 8px 24px #0008}
+.toast.good{background:var(--gold);color:var(--dark)}.toast.badt{background:var(--red);color:#fff}
 @media print{body{background:#fff;color:#000}.bar,.noprint{display:none!important}.wrap{max-width:none}.qrgrid{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== kerstlaag ===== */
+body{background:#081019;background-image:radial-gradient(ellipse at 50% -20%,#21324d 0,transparent 60%),radial-gradient(circle at 100% 40%,#3a0f1c66 0,transparent 45%),radial-gradient(#ffffff1c 1px,transparent 1.3px),radial-gradient(#ffffff10 1px,transparent 1.3px);background-size:auto,auto,31px 31px,17px 17px;background-position:0 0,0 0,0 0,8px 11px;background-attachment:fixed}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 140px,#ffffffcc,transparent),radial-gradient(3px 3px at 160px 70px,#fff,transparent),radial-gradient(2px 2px at 230px 190px,#ffffffaa,transparent),radial-gradient(2px 2px at 300px 40px,#fff,transparent);background-size:320px 240px;opacity:.55;animation:snow 14s linear infinite}
+.snow.s2{background-size:210px 180px;opacity:.35;animation-duration:22s}
+@keyframes snow{from{background-position:0 0}to{background-position:60px 240px}}
+.wrap,.bar,footer{position:relative;z-index:2}
+.garland{height:20px;position:relative;overflow:hidden;background:radial-gradient(ellipse 22px 9px at 22px -2px,transparent 9px,#1f6b44 9.5px 11.5px,transparent 12px) 0 0/44px 20px}
+.garland i{position:absolute;top:7px;width:9px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:blink 1.6s ease-in-out infinite alternate}
+.garland i::before{content:"";position:absolute;top:-3px;left:2px;width:5px;height:4px;background:#2b3a2f;border-radius:1px}
+@keyframes blink{from{opacity:.45;filter:none}to{opacity:1;filter:drop-shadow(0 0 5px currentColor)}}
+.bar{background:linear-gradient(180deg,#7d1020f2,#5a0b17f2);border-bottom:2px solid var(--gold);box-shadow:0 6px 18px #0007}
+.bar .in{flex-wrap:wrap;row-gap:6px}.bar .team{color:#fff;flex:1 1 100%;font:400 18px Anton,Impact,sans-serif;letter-spacing:.02em}.bar .clock{flex:none}.bar .in>.btn{flex:1}
+.clock{background:#00000045;border:1px solid #ffffff25}
+h1{background:linear-gradient(180deg,#fff6d8 0,#f2c14e 55%,#d48f1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #8e1323) drop-shadow(0 10px 18px #0009)}
+h2{color:#fff;text-shadow:0 3px 0 #8e1323}
+.kick{color:#ffb3ba;letter-spacing:.04em}
+.kick::before{content:"✦ ";color:var(--gold)}
+.tape{height:26px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 22px,#1f6b44 22px 36px,#fff 36px 44px);border-radius:13px;box-shadow:inset 0 -3px 0 #0003,0 4px 12px #0006}
+.btn{background:linear-gradient(180deg,#ec4256,#b81d2f);box-shadow:inset 0 0 0 2px #f2c14e55,0 4px 0 #6d0e1a,0 8px 16px #0006;transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #f2c14e55,0 2px 0 #6d0e1a}
+.btn.ghost{background:#151f2c;box-shadow:0 3px 0 #06090d}
+.btn.gold,.bar .btn.gold{background:linear-gradient(180deg,#ffd877,#e3a92f);color:var(--dark);box-shadow:0 4px 0 #94661a,0 8px 16px #0006}
+.bar .btn.sm{min-height:40px;box-shadow:none}
+.panel{background:linear-gradient(180deg,#17212e,#121a24);border:1px solid #2f3d50;border-radius:18px;box-shadow:0 10px 30px #0006;position:relative}
+.panel::after{content:"";position:absolute;top:-1px;left:18px;right:18px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6}
+.paper{background:#f6eedc;background-image:linear-gradient(#e6d8b866 1px,transparent 1px);background-size:100% 26px;border-radius:6px;box-shadow:0 2px 0 #c9b68f,0 12px 26px #0007;transform:rotate(-.6deg);position:relative}
+.paper::before{content:"";position:absolute;top:-9px;left:50%;width:84px;height:20px;transform:translateX(-50%) rotate(2deg);background:#f2c14ecc;box-shadow:0 2px 4px #0003}
+.photo{border-radius:18px;border:3px solid #f6eedc;box-shadow:0 10px 28px #0008}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:3px solid #f6eedc;box-shadow:0 12px 30px #0009}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#1d2530}
+.hero .cap{position:absolute;inset:auto 0 0 0;padding:44px 16px 14px;background:linear-gradient(180deg,transparent,#0a0f16e6 60%)}
+.hero .cap h2{font-size:34px}
+.hero .num{position:absolute;top:12px;left:12px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6b7b,#b81d2f 70%);color:#fff;font:400 24px Anton,Impact,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px #0008,inset 0 -3px 0 #0003}
+.hero .num::before{content:"";position:absolute;top:-6px;width:12px;height:8px;background:var(--gold);border-radius:2px}
+.hero .ok{position:absolute;top:14px;right:12px;background:var(--gold);color:var(--dark);font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px}
+.tiles{gap:8px}
+.tile b{height:58px;border-radius:10px;border:2px dashed #3a4a5e;background:#111923;color:#4a5a6e;font-size:22px}
+.tile b::after{content:"?";}
+.tile.on b::after{content:none}
+.tile.on b{position:relative;border:0;color:#fff;font-size:30px;text-shadow:0 2px 0 #6d0e1a,0 0 6px #0008;background:linear-gradient(90deg,transparent 42%,#f2c14e 42% 58%,transparent 58%),linear-gradient(180deg,transparent 42%,#f2c14e 42% 58%,transparent 58%),linear-gradient(160deg,#ec4256,#a3172a);box-shadow:0 4px 0 #6d0e1a,0 8px 14px #0006}
+.tile.on:nth-child(3n+2) b{background:linear-gradient(90deg,transparent 42%,#f6eedc 42% 58%,transparent 58%),linear-gradient(180deg,transparent 42%,#f6eedc 42% 58%,transparent 58%),linear-gradient(160deg,#2c8a5a,#165234);box-shadow:0 4px 0 #0d3320,0 8px 14px #0006}
+.tile.on:nth-child(3n) b{background:linear-gradient(90deg,transparent 42%,#ec4256 42% 58%,transparent 58%),linear-gradient(180deg,transparent 42%,#ec4256 42% 58%,transparent 58%),linear-gradient(160deg,#ffd877,#d9a02c);color:#fff;box-shadow:0 4px 0 #8a5f17,0 8px 14px #0006}
+.tile.on b::before{content:"";position:absolute;top:-9px;left:50%;width:22px;height:12px;transform:translateX(-50%);background:radial-gradient(ellipse at 25% 60%,#f2c14e 45%,transparent 50%),radial-gradient(ellipse at 75% 60%,#f2c14e 45%,transparent 50%)}
+.tile.on b{animation:none}.tile.on b span{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;background:#f6eedc;color:#14110f;text-shadow:none;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 4px #0006}
+.card{background:linear-gradient(90deg,#17212e,#131b25);border:1px solid #2f3d50;border-radius:16px;box-shadow:0 6px 16px #0005}
+.card img{border-radius:10px;border:2px solid #f6eedc}
+.card:has(.badge.ok){border-color:#f2c14e88;background:linear-gradient(90deg,#2a2112,#17212e 60%)}
+.badge.ok{background:linear-gradient(180deg,#ffd877,#e3a92f)}
+.reveal b{background:linear-gradient(160deg,#ec4256,#a3172a);color:#fff;text-shadow:0 2px 0 #6d0e1a;box-shadow:0 4px 0 #6d0e1a}
+.msg.win{background:linear-gradient(180deg,#ffd877,#e9b13b);box-shadow:0 6px 16px #0006}
+.prize.won{background:#f6eedc;box-shadow:0 0 0 2px var(--gold),0 6px 18px #f2c14e40}
+input,select,textarea{background:#0b1118;border-color:#33435a}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.holly{display:flex;justify-content:center;gap:4px;font-size:20px;opacity:.9}
+.omroep{background:repeating-linear-gradient(-45deg,#f2c14e 0 18px,#ffd877 18px 36px)}
+.qbar{background:#0b1118}.qbar i{background:linear-gradient(90deg,var(--red),var(--gold))}
+.uitleg .stap{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.uitleg .ic{flex:none;width:36px;height:36px;border-radius:50%;background:#f6eedc;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 0 #c9b68f}
+.wait{align-items:center;text-align:center;padding:26px 16px}
+.cd{font:400 clamp(110px,40vw,180px)/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 6px 0 #8e1323,0 0 40px #f2c14e88;font-variant-numeric:tabular-nums}
+.cd.pulse{animation:cdp .9s ease-out}
+@keyframes cdp{0%{transform:scale(1.25);color:var(--gold)}100%{transform:scale(1)}}
+.bell{font-size:56px;animation:ring 2.4s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}}
+.dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--gold);animation:blink 1s infinite alternate}.dots i:nth-child(2){animation-delay:.3s}.dots i:nth-child(3){animation-delay:.6s}
+.kqsec{font:400 30px Anton,Impact,sans-serif;color:var(--gold);min-width:44px;text-align:center;background:#0b1118;border-radius:10px;padding:2px 8px}.kqsec.late{color:#fff;background:var(--red)}
+#kqt{transition:width .25s linear}
+.kq{border-color:#2c8a5a;background:linear-gradient(180deg,#14261d,#121a24)}
+.gobanner{background:linear-gradient(180deg,#ffd877,#e3a92f);color:var(--dark);font:400 34px Anton,Impact,sans-serif;text-align:center;border-radius:16px;padding:12px;box-shadow:0 6px 20px #f2c14e55}
+@media (prefers-reduced-motion:reduce){.cd.pulse,.bell,.dots i{animation:none}}
+@media (prefers-reduced-motion:reduce){.snow{animation:none;opacity:.25}.garland i{animation:none;opacity:1}}
+@media print{.snow,.garland{display:none}h1{color:#000;background:none;filter:none}}
 </style>
 </head>
 <body>
-<div class="bar noprint" id="bar"><div class="in"><span class="team" id="teamName">Santa is gejat!</span><span class="clock hide" id="clock" aria-live="off"></span><a class="btn ghost sm" href="#kluis" id="kluisBtn">Kluis</a></div></div>
+<div class="snow" aria-hidden="true"></div><div class="snow s2" aria-hidden="true"></div>
+<div class="bar noprint" id="bar"><div class="in"><span class="team" id="teamName">Santa is gejat!</span><span class="clock hide" id="clock" aria-live="off"></span><span class="clock hide" id="pts" style="color:#fff"></span><a class="btn ghost sm hide" href="#vragen" id="vragenBtn">Vraag</a><a class="btn ghost sm" href="#kluis" id="kluisBtn">Kluis</a></div><div class="garland" aria-hidden="true"><i style="left:calc(0*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:0.00s"></i><i style="left:calc(1*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:0.37s"></i><i style="left:calc(2*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:0.74s"></i><i style="left:calc(3*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:1.11s"></i><i style="left:calc(4*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:1.48s"></i><i style="left:calc(5*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:0.25s"></i><i style="left:calc(6*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:0.62s"></i><i style="left:calc(7*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:0.99s"></i><i style="left:calc(8*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:1.36s"></i><i style="left:calc(9*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:0.13s"></i><i style="left:calc(10*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:0.50s"></i><i style="left:calc(11*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:0.87s"></i><i style="left:calc(12*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:1.24s"></i><i style="left:calc(13*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:0.01s"></i><i style="left:calc(14*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:0.38s"></i><i style="left:calc(15*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:0.75s"></i><i style="left:calc(16*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:1.12s"></i><i style="left:calc(17*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:1.49s"></i><i style="left:calc(18*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:0.26s"></i><i style="left:calc(19*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:0.63s"></i><i style="left:calc(20*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:1.00s"></i><i style="left:calc(21*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:1.37s"></i><i style="left:calc(22*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:0.14s"></i><i style="left:calc(23*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:0.51s"></i><i style="left:calc(24*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:0.88s"></i><i style="left:calc(25*44px + 17px);color:#ffd76a;background:#ffd76a;animation-delay:1.25s"></i><i style="left:calc(26*44px + 17px);color:#ff4d5e;background:#ff4d5e;animation-delay:0.02s"></i><i style="left:calc(27*44px + 17px);color:#7fd1ff;background:#7fd1ff;animation-delay:0.39s"></i><i style="left:calc(28*44px + 17px);color:#7dff9e;background:#7dff9e;animation-delay:0.76s"></i><i style="left:calc(29*44px + 17px);color:#ffb347;background:#ffb347;animation-delay:1.13s"></i></div><div id="omroep" class="omroep hide" role="status"></div></div>
 <main class="wrap" id="app"><p class="mut">Even laden…</p></main>
 <footer class="wrap noprint" style="padding-top:0"><a class="btn ghost sm" href="#beheer" id="beheerBtn" style="align-self:center">Beheer</a></footer>
 <script src="qrcode.js"></script>
@@ -104,11 +183,12 @@ const CONFIG = {
   bonusLokaal: '004',
   barLokaal: '005',
   aantalTeams: 20,
+  punten: { kamer: 100, kluis: 200, fout: -10, hint: -25, perMinuutOver: 5, quiz: 5 }, // puntentelling
   ruimtes: { '01':'', '02':'', '03':'', '04':'', '05':'', '06':'', '07':'', '08':'', '09':'', '10':'', '11':'' } // bijv. '1.12'
 };
 /* ================================================== */
 
-const DATA = {"salt": "santa2412", "stations": [{"nr": "01", "loc": "Hal", "title": "De gecodeerde kerstboom", "task": "Tussen de ballen in de kerstboom hangt een boodschap van de ontvoerders. Vier rode ballen dragen een cijfer. Zoek uit in welke volgorde je ze moet lezen.", "hint": "Tel de sneeuwvlokken op de rode ballen, niet de grootte van de bal.", "label": "Code van vier cijfers", "ph": "0000", "img": "img/k01.jpg", "h": "23d79a3ab96d90d5f512e04b079cf42f6d55c74cd6895355fb90f0b5822132e0", "e": "66ba61c00dfe80761010de2b99c1d9f96d21029acb7722c4cb4841bd16fcb75369fd668759fed4555c1c9a6cc98c8dad3906029c8f7a35c580445cf31af7be006ef6688742a9d4585d57d02b94"}, {"nr": "02", "loc": "Kamer onderwijsleider", "title": "Het geheime dossier", "task": "Op het bureau ligt de agenda van de onderwijsleider. Eén afspraak hoort bij de ontvoerders. Op welk tijdstip? Typ het zonder dubbele punt.", "hint": "Welke afspraak heeft hetzelfde symbool als de envelop?", "label": "Tijdstip zonder dubbele punt", "ph": "0000", "img": "img/k02.jpg", "h": "b437618ee70a29676a45f19b4f0a988992a4aa51cff01267875b4be69578365d", "e": "071a764e19ed02da1873caef3aceb0f6892dd8dd7d33c5baedf33d0668f20f065c5c7f4c48a852ec4e328ba36a9ffeb9c50d9d8b7e39c1bef9ba340438e80f0618163811"}, {"nr": "03", "loc": "Spreekkamer", "title": "Het verhoor", "task": "Getuige Robin zat die ochtend bij de entree. Jullie hebben drie minuten. Stel de juiste vragen en ontdek welk nummer bij de envelop hoort.", "hint": "Vraag specifiek naar de kleur van de envelop.", "label": "Nummer", "ph": "00", "img": "img/k03.jpg", "h": "18df0a8d889ad656f09aba166294b90a51e81eef47c0ab64fa55f38f0a55398e", "e": "4820a7969e03655eac8f757439c8a25eabd8b60028705264ff1db778f382c2011366ae94c3512869e0c67533279cfd12e6edf30c617d1774ef54a278b09dd3125a67e596d9"}, {"nr": "04", "loc": "Receptiebalie", "title": "De onbekende gast", "task": "Er heeft iemand ingecheckt onder een schuilnaam. Zoek op de balie de reserveringsbrief en de gastenlijst. In welke kamer verblijft de verdachte?", "hint": "De achternaam staat op de reserveringsbrief.", "label": "Kamernummer", "ph": "000", "img": "img/k04.jpg", "h": "2e8b11054fc33c06cf8fc7f1268d9d0b3714943c09abd07ae78cdfb0b679c390", "e": "4f3b78ca9bc30c560d774c55f3c6621eeac379255718cfbd3f5805786a17883e5d72608d81864b7f0f280f1ff68d3450a9f175665523"}, {"nr": "05", "loc": "Hotel", "title": "Het laatste kerstdiner", "task": "De verdachten hebben vlak voor de ontvoering samen gegeten. Leg de naamkaartjes volgens de regels op de juiste plek en lees de cijfers van links naar rechts.", "hint": "Begin met de twee buitenste plaatsen.", "label": "Code van vier cijfers", "ph": "0000", "img": "img/k05.jpg", "h": "39d661401626c86eaa75c64d966465b22c9fbc330f97449a2298a56d07aad83c", "e": "1c19a755c07e0c1a8ac658941995df80efb069b632239748d7f8b3ef65634a1c094fa6189f2a5a36c6ca1dda02d684d2ed9665fc6423804296fcbeeb6c6c0417475fa2199f2c0071d5"}, {"nr": "06", "loc": "Hotelkamer", "title": "De achtergelaten koffer", "task": "In de hotelkamer staat een koffer die niemand komt ophalen. Krijg hem open. Binnenin vinden jullie de code.", "hint": "Het bagagelabel bevat de sleutel voor het slot.", "label": "Code uit de koffer", "ph": "000", "img": "img/k06.jpg", "h": "052976f1d7c7bf8dd993b70ae10efe78c0229f9892435375078308c74d9c8ee3", "e": "d9119c03288e9183145757581253315cc6345c850568ba6a81f916b757254403d656d04477c093bb5914051b04516c19971351d70b71b962c4e65fa6413a4013cd40834877dc9def4b"}, {"nr": "07", "loc": "Hotelspreekkamer 1", "title": "Onzichtbaar bewijs", "task": "Vier kaarten op tafel, op het oog niets bijzonders. Maar de ontvoerders schrijven met onzichtbare inkt. Gebruik het speciale licht op de juiste kaart.", "hint": "Onderzoek de kaart met het herkenningsteken van de ontvoerders.", "label": "Code", "ph": "000", "img": "img/k07.jpg", "h": "9f36c1efc1063dbba2c4a8b1c85b8115150fdb9eea1389f3bcd5298aaf9e55e6", "e": "052aaafa00363379b62f81d81f55437214d7d6b6df61fe7689041cd33036638e1b7ae6ba5f60704ae066819f0a19592453edd1ad8d6bf26bda0f16d83b36738f1f78e8fa47"}, {"nr": "08", "loc": "Hotelspreekkamer 2", "title": "Het geheime gesprek", "task": "Er is een telefoongesprek onderschept. Zet de koptelefoon op, luister goed en noteer de cijfers.", "hint": "Luister naar de cijfers na het woord “onthoud”.", "label": "Code", "ph": "000", "img": "img/k08.jpg", "h": "973be739602668418750ffd0f441af50ba898c11b38c3dcdc71a9383091b687f", "e": "c5f82efb42c0736fe67c4fd6e6917c6b664e7c634b4f8be9fdf4c43a11e21883d5ae62a31d8c371cab204f90f3932e242b6d6d26005c98f4a9fdc07450e80299ccbb23b256c22c"}, {"nr": "09", "loc": "Hotelspreekkamer 3", "title": "Het vernietigde bewijs", "task": "Iemand heeft een document in stukken gescheurd. Puzzel het weer in elkaar. Wat moest er verborgen blijven?", "hint": "Begin met de hoeken en de randen.", "label": "Code op het document", "ph": "000", "img": "img/k09.jpg", "h": "9b24d7ea56e69c84431a4272ff213e070f550edc4b6f12c3be8c91a85c8f0569", "e": "e8f64a0f2b4237c50531f1080928045a166771292627bc8b27f34a576be9ac03f4bb434976077ee8526fb5c8f9ac1e175157346d2e6ea79920f21e4565fea64afdb3065b700c35e9423dba4f0b794a17554d3a2b36"}, {"nr": "10", "loc": "Klaslokaal", "title": "Het onderzoeksteam", "task": "Verdeel de rollen: lezer, onderzoeker, notulist en controleur. Vergelijk de vier verklaringen met wat jullie al weten. Eén verdachte liegt. Typ het nummer van die verdachte.", "hint": "Welke verklaring botst met de tafelschikking van het kerstdiner?", "label": "Nummer van de verdachte", "ph": "00", "img": "img/k10.jpg", "h": "ab74c65690aa4cb228a98de25c7b7f84ce53581026fa0a022c8b0610f8d9049a", "e": "e62ab3410ea576a4be80a94fb6ab1f25d700fb74e6adb84665ec46ef35720167fc7cff0b5def7489f5c6a905a3fd05619c3dff6be6acbc4731b952"}, {"nr": "11", "loc": "Kleedruimte", "title": "De vermomming", "task": "Aan het rek hangen drie kostuums. Eén ervan werd gedragen op de camerabeelden. Zoek het juiste kostuum en lees het label.", "hint": "Let op de kleur én het symbool op de revers.", "label": "Code op het label", "ph": "000", "img": "img/k11.jpg", "h": "4b97b0d219ed09093e4d65df144ec2af4e911936bec62ea4147a25bfc4cf0135", "e": "18369e8b39311481f882a56b9108b92fda04d15a258904b50e16c266197bbf0b067ad2de626353a4fac5ea3a955ff6628b60c2152e944abb0e0a87291974b50d063ad0d4"}], "final": {"h": "c2da870a17e0c9822754770e8a98fb9c59057dac933c66e081d411a5c105c987", "e": "563fd0b7520dd9cd38f1f7b5413d342dc65afb4b5f7744be7359856391e0930f483dc8f00448dbf138e4baf74a2e32368859ed03587d09be5156856391f8d745477880f70147dbe138a5a4a741233f21c159ed51433247e3"}, "bonus": {"d1": {"title": "Het versleutelde briefje", "text": "De ontvoerders bestelden iets bij de hotelbar: DIPDPNFM. Elke letter staat één plek verder in het alfabet dan bedoeld. Wat bestelden ze?", "label": "Het woord", "ph": "Typ het woord", "h": "ddd1c913267e8f71274c6a8e818e74129c2a0858a0f72cceb70aade29322bb43"}, "d2": {"title": "De rekening van de kerstman", "text": "Op de bon: 3× Chocomel à € 2,50, 2× kerstkrans à € 1,75 en 3× slagroom à € 0,50. Wat is het totaal? Typ alleen cijfers, zoals 999 voor € 9,99.", "label": "Totaal in cijfers", "ph": "Bijv. 999", "h": "20341dc7920e30af3b4d56ec5b9183148193e1bb90b1e9e341bea15be2c176f9"}, "quiz": [{"q": "Wat is het herkenningsteken van de ontvoerders?", "o": ["Een ster", "Een sneeuwvlok", "Een kerstbal"]}, {"q": "Welke kleur had de envelop?", "o": ["Rood", "Groen", "Blauw"]}, {"q": "Onder welke schuilnaam checkte de verdachte in?", "o": ["Noor Winter", "Sam Frost", "Alex Snow"]}, {"q": "Wie zat aan het kerstdiner direct links van Alex?", "o": ["Noor", "Robin", "Sam"]}, {"q": "Wat waren de donkere pakken eigenlijk?", "o": ["Uniformen van de beveiliging", "Kostuums voor een opname", "Pakken van het hotelpersoneel"]}]}};
+const DATA = {"salt": "santa2412", "stations": [{"nr": "01", "loc": "Hal", "title": "De gecodeerde kerstboom", "task": "Tussen de ballen in de kerstboom hangt een boodschap van de ontvoerders. Vier rode ballen dragen een cijfer. Zoek uit in welke volgorde je ze moet lezen.", "hint": "Tel de sneeuwvlokken op de rode ballen, niet de grootte van de bal.", "label": "Code van vier cijfers", "ph": "0000", "img": "img/k01.jpg", "h": "9847f1b1003e2e2193b1017fe1c866e0bd614b8414b60bba610b2d8bac8425ce", "e": "9885fcbffd298ea7294ba64b8c304fcd387f80a7f9355047512a017d0dcdd08997c2fbf8a929da846547e20cdc7d1b996c5880a1bd3847461a261c3301c6d9da90c9f5f8b27eda89640ca84b81"}, {"nr": "02", "loc": "Kamer onderwijsleider", "title": "Het geheime dossier", "task": "Op het bureau ligt de agenda van de onderwijsleider. Eén afspraak hoort bij de ontvoerders. Op welk tijdstip? Typ het zonder dubbele punt.", "hint": "Welke afspraak heeft hetzelfde symbool als de envelop?", "label": "Tijdstip zonder dubbele punt", "ph": "0000", "img": "img/k02.jpg", "h": "2969c81976fdb0aa63574a05f72b45b8f5ecedfb7552aad7b911ac054795d287", "e": "ceaee24359d1fd9766700c35b32568f38732117f1b54577635419301f6f1230595e8eb410894ada130314d79e37426bccb125429185e537221089a03a6eb2305d1a2ac1c"}, {"nr": "03", "loc": "Spreekkamer", "title": "Het verhoor", "task": "Getuige Robin zat die ochtend bij de entree. Jullie hebben drie minuten. Stel de juiste vragen en ontdek welk nummer bij de envelop hoort.", "hint": "Vraag specifiek naar de kleur van de envelop.", "label": "Nummer", "ph": "00", "img": "img/k03.jpg", "h": "85a8d32e0eb07e03cfab62717e7f48698a6454722eb3d69332e153171cf12711", "e": "a4bf46a7425c836c1695a41d4875f96aa27d5f5746bdaa33011286e828513993fff94fa51f0ece5b5adca45a5621a626ef481a5b0fb0ef23115b93e86b4e2880b6f804a705"}, {"nr": "04", "loc": "Receptiebalie", "title": "De onbekende gast", "task": "In en rond het hotel liggen reserveringsbrieven van Grand Hotel Travel. Eén gast checkte in onder een schuilnaam. Zoek de brief van die gast. In welke kamer verblijft de verdachte?", "hint": "Zoek op de brieven naar het herkenningsteken van de ontvoerders.", "label": "Kamernummer", "ph": "000", "img": "img/k04.jpg", "h": "84adcfe9222bee4fedd415e0126e8f052d63fc26b9630077d47b6eed74d538a7", "e": "a3d008b1917fb2543c03e5467e1521af4aafae2183d3bd14d9f47f70f58777dbb19910f68b3af57d3e5ca60c7b5e77e1099da26281e8"}, {"nr": "05", "loc": "Hotel", "title": "Het laatste kerstdiner", "task": "De verdachten aten vlak voor de ontvoering samen. De ober heeft de naamkaartjes door elkaar gegooid. Gebruik de aanwijzingen op de tafelkaart, leg elk kaartje op de goede plek en lees de cijfers van links naar rechts.", "hint": "Begin met Noor en Robin: hun plek staat er letterlijk.", "label": "Code van vier cijfers", "ph": "0000", "img": "img/k05.jpg", "h": "21356203519776f31d491f25aa2e005445dbe90da3ffc16bc6f2f43037a11d6b", "e": "2404f48969695c5add919933c4dc2085faff48adb1743a1384dc4699b158a1c03152f5c4363d0a76919ddc7ddf9f7bd7f8d944e7e7742d19c5d84b9db857efcb7f42f1c5363b503182"}, {"nr": "06", "loc": "Hotelkamer", "title": "De achtergelaten koffer", "task": "In de hotelkamer staat een koffer die niemand komt ophalen. Krijg hem open. Binnenin vinden jullie de code.", "hint": "Het bagagelabel bevat de sleutel voor het slot.", "label": "Code uit de koffer", "ph": "000", "img": "img/k06.jpg", "h": "16253e1f3b4df5db242c69513079189b2875d03c5ca68d9f046ce4c229f7823e", "e": "95715587100af265c2ba08c0265b4848d9ded6e1e3a1a5ffb7687df0ae1817d39a3619c04f44f05d8ff95a833059150d88f9dbb3edb8a6f7f27734e1b80713c381204acc4f58fe099d"}, {"nr": "07", "loc": "Hotelspreekkamer 1", "title": "Onzichtbaar bewijs", "task": "In deze donkere kamer hangt onzichtbaar bewijs. De ontvoerders schrijven met onzichtbare inkt. Gebruik het speciale licht op het juiste blad en reken uit wat er staat.", "hint": "Onderzoek het blad met het herkenningsteken van de ontvoerders.", "label": "Code", "ph": "000", "img": "img/k07.jpg", "h": "5363cea2df87032fa949138007f4a1beb34a2475819b632fb88a7033c07701f1", "e": "ef7e8142abe8bdcbe46be541ffb37fa9a183eecc3055fdf04703d9a250d1c0e5f12ecd02f4befef8b222e506eaff65ffe6b9e9d7625ff1ed1408d3a95bd1d0e4f52cc342ec"}, {"nr": "08", "loc": "Hotelspreekkamer 2", "title": "Het geheime gesprek", "task": "Er is een telefoongesprek onderschept, maar niet in het Nederlands. Zet de koptelefoon op, ontdek welke taal het is en vertaal de cijfers. Een vertaal-app mag.", "hint": "Luister naar de laatste drie woorden. Het is een taal uit Zuid-Europa.", "label": "Code", "ph": "000", "img": "img/k08.jpg", "h": "dd8da876fcec55c77d0274d4eab1657de6d224abbe42f4e49b67a6c580d01ec4", "e": "82186e5ba888220e54f0b64a977c12fbd500c7296cf559fafed64ad83595d6e6924e2203f7c4667d19acb60c827e40b49823d66c27e64ae7aadf4e96749fccfc8b5b6312bc8a7d"}, {"nr": "09", "loc": "Hotelspreekkamer 3", "title": "Het vernietigde bewijs", "task": "Iemand heeft een document in stukken gescheurd. Puzzel het weer in elkaar. Wat moest er verborgen blijven?", "hint": "Begin met de hoeken en de randen.", "label": "Code op het document", "ph": "000", "img": "img/k09.jpg", "h": "b13393640ce21856eb0d27580e91d1339baf3bbdd0104cc6b9c451ef2ad97228", "e": "2c44228b9cca25db3f1b1963d4741635dd72f4737811fbdbd1a5c64ad429dde730092bcdc18f6cf668455da324f00c789a42b1377058e0c9d6a49258da3ed7ae39016edfc78427f778175224d62558789e58bf7168"}, {"nr": "10", "loc": "Klaslokaal", "title": "Het onderzoeksteam", "task": "Vier verdachten, vier verklaringen. Vergelijk ze met de foto van het kerstdiner op tafel. Eén verdachte liegt. Typ het nummer van die verdachte.", "hint": "Kijk goed wie er op de foto aan tafel zit.", "label": "Nummer van de verdachte", "ph": "00", "img": "img/k10.jpg", "h": "13d170d93d0aeaf1f676d43cd6773c32efcd645db608f3195cc5b62cb4ab0505", "e": "d04a3493bc4b23fa548aca5b4de194ec58b5768c03ec69ea169c0bddd087a909ca1c78d9ef0121d71fccca1158b78ea81388729303ed6deb42c91f"}, {"nr": "11", "loc": "Kleedruimte", "title": "De vermomming", "task": "Aan het rek hangen drie kostuums. Eén ervan werd gedragen op de camerabeelden. Zoek het juiste kostuum en lees het label.", "hint": "Let op de kleur én het symbool op de revers.", "label": "Code op het label", "ph": "000", "img": "img/k11.jpg", "h": "744af139379f9883b8e4a7c55deae5017f2999830dfcab1f3cc259ae3f29a664", "e": "ddca0a88d67e253963906b0034294d50a1d94f97a4e43d6488b339f7f35e2d8ac38646dd8d2c621c61d72451307e021df0bd5cd8aff9736a88af7cb8f351278cc3c644d7"}], "final": {"h": "c2da870a17e0c9822754770e8a98fb9c59057dac933c66e081d411a5c105c987", "e": "563fd0b7520dd9cd38f1f7b5413d342dc65afb4b5f7744be7359856391e0930f483dc8f00448dbf138e4baf74a2e32368859ed03587d09be5156856391f8d745477880f70147dbe138a5a4a741233f21c159ed51433247e3"}, "bonus": {"d1": {"title": "Het versleutelde briefje", "text": "De ontvoerders bestelden iets bij de hotelbar: TMBHSPPN. Elke letter staat één plek verder in het alfabet dan bedoeld. Wat bestelden ze?", "label": "Het woord", "ph": "Typ het woord", "h": "74dd618dced56e6974218c7b260376bcc32fc3b0431cab8a6bf44db35bb65f80"}, "d2": {"title": "De rekening van de kerstman", "text": "Op de bon: 4× Chocomel à € 2,25, 3× kerstkrans à € 1,50 en 4× slagroom à € 0,75. Wat is het totaal? Typ alleen cijfers, zoals 999 voor € 9,99.", "label": "Totaal in cijfers", "ph": "Bijv. 999", "h": "78d40d5c42c5ad4e12e0579b7ae761f7aae550af5335288b5380fb2dc7264c88"}, "quiz": [{"q": "Wat is het herkenningsteken van de ontvoerders?", "o": ["Een sneeuwvlok", "Een kerstbal", "Een ster"]}, {"q": "Welke kleur had de envelop?", "o": ["Blauw", "Rood", "Groen"]}, {"q": "Onder welke schuilnaam checkte de verdachte in?", "o": ["Alex Snow", "Noor Winter", "Sam Frost"]}, {"q": "Wie zat aan het kerstdiner direct links van Alex?", "o": ["Sam", "Noor", "Robin"]}, {"q": "Wat waren de donkere pakken eigenlijk?", "o": ["Pakken van het hotelpersoneel", "Uniformen van de beveiliging", "Kostuums voor een opname"]}]}};
 const S = DATA.stations;
 const KEY = 'santa2412-v1';
 const app = document.getElementById('app');
@@ -123,28 +203,117 @@ async function decrypt(key, ans, hex) { const k = hex2b(await sha(`${DATA.salt}|
 async function encrypt(key, ans, obj) { const k = hex2b(await sha(`${DATA.salt}|K|${key}|${norm(ans)}`)); const r = te.encode(JSON.stringify(obj)); return [...r.map((b, i) => b ^ k[i % 32])].map(x => x.toString(16).padStart(2, '0')).join(''); }
 
 /* ---------- opslag ---------- */
-const fresh = () => ({ team: null, start: null, solved: {}, hints: {}, wrong: {}, bonus: { step: 0, stopped: false, quiz: null }, done: null, pending: null });
+const fresh = () => ({ team: null, start: null, solved: {}, hints: {}, wrong: {}, bonus: { step: 0, stopped: false, quiz: null }, done: null, pending: null, fouten: 0 });
 let st = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) st = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} clearTimeout(save.t); save.t = setTimeout(() => { try { sync(); } catch (e) {} }, 400); };
 let unlocked = false; // beheer-pin, alleen deze sessie
 let ui = {};          // tijdelijke schermstatus
 
 /* ---------- foutpogingen: na 3 fouten 30 seconden wachten ---------- */
 function blockedFor(key) { const w = st.wrong[key]; if (!w || !w.until) return 0; return Math.max(0, Math.ceil((w.until - Date.now()) / 1000)); }
-function noteWrong(key) { const w = st.wrong[key] || { n: 0 }; w.n++; if (w.n % 3 === 0) w.until = Date.now() + 30000; st.wrong[key] = w; save(); }
+function noteWrong(key) { if (!/^B/.test(key)) st.fouten = (st.fouten || 0) + 1; const w = st.wrong[key] || { n: 0 }; w.n++; if (w.n % 3 === 0) w.until = Date.now() + 30000; st.wrong[key] = w; save(); }
+
+/* ---------- live (database) ---------- */
+const API = new URL('api/', location.href.split('#')[0]).href;
+let live = { startAt: null, offset: 0, ok: null, open: null, score: null, rank: null, teams: 0, questions: [], omroep: '', conflict: '' };
+let pinValue = '';
+async function api(path, body, pin) {
+  const headers = { 'content-type': 'application/json' }; if (pin) headers['x-pin'] = pin;
+  const r = await fetch(API + path, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const er = new Error(d.error || 'Er ging iets mis.'); er.status = r.status; throw er; }
+  return d;
+}
+function setStart(d) { if (d.serverTime) live.offset = d.serverTime - Date.now(); live.startAt = d.startAt || null; }
+const srvNow = () => Date.now() + live.offset;
+const waiting = () => st.team && !st.start;
+let actx = null; function beep(f, ms) { try { if (!actx) return; const o = actx.createOscillator(), g = actx.createGain(); o.connect(g); g.connect(actx.destination); o.frequency.value = f; g.gain.value = .12; o.start(); o.stop(actx.currentTime + ms / 1000); } catch (e) {} }
+function checkStart() {
+  if (!waiting() || !live.startAt) return;
+  if (srvNow() >= live.startAt) {
+    st.start = live.startAt - live.offset; save(); sync(); beep(1320, 500); try { navigator.vibrate && navigator.vibrate([200, 80, 400]); } catch (e) {}
+    ui.go = Date.now();
+    const go = st.pending || 'home'; st.pending = null; save();
+    if (location.hash === '#' + go) render(); else location.hash = go;
+  }
+}
+setInterval(async () => { if (!waiting() || live.ok === false) return; try { const before = live.startAt; const c = await api('config'); setStart(c); live.omroep = c.omroep || ''; paintChrome(); if (before !== live.startAt && document.querySelector('.wait')) render(); } catch (e) {} }, 3000);
+async function loadConfig() {
+  try {
+    const c = await api('config'); live.ok = true; live.open = c.open; live.omroep = c.omroep || ''; setStart(c);
+    for (const k of ['openVanaf', 'duurMinuten', 'bonusLokaal', 'barLokaal', 'aantalTeams']) if (c[k] != null) CONFIG[k] = c[k];
+    Object.assign(CONFIG.punten, c.punten || {}); Object.assign(CONFIG.ruimtes, c.ruimtes || {});
+  } catch (e) { live.ok = false; }
+  render(); sync();
+}
+function summary() {
+  const detail = {}; for (const [k, v] of Object.entries(st.solved)) detail[k] = { l: v.l, p: v.p, at: v.at };
+  return { start: st.start, solved: Object.keys(st.solved), hints: Object.keys(st.hints), fouten: st.fouten || 0, quiz: quizGoed(), doneAt: st.done ? st.done.at : null, bonusStep: st.bonus.step, detail };
+}
+let syncing = false, lastSnap = '';
+async function sync() {
+  if (!st.team || syncing || !isOpen()) return; syncing = true;
+  try {
+    if (!st.token) { const d = await api('register', { name: st.team.name, nr: st.team.nr, start: st.start }); st.token = d.token; live.conflict = ''; save(); }
+    const d = await api('sync', { token: st.token, state: summary() });
+    live.ok = true; setStart(d); live.score = d.score; live.rank = d.rank; live.teams = d.teams; live.omroep = d.omroep || ''; live.open = d.open;
+    const fresh = d.questions.filter(q => q.status !== 'open' && !q.seen).map(q => q.id);
+    if (fresh.some(id => !(live.notified || []).includes(id))) { if (route() !== 'vragen') toast('Antwoord van de spelleiders!', true); try { navigator.vibrate && navigator.vibrate(200); } catch (e) {} }
+    live.notified = fresh; live.questions = d.questions;
+    const snap = JSON.stringify([d.score, d.rank, d.teams, d.omroep, d.questions]);
+    if (snap !== lastSnap) { lastSnap = snap; const a = document.activeElement; if (!(a && a.matches('input,textarea,select')) && ['home', 'vragen', 'kluis', 'gevonden'].includes(route())) render(); else paintChrome(); }
+  } catch (e) {
+    if (e.status === 409) { live.conflict = e.message; render(); }
+    else if (e.status === 401) { st.token = null; save(); }
+    else live.ok = false;
+  }
+  syncing = false;
+}
+setInterval(sync, 15000);
+function unread() { return (live.questions || []).filter(q => q.status !== 'open' && !q.seen).length; }
+function paintChrome() {
+  const o = document.getElementById('omroep'); if (o) { o.textContent = live.omroep || ''; o.classList.toggle('hide', !live.omroep || !st.team); }
+  const v = document.getElementById('vragenBtn'); if (v) { v.classList.toggle('hide', !st.team || live.ok === false); const n = unread(); v.textContent = n ? `Vragen (${n})` : 'Vraag'; v.classList.toggle('gold', n > 0); }
+}
+
+/* ---------- punten ---------- */
+const P = CONFIG.punten;
+function tijdbonus(at) { const left = st.start + CONFIG.duurMinuten * 60000 - (at || Date.now()); return Math.max(0, Math.floor(left / 60000)) * P.perMinuutOver; }
+function scoreParts() {
+  const n = solvedCount(), h = Object.keys(st.hints).length, f = st.fouten || 0;
+  const parts = [
+    ['Opgeloste kamers', n + ' × ' + P.kamer, n * P.kamer],
+    ['Fout antwoord', f + ' × ' + P.fout, f * P.fout],
+    ['Hints gebruikt', h + ' × ' + P.hint, h * P.hint]];
+  if (quizGoed()) parts.push(['Kerstquiz', quizGoed() + ' × ' + (P.quiz || 5), quizGoed() * (P.quiz || 5)]);
+  if (st.done) { parts.push(['Kluis gekraakt', '', P.kluis]); parts.push(['Tijdbonus', P.perMinuutOver + ' per minuut over', st.done.bonus || 0]); }
+  if (live.score && live.score.vragen) parts.push(['Vragen beantwoord', (live.score.vragen / P.vraag) + ' × ' + P.vraag, live.score.vragen]);
+  if (live.score && live.score.adj) parts.push(['Correctie spelleiders', '', live.score.adj]);
+  return parts;
+}
+const score = () => scoreParts().reduce((a, x) => a + x[2], 0);
+async function scoreCode(nr, sc) { return (await sha(`${DATA.salt}|SCORE|${pad(nr)}|${sc}`)).slice(0, 4).toUpperCase(); }
+function scoreTable() { return `<div class="panel"><div class="list" style="gap:4px">${scoreParts().map(([a, b, c]) => `<div class="row small"><span style="flex:1">${a}${b ? ` <span class="mut">(${b})</span>` : ''}</span><b style="color:${c < 0 ? '#ff8b96' : 'var(--gold)'}">${c > 0 ? '+' : ''}${c}</b></div>`).join('')}</div><div class="row" style="border-top:1px solid var(--line);padding-top:8px"><b style="flex:1">Totaal</b><b class="big" style="color:var(--gold)">${score()} punten</b></div></div>`; }
+function toast(txt, good) { document.querySelectorAll('.toast').forEach(x => x.remove()); const t = document.createElement('div'); t.className = 'toast ' + (good ? 'good' : 'badt'); t.textContent = txt; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); }
 
 /* ---------- klok ---------- */
 function remaining() { if (!st.start) return null; return st.start + CONFIG.duurMinuten * 60000 - Date.now(); }
 function fmt(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; }
 function tick() {
+  checkStart(); kqTick();
+  const cd = document.getElementById('cd');
+  if (cd && live.startAt) { const left = Math.ceil((live.startAt - srvNow()) / 1000); if (left > 0) { const t = left >= 60 ? `${Math.floor(left / 60)}:${pad(left % 60)}` : String(left); if (cd.textContent !== t) { cd.textContent = t; cd.classList.remove('pulse'); void cd.offsetWidth; cd.classList.add('pulse'); if (left <= 3) beep(880, 180); } } }
   const c = document.getElementById('clock'); const r = remaining();
   if (r === null || st.done) { c.classList.add('hide'); }
   else { c.classList.remove('hide'); c.textContent = r > 0 ? `${fmt(r)} over` : 'Tijd is om'; c.classList.toggle('late', r <= 0); }
+  const pt = document.getElementById('pts'); if (st.team && st.start && isOpen()) { pt.classList.remove('hide'); pt.textContent = score() + ' pt'; } else pt.classList.add('hide');
+  const tb = document.getElementById('tbonus'); if (tb && !st.done) tb.textContent = '+' + tijdbonus();
+  const big = document.getElementById('bigclock'); if (big && r !== null) big.textContent = r > 0 ? fmt(r) : '00:00';
   if (ui.quizEnd && route() === 'chocomel') { const left = ui.quizEnd - Date.now(); const q = document.getElementById('qtime'); if (q) { q.style.width = Math.max(0, left / 600) + '%'; } const qs = document.getElementById('qsec'); if (qs) qs.textContent = Math.max(0, Math.ceil(left / 1000)); if (left <= 0) finishQuiz(false); }
   const bl = document.querySelector('[data-block]'); if (bl) { const k = bl.dataset.block; const s = blockedFor(k); if (s > 0) bl.textContent = `Te veel foute pogingen. Wacht nog ${s} seconden en overleg met je team.`; else if (bl.textContent) render(); }
 }
-setInterval(tick, 1000);
+setInterval(tick, 250);
 
 /* ---------- routes ---------- */
 const route = () => decodeURIComponent(location.hash.slice(1)) || 'home';
@@ -153,7 +322,7 @@ const solvedCount = () => Object.keys(st.solved).length;
 const loc = nr => CONFIG.ruimtes[nr] ? `${S.find(s => s.nr === nr).loc} · lokaal ${CONFIG.ruimtes[nr]}` : S.find(s => s.nr === nr).loc;
 
 const testOpen = () => { try { return localStorage.getItem(KEY + '-test') === '1'; } catch (e) { return false; } };
-const isOpen = () => testOpen() || Date.now() >= new Date(CONFIG.openVanaf).getTime();
+const isOpen = () => testOpen() || live.open === true || Date.now() >= new Date(CONFIG.openVanaf).getTime();
 function viewClosed() {
   const d = new Date(CONFIG.openVanaf);
   app.innerHTML = `
@@ -174,9 +343,10 @@ function render() {
   document.getElementById('beheerBtn').classList.toggle('hide', r === 'beheer' || r === 'qr');
   const open = ['bar', 'beheer', 'qr'];
   if (!st.team && !open.includes(r)) { if (r.startsWith('station-') || r === 'chocomel') { st.pending = r; save(); } return viewStart(); }
-  if (r.startsWith('station-')) return viewStation(r.slice(8));
-  ({ home: viewHome, kluis: viewKluis, chocomel: viewBonus, bar: viewBar, beheer: viewBeheer, qr: viewQR, gevonden: viewFound }[r] || viewHome)();
-  tick();
+  if (waiting() && !open.includes(r)) { if (r.startsWith('station-') || r === 'chocomel') { st.pending = r; save(); } viewWait(); paintChrome(); return; }
+  if (r.startsWith('station-')) { st.lastRoom = r.slice(8); viewStation(r.slice(8)); paintChrome(); return; }
+  ({ home: viewHome, kluis: viewKluis, chocomel: viewBonus, bar: viewBar, beheer: viewBeheer, qr: viewQR, gevonden: viewFound, vragen: viewVragen }[r] || viewHome)();
+  paintChrome(); tick();
 }
 
 /* ---------- start ---------- */
@@ -194,6 +364,7 @@ function viewStart() {
     <span class="se small">Onbekende afzender · camera 3 · 07:42</span>
     <p class="se">“Beste studenten van Zuster Hennekeplein. De kerstman is verdwenen. Elf bewijsstukken liggen verspreid door jullie school. Iedere opdracht brengt jullie dichter bij hem. Vertrouw op elkaar, niet op je eerste indruk. Jullie hebben negentig minuten.”</p>
   </div>
+  ${uitlegHtml()}
   <form class="panel" id="startForm">
     <label for="tname">Teamnaam</label>
     <input id="tname" maxlength="30" required placeholder="Bijv. De Rendierrechercheurs" autocomplete="off">
@@ -205,21 +376,140 @@ function viewStart() {
   document.getElementById('startForm').addEventListener('submit', e => {
     e.preventDefault();
     const name = document.getElementById('tname').value.trim(); if (!name) return;
-    st.team = { name, nr: +document.getElementById('tnr').value }; st.start = Date.now(); save();
-    const go = st.pending || 'home'; st.pending = null; save();
+    st.team = { name, nr: +document.getElementById('tnr').value }; st.start = live.ok ? null : Date.now(); save();
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (er) {}
+    if (!st.start) { sync(); location.hash = 'home'; return render(); }
+    const go = st.pending || 'home'; st.pending = null; save(); sync();
     if (location.hash === '#' + go) render(); else location.hash = go;
   });
 }
 
+/* ---------- kerstquiz tijdens het wachten ---------- */
+const KQ = [
+  ['In welk land is de traditie van de versierde kerstboom ontstaan?', ['Duitsland', 'Engeland', 'Noorwegen', 'Verenigde Staten'], 0],
+  ['Hoeveel rendieren trekken de slee van de kerstman in het bekende gedicht, Rudolph niet meegeteld?', ['Zes', 'Acht', 'Negen', 'Twaalf'], 1],
+  ['Welk kerstnummer is volgens Guinness de best verkochte single ooit?', ['Last Christmas', 'All I Want for Christmas Is You', 'White Christmas', 'Jingle Bell Rock'], 2],
+  ['In welke Finse stad staat Santa Claus Village, het “officiële” dorp van de kerstman?', ['Helsinki', 'Rovaniemi', 'Tampere', 'Turku'], 1],
+  ['Wie zingt “All I Want for Christmas Is You”?', ['Ariana Grande', 'Mariah Carey', 'Whitney Houston', 'Michael Bublé'], 1],
+  ['Hoe heet de jongen die in de film Home Alone alleen thuis achterblijft?', ['Kevin', 'Kyle', 'Kenny', 'Kurt'], 0],
+  ['Onder welke plant geef je volgens de traditie een kus?', ['Hulst', 'Klimop', 'Maretak', 'Kerstster'], 2],
+  ['Hoe heet de gierige hoofdpersoon in A Christmas Carol van Charles Dickens?', ['Ebenezer Scrooge', 'Oliver Twist', 'Jacob Marley', 'Tiny Tim'], 0],
+  ['Reizigers opgelet: in welk land eten veel mensen met kerst traditioneel bij KFC?', ['Brazilië', 'Japan', 'Australië', 'India'], 1],
+  ['Hoeveel deurtjes heeft een klassieke adventskalender?', ['12', '24', '25', '31'], 1],
+  ['Waarmee is een echte kerststol van de bakker meestal gevuld?', ['Marsepein met chocola', 'Amandelspijs', 'Vanillevla', 'Notenpasta'], 1],
+  ['Welke band scoorde in 1984 een hit met “Last Christmas”?', ['Wham!', 'Queen', 'ABBA', 'Duran Duran'], 0],
+  ['In welke taal betekent “Feliz Navidad” vrolijk kerstfeest?', ['Portugees', 'Italiaans', 'Spaans', 'Grieks'], 2],
+  ['In welke taal wens je iemand “Joyeux Noël”?', ['Frans', 'Spaans', 'Roemeens', 'Italiaans'], 0],
+  ['Hoe heet de sneeuwpop in de film Frozen?', ['Sven', 'Olaf', 'Hans', 'Kristoff'], 1],
+  ['Hoe heet het groene figuur dat kerst wil stelen in het verhaal van Dr. Seuss?', ['Shrek', 'De Grinch', 'Yoda', 'Kermit'], 1],
+  ['In welke stad staat elk jaar de beroemde kerstboom bij het Rockefeller Center?', ['Chicago', 'Los Angeles', 'New York', 'Washington'], 2],
+  ['Welk land schenkt Londen al sinds 1947 elk jaar de kerstboom op Trafalgar Square?', ['Noorwegen', 'Canada', 'Duitsland', 'Zweden'], 0],
+  ['Wat is eggnog, een bekend kerstdrankje uit Engeland en Amerika?', ['Gekruide appelcider', 'Een drank van eieren, melk en suiker', 'Warme chocolademelk met room', 'Warme rode wijn'], 1],
+  ['In welke Duitse stad is de beroemde Christkindlesmarkt, een van de oudste kerstmarkten?', ['Keulen', 'Neurenberg', 'Hamburg', 'Berlijn'], 1],
+  ['Wat trek je bij een Engels kerstdiner samen open, met een knal, een papieren kroontje en een grapje?', ['Een Christmas cracker', 'Een pudding', 'Een stocking', 'Een mince pie'], 0],
+  ['Op welke datum valt Boxing Day in Engeland?', ['24 december', '25 december', '26 december', '1 januari'], 2],
+  ['Wat vieren veel mensen in Nederland op de avond van 5 december?', ['Kerstavond', 'Pakjesavond van Sinterklaas', 'Driekoningen', 'Sint-Maarten'], 1],
+  ['Op welke datum vieren orthodoxe christenen in bijvoorbeeld Servië en Rusland meestal kerst?', ['6 december', '25 december', '1 januari', '7 januari'], 3],
+  ['Welk feest met een kroon van lichtjes vieren ze in Zweden op 13 december?', ['Midsommar', 'Luciafeest', 'Valborg', 'Jul'], 1],
+  ['Welke vogel staat in Engeland en de VS vaak centraal op het kerstdiner?', ['Kip', 'Eend', 'Kalkoen', 'Fazant'], 2],
+  ['Hoe heet het typisch Nederlandse kerstdiner waarbij je zelf kleine stukjes vlees bakt op pannetjes aan tafel?', ['Fonduen', 'Gourmetten', 'Steengrillen op de barbecue', 'Wokken'], 1],
+  ['Hoe heet het Italiaanse kerstbrood met rozijnen en gekonfijte vruchten?', ['Focaccia', 'Ciabatta', 'Panettone', 'Tiramisu'], 2],
+  ['In welk land werd het kerstlied “Stille Nacht” in 1818 voor het eerst gezongen?', ['Duitsland', 'Oostenrijk', 'Zwitserland', 'Nederland'], 1],
+  ['Hoe heet de film waarin Will Ferrell een volwassen man speelt die opgroeide tussen de elfen?', ['Elf', 'The Santa Clause', 'Jingle All the Way', 'Home Alone'], 0],
+  ['In welke stad speelt de kerstfilm Love Actually zich af?', ['Dublin', 'New York', 'Londen', 'Edinburgh'], 2],
+  ['Welke zanger bracht in 2011 het kerstalbum “Under the Mistletoe” uit?', ['Ed Sheeran', 'Justin Bieber', 'Shawn Mendes', 'Harry Styles'], 1],
+  ['Met wie zong Ed Sheeran in 2021 het nummer “Merry Christmas”?', ['Elton John', 'Taylor Swift', 'Sam Smith', 'Michael Bublé'], 0],
+  ['Hoe heet de radio-actie van 3FM waarbij dj’s vlak voor kerst geld ophalen voor het goede doel?', ['Top 2000', 'Serious Request', 'Het Glazen Hart', 'Kerst voor iedereen'], 1],
+  ['Welke vogel zit in de perenboom in het lied “The Twelve Days of Christmas”?', ['Een duif', 'Een roodborstje', 'Een patrijs', 'Een zwaan'], 2],
+  ['In welk land maakte Franciscus van Assisi in 1223 de eerste bekende levende kerststal?', ['Spanje', 'Frankrijk', 'Italië', 'Griekenland'], 2],
+  ['Hoeveel punten heeft een echt sneeuwvlokje meestal?', ['Vier', 'Vijf', 'Zes', 'Acht'], 2],
+  ['Uit welk land komt de kerstster (poinsettia) oorspronkelijk?', ['Mexico', 'China', 'Brazilië', 'Spanje'], 0],
+  ['Reizigers opgelet: in welk land vieren veel mensen kerst midden in de zomer, vaak met een barbecue op het strand?', ['Canada', 'Australië', 'IJsland', 'Japan'], 1],
+  ['In welk huidig land lag Myra, de stad waar de echte Sint-Nicolaas bisschop was?', ['Griekenland', 'Italië', 'Turkije', 'Spanje'], 2]];
+const KQ_AANTAL = 15; // zoveel vragen krijgt elk team, willekeurig gekozen uit de hele lijst
+function kqOrder() { if (!Array.isArray(st.quizOrder) || !st.quizOrder.length) { const a = KQ.map((_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } st.quizOrder = a.slice(0, Math.min(KQ_AANTAL, KQ.length)); save(); } return st.quizOrder; }
+const kqNextIdx = () => kqOrder().find(i => !(i in (st.quiz || {})));
+const quizGoed = () => Object.values(st.quiz || {}).filter(Boolean).length;
+const KQ_SEC = 15;
+function kqActive() { const a = st.quizAt; return a && !(a.i in (st.quiz || {})) ? a : null; }
+function kquizHtml() {
+  st.quiz = st.quiz || {}; const ord = kqOrder(); const N = ord.length; const done = ord.filter(i => i in st.quiz).length; const goed = quizGoed(); const pq = P.quiz || 5;
+  const head = `<div class="row"><b class="big" style="flex:1">🎄 Kerstquiz</b><span class="badge ok">${goed} goed · +${goed * pq}</span></div>`;
+  const fb = ui.kqFb || '';
+  if (done >= N) return `<div class="panel kq">${head}${fb}<p>Alle ${N} vragen gedaan. Jullie hebben er ${goed} goed: <b>+${goed * pq} punten</b> als opwarmertje. Nu wachten op het startsein!</p></div>`;
+  const act = kqActive();
+  if (!act) return `<div class="panel kq">${head}<p class="small mut">Wachten? Speel alvast mee. ${N} vragen, elk goed antwoord: <b>+${pq}</b>. Je hebt <b>${KQ_SEC} seconden</b> per vraag, dus geen tijd om op te zoeken! Fout of te laat kost niets. Bij het startsein stopt de quiz.</p>
+    <div class="qbar"><i style="width:${done / N * 100}%"></i></div>${fb}
+    <button class="btn gold" id="kqNext" type="button">${done ? `Volgende vraag (${done + 1} van ${N})` : 'Start de kerstquiz'}</button></div>`;
+  const [q, opts] = KQ[act.i]; const left = Math.max(0, Math.ceil((act.at + KQ_SEC * 1000 - Date.now()) / 1000));
+  return `<div class="panel kq">${head}
+  <div class="row"><span class="se small" style="flex:1">Vraag ${ord.indexOf(act.i) + 1} van ${N}</span><span class="kqsec" id="kqsec">${left}</span></div>
+  <div class="qbar"><i id="kqt" style="width:${left / KQ_SEC * 100}%"></i></div>
+  <b style="font-size:18px">${esc(q)}</b>
+  <div class="opts">${opts.map((o, n) => `<button class="btn ghost" data-kq="${n}" type="button">${esc(o)}</button>`).join('')}</div></div>`;
+}
+function kqAnswer(n) {
+  const act = kqActive(); if (!act || !waiting()) return; const i = act.i;
+  const late = Date.now() > act.at + KQ_SEC * 1000 + 300; const ok = !late && n === KQ[i][2];
+  st.quiz[i] = ok; st.quizAt = null; save();
+  const goodAns = esc(KQ[i][1][KQ[i][2]]);
+  ui.kqFb = ok ? `<div class="msg win">Goed! +${P.quiz || 5}</div>` : `<div class="msg bad">${late ? 'Tijd is om!' : 'Helaas.'} Het goede antwoord was: <b>${goodAns}</b>.</div>`;
+  if (ok) toast(`Goed! +${P.quiz || 5}`, true);
+  kqPaint();
+}
+function kqPaint() { const box = document.getElementById('kquiz'); if (box) { box.innerHTML = kquizHtml(); bindKquiz(); } }
+function bindKquiz() {
+  document.querySelectorAll('[data-kq]').forEach(b => b.onclick = () => kqAnswer(+b.dataset.kq));
+  const nx = document.getElementById('kqNext'); if (nx) nx.onclick = () => { const i = kqNextIdx(); if (i === undefined || !waiting()) return; st.quizAt = { i, at: Date.now() }; ui.kqFb = ''; save(); kqPaint(); };
+}
+function kqTick() {
+  const act = kqActive(); const el = document.getElementById('kqsec'); if (!act || !el) return;
+  const ms = act.at + KQ_SEC * 1000 - Date.now(); const left = Math.max(0, Math.ceil(ms / 1000));
+  el.textContent = left; el.classList.toggle('late', left <= 5);
+  const bar = document.getElementById('kqt'); if (bar) bar.style.width = Math.max(0, ms / (KQ_SEC * 10)) + '%';
+  if (ms <= 0) kqAnswer(-1);
+}
+
+/* ---------- uitleg en wachten op het startsein ---------- */
+function uitlegHtml() {
+  const stp = [
+    ['⏱', `Jullie hebben <b>${CONFIG.duurMinuten} minuten</b>. De klok start voor alle teams tegelijk, bij het startsein.`],
+    ['🔎', 'Ga naar een kamer, scan de QR-code bij de deur en los de opdracht op. Een goede code levert een letter op: <b>+' + P.kamer + '</b>.'],
+    ['✋', `Fout antwoord: <b>${P.fout}</b>. Na drie fouten moeten jullie 30 seconden wachten.`],
+    ['💡', `Vast? Koop een hint (<b>${P.hint}</b>) of stel een vraag aan de spelleiders (<b>${CONFIG.punten.vraag || -15}</b> als we antwoorden).`],
+    ['🎁', `Elf letters? Kraak de kluis (<b>+${P.kluis}</b>) en vind de kerstman. Elke minuut die over is: <b>+${P.perMinuutOver}</b>.`],
+    ['☕', `Bonus: Operatie Chocomel in lokaal ${esc(CONFIG.bonusLokaal)}. Je prijs haal je op in lokaal ${esc(CONFIG.barLokaal)}.`]];
+  return `<div class="panel uitleg"><b class="big">Zo werkt het</b>${stp.map(([i, t], n) => `<div class="stap"><span class="ic" aria-hidden="true">${i}</span><span>${t}</span></div>`).join('')}<p class="mut small">Fictieve missie. Blijf in de speelruimtes, loop rustig en laat alles heel.</p></div>`;
+}
+function viewWait() {
+  const left = live.startAt ? Math.ceil((live.startAt - srvNow()) / 1000) : null;
+  app.innerHTML = `
+  <span class="kick">Team ${pad(st.team.nr)} staat klaar</span>
+  <h2>${esc(st.team.name)}</h2>
+  <div class="panel wait">${left > 0
+    ? `<span class="se">De missie start over</span><div id="cd" class="cd" aria-live="off">${left >= 60 ? `${Math.floor(left / 60)}:${pad(left % 60)}` : left}</div><span class="mut small">Zet je geluid aan. Bij nul gaat de klok lopen.</span>`
+    : `<div class="bell" aria-hidden="true">🔔</div><b class="big">Wacht op het startsein</b><p class="mut">De spelleiders starten het aftellen. Op deze telefoon zie je dan precies wanneer jullie mogen beginnen.</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>`}</div>
+  <div id="kquiz">${kquizHtml()}</div>
+  ${uitlegHtml()}`;
+  bindKquiz();
+}
+
 /* ---------- overzicht ---------- */
 function tilesHtml() {
-  return `<div class="tiles">${S.map(s => { const v = st.solved[s.nr]; return `<div class="tile${v ? ' on' : ''}"><b>${v ? esc(v.l) : ''}</b><small>${s.nr}</small></div>`; }).join('')}</div>`;
+  return `<div class="tiles">${S.map(s => { const v = st.solved[s.nr]; return `<div class="tile${v ? ' on' : ''}"><b>${v ? `<span>${esc(v.l)}</span>` : ''}</b><small>${s.nr}</small></div>`; }).join('')}</div>`;
 }
 function viewHome() {
   const n = solvedCount(); const b = st.bonus;
   app.innerHTML = `
+  ${ui.go && Date.now() - ui.go < 4000 ? '<div class="gobanner pop">GO! De klok loopt.</div>' : ''}
   <span class="kick">Rechercheportaal</span>
   <h2>Jullie onderzoek</h2>
+  ${live.conflict ? `<form class="panel" id="takeForm" style="border-color:var(--red)"><b>Dit teamnummer is al in gebruik</b><p class="small">${esc(live.conflict)} Hebben jullie een overdrachtcode van de spelleider? Vul die hier in, dan gaan jullie verder waar je was.</p><input id="tcode" placeholder="Overdrachtcode" autocomplete="off" style="text-transform:uppercase"><button class="btn" type="submit">Verder op deze telefoon</button><div id="tfb"></div></form>` : ''}
+  ${live.rank ? `<div class="msg" style="background:#1d2530;text-align:center">Live stand: jullie staan op plek <b style="color:var(--gold)">${live.rank}</b> van ${live.teams}</div>` : ''}
+  ${st.done ? '' : `<div class="panel" style="flex-direction:row;align-items:center;gap:14px">
+    <div style="flex:1"><span class="mut small">Tijd over</span><div id="bigclock" class="se" style="font-size:34px;color:var(--gold);line-height:1.1">--:--</div></div>
+    <div style="text-align:right"><span class="mut small">Punten</span><div class="big">${score()}</div><span class="small mut">tijdbonus nu <b id="tbonus" style="color:var(--gold)">+${tijdbonus()}</b></span></div></div>
+  <p class="mut small">Elke kamer +${P.kamer}. Fout antwoord ${P.fout}. Hint ${P.hint}. Hoe sneller jullie de kluis kraken, hoe groter de tijdbonus.</p>`}
   <div class="panel">
     <div class="row"><b style="flex:1">${n} van 11 bewijsstukken</b><a class="small" href="#kluis">Naar de kluis</a></div>
     ${tilesHtml()}
@@ -233,12 +523,55 @@ function viewHome() {
       <span class="t"><b>${s.nr} · ${esc(s.title)}</b><span>${esc(loc(s.nr))}</span></span>
       <span class="badge${st.solved[s.nr] ? ' ok' : ''}">${st.solved[s.nr] ? 'Opgelost' : 'Open'}</span>
     </a>`).join('')}
+    <a class="card" href="#vragen"><span class="t" style="padding:6px"><b>Vraag aan de spelleiders</b><span>Vastgelopen? Stel een vraag. Een antwoord kost ${CONFIG.punten.vraag} punten.</span></span><span class="badge${unread() ? ' ok' : ''}">${unread() ? unread() + ' nieuw' : 'Vraag'}</span></a>
     <a class="card" href="#chocomel">
       <img src="img/chocomel.jpg" alt="" loading="lazy">
       <span class="t"><b>Bonus · Operatie Chocomel</b><span>Lokaal ${esc(CONFIG.bonusLokaal)}</span></span>
       <span class="badge${b.step ? ' ok' : ''}">${b.stopped || b.step === 3 ? 'Klaar' : b.step ? `${b.step}/3` : 'Bonus'}</span>
     </a>
   </div>`;
+  bindTakeover();
+}
+
+function bindTakeover() {
+  const f = document.getElementById('takeForm'); if (!f) return;
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const d = await api('takeover', { nr: st.team.nr, code: document.getElementById('tcode').value.trim() });
+      st.token = d.token; st.team = { name: d.name, nr: d.nr }; if (d.state && d.state.start) st.start = d.state.start;
+      for (const [k, v] of Object.entries((d.state && d.state.detail) || {})) st.solved[k] = v;
+      for (const k of (d.state && d.state.hints) || []) st.hints[k] = true;
+      st.fouten = Math.max(st.fouten || 0, (d.state && d.state.fouten) || 0);
+      live.conflict = ''; save(); toast('Welkom terug!', true); sync(); render();
+    } catch (er) { document.getElementById('tfb').innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
+  });
+}
+
+/* ---------- vragen ---------- */
+function viewVragen() {
+  const qs = live.questions || []; const rooms = S.map(s => `<option value="${s.nr}" ${st.lastRoom === s.nr ? 'selected' : ''}>${s.nr} · ${esc(s.title)}</option>`).join('');
+  app.innerHTML = `
+  <a href="#home" class="small">‹ Overzicht</a>
+  <div><span class="kick">Rechtstreeks naar de spelleiders</span><h2>Vraag stellen</h2></div>
+  ${live.ok === false ? '<div class="msg bad">Geen verbinding met het hoofdbureau. Loop even naar een spelleider.</div>' : `
+  <form class="panel" id="qForm">
+    <label for="qroom">Over welke kamer?</label>
+    <select id="qroom"><option value="">Algemeen</option>${rooms}<option value="bonus">Operatie Chocomel</option></select>
+    <label for="qtext">Jullie vraag</label>
+    <textarea id="qtext" maxlength="400" placeholder="Bijv. We hebben alle ballen gevonden, maar welke volgorde?"></textarea>
+    <button class="btn" type="submit">Verstuur vraag</button>
+    <p class="mut small">Een antwoord kost ${CONFIG.punten.vraag} punten. Is jullie vraag niet te beantwoorden, dan kost het niets.</p>
+    <div id="qfb" aria-live="polite"></div>
+  </form>`}
+  <div class="list">${qs.map(q => `<div class="panel" style="gap:6px"><span class="small mut">${q.room ? (q.room === 'bonus' ? 'Operatie Chocomel' : 'Kamer ' + esc(q.room)) : 'Algemeen'} · ${new Date(q.created).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}</span><b>${esc(q.text)}</b>${q.status === 'open' ? '<span class="badge">Wacht op antwoord…</span>' : `<div class="msg ${q.status === 'afgewezen' ? '' : 'win'}" style="${q.status === 'afgewezen' ? 'background:#1d2530' : ''}">${esc(q.answer || (q.status === 'afgewezen' ? 'Daar kunnen we niets over zeggen.' : ''))}</div>`}</div>`).join('')}</div>`;
+  if (unread() && st.token) api('seen', { token: st.token }).then(() => { (live.questions || []).forEach(q => { if (q.status !== 'open') q.seen = 1; }); paintChrome(); }).catch(() => {});
+  const f = document.getElementById('qForm'); if (!f) return;
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); const text = document.getElementById('qtext').value.trim(); if (!text) return;
+    try { if (!st.token) await sync(); await api('question', { token: st.token, room: document.getElementById('qroom').value, text }); toast('Vraag verstuurd', true); await sync(); render(); }
+    catch (er) { document.getElementById('qfb').innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
+  });
 }
 
 /* ---------- station ---------- */
@@ -248,8 +581,7 @@ function viewStation(nr) {
   const audio = nr === '08' && CONFIG.audio08 ? `<audio controls src="${esc(CONFIG.audio08)}" style="width:100%"></audio>` : '';
   app.innerHTML = `
   <a href="#home" class="small">‹ Overzicht</a>
-  <div><span class="kick">Kamer ${s.nr} · ${esc(loc(nr))}</span><h2>${esc(s.title)}</h2></div>
-  <img class="photo" src="${s.img}" alt="">
+  <div class="hero"><img src="${s.img}" alt=""><span class="num">${s.nr}</span>${v ? '<span class="ok">Opgelost</span>' : ''}<div class="cap"><span class="kick">Kamer ${s.nr} · ${esc(loc(nr))}</span><h2>${esc(s.title)}</h2></div></div>
   <p>${esc(s.task)}</p>${audio}
   ${v ? `
     <div class="paper reveal pop"><b>${esc(v.l)}</b><span><strong>Bewijsstuk ${s.nr} gevonden.</strong><br>${esc(v.p)}</span></div>
@@ -258,22 +590,28 @@ function viewStation(nr) {
     <form class="panel" id="codeForm">
       <label for="code">${esc(s.label)}</label>
       <input id="code" class="code" inputmode="${/^\d+$/.test(s.ph) ? 'numeric' : 'text'}" autocomplete="off" placeholder="${esc(s.ph)}" maxlength="12" ${blk ? 'disabled' : ''}>
-      <div class="row"><button type="button" class="btn ghost" id="hintBtn" style="flex:0 0 auto;width:auto">Hint</button><button class="btn" type="submit" ${blk ? 'disabled' : ''}>Controleer code</button></div>
+      <div class="row"><button type="button" class="btn ghost" id="hintBtn" style="flex:0 0 auto;width:auto">${st.hints[nr] ? 'Hint' : 'Hint kopen (' + P.hint + ')'}</button><button class="btn" type="submit" ${blk ? 'disabled' : ''}>Controleer code</button></div>
       <div id="hint" class="msg ${st.hints[nr] ? '' : 'hide'}" style="background:#1d2530">Hint: ${esc(s.hint)}</div>
       <div id="fb" aria-live="polite"></div>
       <div class="msg bad ${blk ? '' : 'hide'}" data-block="${nr}">${blk ? `Te veel foute pogingen. Wacht nog ${blk} seconden en overleg met je team.` : ''}</div>
-    </form>`}`;
+    </form>
+    ${live.ok === false ? '' : `<a class="small" href="#vragen">Vastgelopen? Stel een vraag aan de spelleiders (${P.vraag} punten als we antwoorden)</a>`}`}`;
   if (v) return;
-  document.getElementById('hintBtn').onclick = () => { st.hints[nr] = true; save(); document.getElementById('hint').classList.remove('hide'); };
+  const hb = document.getElementById('hintBtn');
+  hb.onclick = () => {
+    if (st.hints[nr]) { document.getElementById('hint').classList.remove('hide'); return; }
+    if (!ui.hintAsk) { ui.hintAsk = true; hb.textContent = `Zeker? ${P.hint} punten`; return; }
+    st.hints[nr] = true; save(); ui.hintAsk = false; hb.textContent = 'Hint'; toast(`${P.hint} punten`, false); document.getElementById('hint').classList.remove('hide'); tick();
+  };
   document.getElementById('codeForm').addEventListener('submit', async e => {
     e.preventDefault(); if (blockedFor(nr)) return;
     const inp = document.getElementById('code'); const val = inp.value; if (!norm(val)) return;
     if (await hashOf(nr, val) === s.h) {
       const d = await decrypt(nr, val, s.e);
-      st.solved[nr] = { l: d.l, p: d.p, at: Date.now() }; st.wrong[nr] = { n: 0 }; save(); render();
+      st.solved[nr] = { l: d.l, p: d.p, at: Date.now() }; st.wrong[nr] = { n: 0 }; save(); toast(`+${P.kamer} punten`, true); render();
     } else {
-      noteWrong(nr); inp.classList.add('bad');
-      document.getElementById('fb').innerHTML = `<div class="msg bad">Dat klopt niet. Geen bewijsstuk vrijgegeven. Overleg nog eens met je team.</div>`;
+      noteWrong(nr); inp.classList.add('bad'); toast(`${P.fout} punten`, false); tick();
+      document.getElementById('fb').innerHTML = `<div class="msg bad">Dat klopt niet: ${P.fout} punten. Overleg nog eens met je team.</div>`;
       if (blockedFor(nr)) render();
     }
   });
@@ -291,6 +629,7 @@ function viewKluis() {
     ${tilesHtml()}
     <p class="mut small">Elke letter hoort bij het nummer van zijn kamer. Alle elf samen vormen de plek waar de kerstman zit.</p>
   </div>
+  ${scoreTable()}
   ${n ? `<div class="list">${S.filter(s => st.solved[s.nr]).map(s => `<div class="card" style="min-height:0;padding:10px 12px"><span class="se" style="color:var(--gold)">${s.nr}</span><span class="t"><span style="color:var(--ink);font-size:15px">${esc(st.solved[s.nr].p)}</span></span></div>`).join('')}</div>` : ''}
   ${st.done ? `<a class="btn gold" href="#gevonden">Jullie hebben de kerstman gevonden</a>` : `
   <form class="panel" id="finalForm">
@@ -303,22 +642,22 @@ function viewKluis() {
   const f = document.getElementById('finalForm'); if (!f) return;
   f.addEventListener('submit', async e => {
     e.preventDefault(); const val = document.getElementById('fin').value; if (!norm(val)) return;
-    if (await hashOf('FINAL', val) === DATA.final.h) { const d = await decrypt('FINAL', val, DATA.final.e); st.done = { at: Date.now(), p: d.p, word: norm(val) }; save(); location.hash = 'gevonden'; }
-    else { noteWrong('FINAL'); document.getElementById('fb').innerHTML = `<div class="msg bad">Daar is hij niet. Kijk nog eens goed naar de volgorde van de letters.</div>`; if (blockedFor('FINAL')) render(); }
+    if (await hashOf('FINAL', val) === DATA.final.h) { const d = await decrypt('FINAL', val, DATA.final.e); const at = Date.now(); st.done = { at, p: d.p, word: norm(val), bonus: tijdbonus(at) }; save(); location.hash = 'gevonden'; }
+    else { noteWrong('FINAL'); toast(`${P.fout} punten`, false); tick(); document.getElementById('fb').innerHTML = `<div class="msg bad">Daar is hij niet (${P.fout} punten). Kijk nog eens goed naar de volgorde van de letters.</div>`; if (blockedFor('FINAL')) render(); }
   });
 }
-function viewFound() {
+async function viewFound() {
   if (!st.done) return viewKluis();
-  const used = st.done.at - st.start;
+  const used = st.done.at - st.start; const sc = score(); const code = await scoreCode(st.team.nr, sc);
   app.innerHTML = `
   <span class="kick">Missie volbracht</span>
   <h1>GEVONDEN!</h1>
   <div class="tape" aria-hidden="true"></div>
   <img class="photo" src="img/finale.jpg" alt="De kerstman in het bergingshok">
   <div class="paper pop"><span class="se">${esc(st.done.word)}</span><p class="big">${esc(st.done.p)}</p></div>
-  <div class="panel"><div class="row"><span style="flex:1">Tijd nodig</span><b class="se" style="color:var(--gold);font-size:22px">${fmt(used)}</b></div>
-  <div class="row"><span style="flex:1">Hints gebruikt</span><b>${Object.keys(st.hints).length}</b></div></div>
-  <p class="mut small">Laat dit scherm zien aan de spelleiders.</p>`;
+  <div class="paper" style="align-items:center;text-align:center"><span>Eindscore team ${pad(st.team.nr)}</span><div class="codebox" style="font-size:44px">${sc}</div><span class="small">Tijd nodig ${fmt(used)} · controlecode <b class="se">${code}</b></span></div>
+  ${scoreTable()}
+  <p class="mut small">Laat dit scherm zien aan de spelleiders in de hal.</p>`;
 }
 
 /* ---------- Operatie Chocomel ---------- */
@@ -378,11 +717,12 @@ async function finishQuiz(inTime) {
   if (ok) for (let i = 0; i < 5; i++) { if (await hashOf('Q' + i, String(b.quiz.picks[i])) !== QOK[i]) { ok = false; break; } }
   b.quiz.done = true; b.quiz.ok = ok; if (ok) b.step = 3; save(); render();
 }
-const QOK = ["f47794c7dcde4eb4babd4ea73265fb4f2fda6f1e42c44cdeee4a79df65cd3754", "08f16700ebd127d95d175c2845b642add9a0b2062940b0180caa48a62c40975a", "6c32ba9323ffbbee0edb935bcd2d1fd7e9f3acc0d1173a35c2361c4ef2c7742d", "73fd66a8922aac70a2792ef8a235cb0f5cabf7809cfe70f907cf478d1f3111f8", "b6bcdf6db21ad4258986e83397425eb0b97a91807385d50b139813f342298028"];
+const QOK = ["8ca4577a4760fee7db19e4116b1bce57ead6ac95f1724cc4a8470bbf6752234e", "960653a2ed239ffeacd40acaadf64f0a6a26a43d3deb775d67e76dd9b62b708f", "4fb6923ac057eb9eb1bcfc004091a9a1a0003680d02cc97391225b2d02d2706e", "93cdd6d41171ec31d1561f850cff784e63000be405fc08d9f7013010ecd69ff8", "4436d5b3edce3f08f468c3cb4049d76ffff075e38483e2513e1301da22fe16ab"];
 
 /* ---------- Chocomelbar ---------- */
 function barList() { try { return JSON.parse(localStorage.getItem(KEY + '-bar') || '[]'); } catch (e) { return []; } }
 function viewBar() {
+  if (!unlocked) return viewBeheer();
   const list = barList();
   app.innerHTML = `
   <span class="kick">Lokaal ${esc(CONFIG.barLokaal)}</span><h2>Chocomelbar</h2>
@@ -398,11 +738,12 @@ function viewBar() {
     const m = raw.match(/^CHOCO-?(\d{1,2})-?(CKS|CK|C)-?([0-9A-F]{3})$/);
     const step = m ? TIER.indexOf(m[2]) : -1;
     if (!m || step < 1 || (await barCode(+m[1], step)) !== `CHOCO-${pad(m[1])}-${m[2]}-${m[3]}`) { fb.innerHTML = `<div class="msg bad">Deze code is niet geldig. Controleer of hij goed is overgetypt.</div>`; return; }
-    const code = `CHOCO-${pad(m[1])}-${m[2]}-${m[3]}`; const used = barList().includes(code);
+    const code = `CHOCO-${pad(m[1])}-${m[2]}-${m[3]}`; let used = barList().includes(code), server = false;
+    try { const d = await api('admin/redeem', { code, check: true }, pinValue); server = true; used = used || !!d.already; } catch (er) {}
     fb.innerHTML = `<div class="${used ? 'msg bad' : 'paper pop'}"><b>${used ? 'Let op: deze code is al eens uitgegeven.' : `Team ${pad(m[1])} heeft gewonnen:`}</b>
       <div class="prizes" style="margin-top:6px">${PRIZE.map(([n, ic], i) => `<div class="prize${i < step ? ' won' : ''}"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[ic]}"/></svg><b>${n}</b><small>${i < step ? 'Geven' : 'Niet'}</small></div>`).join('')}</div>
       ${used ? '' : `<button class="btn" id="give" type="button" style="margin-top:8px">Uitgegeven</button>`}</div>`;
-    const g = document.getElementById('give'); if (g) g.onclick = () => { const l = barList(); l.push(code); try { localStorage.setItem(KEY + '-bar', JSON.stringify(l)); } catch (er) {} render(); };
+    const g = document.getElementById('give'); if (g) g.onclick = async () => { const l = barList(); l.push(code); try { localStorage.setItem(KEY + '-bar', JSON.stringify(l)); } catch (er) {} if (server) { try { await api('admin/redeem', { code, nr: +m[1], tier: m[2] }, pinValue); } catch (er) {} } toast('Uitgegeven', true); render(); };
   });
 }
 
@@ -410,21 +751,26 @@ function viewBar() {
 function viewBeheer() {
   if (!unlocked) {
     app.innerHTML = `<h2>Beheer</h2><form class="panel" id="pinForm"><label for="pin">Pincode</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><button class="btn" type="submit">Open</button><div id="fb"></div></form>`;
-    document.getElementById('pinForm').addEventListener('submit', e => { e.preventDefault(); if (document.getElementById('pin').value === CONFIG.pin) { unlocked = true; render(); } else document.getElementById('fb').innerHTML = `<div class="msg bad">Onjuiste pincode.</div>`; });
+    document.getElementById('pinForm').addEventListener('submit', e => { e.preventDefault(); if (document.getElementById('pin').value === CONFIG.pin) { unlocked = true; pinValue = CONFIG.pin; render(); } else document.getElementById('fb').innerHTML = `<div class="msg bad">Onjuiste pincode.</div>`; });
     return;
   }
   app.innerHTML = `
   <h2>Beheer</h2>
   <div class="panel"><b>Dit apparaat</b>
     <p>${st.team ? `${esc(st.team.name)} · team ${pad(st.team.nr)} · ${solvedCount()}/11 opgelost · bonus ${st.bonus.step}/3${st.done ? ' · kerstman gevonden' : ''}` : 'Nog geen team gestart.'}</p>
+    ${waiting() ? '<button class="btn gold" id="forceStart">Dit team nu laten starten (zonder startsein)</button>' : ''}
     <button class="btn ghost" id="reset">${ui.confirmReset ? 'Zeker weten? Alle voortgang op deze telefoon gaat weg. Tik nog een keer.' : 'Telefoon resetten voor een nieuw team'}</button></div>
   <div class="panel"><b>Toegang</b>
     <p class="small">${Date.now() >= new Date(CONFIG.openVanaf).getTime() ? 'De app is open voor iedereen.' : `De app is dicht tot ${esc(CONFIG.openVanaf.replace('T', ' '))}.`} Op deze telefoon: <strong>${testOpen() ? 'open om te testen' : 'volgt de openingstijd'}</strong>.</p>
     <button class="btn ghost" id="testBtn">${testOpen() ? 'Testmodus op deze telefoon uitzetten' : 'Deze telefoon openzetten om te testen'}</button></div>
   <div class="list">
+    <a class="card" href="beheer.html" target="_blank" rel="noopener"><span class="t"><b>Hoofdbureau (live)</b><span>Stand, vragen, teams, Chocomelbar en instellingen</span></span></a>
     <a class="card" href="#qr"><span class="t"><b>QR-codes printen</b><span>Eén per kamer en voor de bonusmissie</span></span></a>
     <a class="card" href="#bar"><span class="t"><b>Chocomelbar</b><span>Codes van teams controleren</span></span></a>
   </div>
+  <form class="panel" id="scoreForm"><b>Score controleren</b><p class="small mut">Vul teamnummer, eindscore en controlecode van het scherm "Gevonden!" in.</p>
+    <div class="row"><input id="sn" inputmode="numeric" placeholder="Team" aria-label="Teamnummer"><input id="ss" inputmode="numeric" placeholder="Score" aria-label="Eindscore"><input id="sc" placeholder="Code" aria-label="Controlecode" style="text-transform:uppercase"></div>
+    <button class="btn ghost" type="submit">Controleer</button><div id="sfb" aria-live="polite"></div></form>
   <form class="panel" id="genForm"><b>Antwoord wijzigen</b><p class="small mut">Maak hier de versleutelde regel voor een nieuw antwoord. Plak de uitkomst bij die kamer in de data (velden h en e).</p>
     <label for="gk">Kamer</label><select id="gk">${S.map(s => `<option>${s.nr}</option>`).join('')}</select>
     <label for="ga">Nieuw antwoord</label><input id="ga" autocomplete="off">
@@ -432,7 +778,9 @@ function viewBeheer() {
     <label for="gp">Tekst bewijsstuk</label><input id="gp" autocomplete="off">
     <button class="btn ghost" type="submit">Maak regel</button><textarea id="gout" readonly style="width:100%;min-height:90px;border-radius:12px;background:#0f141b;color:#fff;border:1px solid var(--line);padding:10px;font:13px monospace" aria-label="Uitkomst"></textarea></form>`;
   document.getElementById('testBtn').onclick = () => { try { if (testOpen()) localStorage.removeItem(KEY + '-test'); else localStorage.setItem(KEY + '-test', '1'); } catch (e) {} render(); };
+  const fs = document.getElementById('forceStart'); if (fs) fs.onclick = () => { st.start = Date.now(); save(); sync(); location.hash = st.pending || 'home'; st.pending = null; save(); };
   document.getElementById('reset').onclick = () => { if (ui.confirmReset) { st = fresh(); save(); ui = {}; location.hash = 'beheer'; render(); } else { ui.confirmReset = true; render(); } };
+  document.getElementById('scoreForm').addEventListener('submit', async e => { e.preventDefault(); const ok = (await scoreCode(+document.getElementById('sn').value, +document.getElementById('ss').value)) === document.getElementById('sc').value.trim().toUpperCase(); document.getElementById('sfb').innerHTML = ok ? '<div class="msg win">Klopt: deze score is echt.</div>' : '<div class="msg bad">Klopt niet: score of code is aangepast of verkeerd overgetypt.</div>'; });
   document.getElementById('genForm').addEventListener('submit', async e => { e.preventDefault(); const k = gk.value, a = ga.value; document.getElementById('gout').value = `h: "${await hashOf(k, a)}",\ne: "${await encrypt(k, a, { l: gl.value.toUpperCase(), p: gp.value })}"`; });
   const gk = document.getElementById('gk'), ga = document.getElementById('ga'), gl = document.getElementById('gl'), gp = document.getElementById('gp');
 }
@@ -450,6 +798,7 @@ function viewQR() {
 }
 
 render();
+loadConfig();
 }
 </script>
 </body>

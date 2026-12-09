@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live stand · Santa is gejat!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: feestelijk, warm, voor een volle hal; weinig woorden, grote cijfers
+   IDEA: de stand als kerstboom vol cadeaus; elk team een bal of een cadeaulabel
+   PICTURE: nachtblauwe kerstavond, sneeuw, lichtsnoer, gouden podium van kerstballen
+   COLOUR and TYPE: nachtblauw, kerstrood, dennengroen, goud, crème; Anton, Special Elite, Inter
+   LAYOUT: kop met tijd, links podium top 3, rechts de rest als labels, onder een omroepband */
+:root{--night:#07101c;--red:#d72638;--deep:#7d1020;--green:#1f6b44;--pine:#145233;--gold:#f2c14e;--paper:#f6eedc;--ink:#14110f;--mut:#b9c3cf}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:#fff;font:600 1.1vw/1.35 Inter,system-ui,sans-serif;overflow:hidden;cursor:none}
+.bg{position:fixed;inset:0;background:url(img/cover.jpg) center/cover;filter:blur(6px) brightness(.32) saturate(1.2);transform:scale(1.06)}
+.bg2{position:fixed;inset:0;background:radial-gradient(ellipse at 50% -10%,#2a3f6255 0,transparent 55%),radial-gradient(ellipse at 50% 120%,#d7263833 0,transparent 55%),linear-gradient(180deg,#07101caa,#07101cee)}
+canvas#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.stage{position:relative;z-index:2;height:calc(100vh - 4.2vw);display:flex;flex-direction:column;padding:3.2vw 3vw 0}
+.tickwrap{position:fixed;left:0;right:0;bottom:0;z-index:3}
+[data-mode=game] .holly{display:none}
+/* lichtsnoer */
+.garland{position:fixed;top:0;left:0;right:0;height:3vw;z-index:6;pointer-events:none}
+.garland svg{width:100%;height:100%}
+.bulb{animation:tw 1.8s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+/* hulst in de hoeken */
+.holly{position:fixed;width:11vw;z-index:4;pointer-events:none;opacity:.95}
+.holly.l{left:-1.5vw;bottom:3.4vw;transform:rotate(8deg)}
+.holly.r{right:-1.5vw;bottom:3.4vw;transform:scaleX(-1) rotate(8deg)}
+/* kop */
+.head{display:flex;align-items:flex-end;gap:2vw;margin-bottom:1.6vw}
+.title{flex:1}
+.title h1{margin:0;font:400 5.4vw/0.95 Anton,Impact,sans-serif;letter-spacing:.01em;background:linear-gradient(180deg,#fff6d8 0,#f2c14e 55%,#d48f1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .35vw 0 #8e1323) drop-shadow(0 .8vw 1.4vw #000a)}
+.title .sub{font:1.5vw 'Special Elite',monospace;color:#ffd9a8;margin-top:.5vw}
+.title .sub b{color:var(--gold);font-weight:400}
+.chips{display:flex;gap:1vw}
+.chip{background:#ffffff10;border:.12vw solid #ffffff26;border-radius:1.2vw;padding:.8vw 1.4vw;text-align:center;backdrop-filter:blur(4px);box-shadow:0 .6vw 1.6vw #0006}
+.chip small{display:block;font:1vw 'Special Elite',monospace;color:var(--mut)}
+.chip b{display:block;font:400 3vw/1.05 Anton,Impact,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.chip.time b{color:var(--gold)}
+.chip.low b{color:#ff8a95}
+/* spel */
+.main{flex:1;display:grid;grid-template-columns:36% 1fr;gap:2.4vw;min-height:0;padding-bottom:1.2vw}
+.podium{display:flex;flex-direction:column;gap:1.2vw;min-height:0}
+.p{position:relative;display:flex;align-items:center;gap:1.4vw;border-radius:1.6vw;padding:1.2vw 1.6vw;background:linear-gradient(135deg,#1b2a3fcc,#0f1826cc);border:.14vw solid #ffffff22;box-shadow:0 1vw 2.4vw #0008;transition:transform .6s}
+.p.r1{flex:1.35;background:linear-gradient(135deg,#5c0c18e6,#2a0a12e6);border:.2vw solid var(--gold);box-shadow:0 0 3vw #f2c14e44,0 1vw 2.4vw #0009}
+.p.r2,.p.r3{flex:1}
+.orn{position:relative;flex:none;width:7vw;height:7vw;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 3.6vw Anton,Impact,sans-serif;color:#fff;text-shadow:0 .2vw 0 #0006}
+.r1 .orn{width:8.4vw;height:8.4vw;font-size:4.6vw}
+.orn::before{content:"";position:absolute;top:-.9vw;left:50%;width:2.2vw;height:1.3vw;transform:translateX(-50%);border-radius:.3vw;background:linear-gradient(90deg,#9b7a2a,#f2d27a,#9b7a2a)}
+.orn::after{content:"";position:absolute;top:18%;left:20%;width:26%;height:18%;border-radius:50%;background:#ffffff70;transform:rotate(-30deg)}
+.o1{background:radial-gradient(circle at 35% 30%,#fff1b8,#f2c14e 40%,#b07a14 100%);color:#5a3a00;text-shadow:none}
+.o2{background:radial-gradient(circle at 35% 30%,#ffffff,#cfd6de 45%,#7d8794 100%);color:#2a3240;text-shadow:none}
+.o3{background:radial-gradient(circle at 35% 30%,#ffd0a8,#c98a4b 45%,#7a4b1e 100%);color:#3d2208;text-shadow:none}
+.pinfo{flex:1;min-width:8vw;display:flex;flex-direction:column;gap:.4vw}
+.pname{font:400 2.3vw/1.05 Anton,Impact,sans-serif;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r1 .pname{font-size:2.7vw;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pmeta{font-size:1.05vw;color:var(--mut)}
+.pscore{flex:none;font:400 3.6vw/1 Anton,Impact,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;text-align:right}
+.r1 .pscore{font-size:4.2vw}
+.pscore small{display:block;font:1vw 'Special Elite',monospace;color:var(--mut);text-align:right}
+.found{white-space:nowrap;display:inline-flex;align-items:center;gap:.4vw;background:var(--gold);color:var(--ink);border-radius:999px;padding:.2vw .8vw;font-weight:700;font-size:1vw;align-self:flex-start}
+.dots{display:flex;gap:.35vw}
+.dots i{width:.85vw;height:.85vw;border-radius:50%;background:#ffffff1f}
+.dots i.on{background:var(--gold);box-shadow:0 0 .5vw #f2c14e}
+.dots i.on:nth-child(3n+2){background:#ff5a6a;box-shadow:0 0 .5vw #ff5a6a}
+.dots i.on:nth-child(3n){background:#5fe39a;box-shadow:0 0 .5vw #5fe39a}
+/* rest van de stand */
+.list{display:grid;grid-auto-rows:minmax(0,1fr);gap:.7vw;min-height:0;align-content:start}
+.list.two{grid-template-columns:1fr 1fr;column-gap:1.2vw}
+.tag{position:relative;display:grid;grid-template-columns:3.2vw 1fr auto auto;align-items:center;gap:1vw;background:var(--paper);color:var(--ink);border-radius:.8vw 1.4vw 1.4vw .8vw;padding:.55vw 1.2vw .55vw 2.2vw;box-shadow:0 .25vw 0 #c9b68f,0 .7vw 1.4vw #0007;transition:background .4s}
+.tag::before{content:"";position:absolute;left:.75vw;top:50%;width:.75vw;height:.75vw;margin-top:-.375vw;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 .12vw #c9b68f}
+.tag:nth-child(odd){transform:rotate(-.25deg)}.tag:nth-child(even){transform:rotate(.25deg)}
+.tag .rk{font:400 1.9vw Anton,Impact,sans-serif;color:var(--deep);text-align:center}
+.tag .nm{font:700 1.35vw Inter;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag .nm small{font:400 .9vw 'Special Elite',monospace;color:#7d6a4a;margin-left:.5vw}
+.tag .dots i{background:#00000018;width:.7vw;height:.7vw}
+.tag .sc{font:400 2vw Anton,Impact,sans-serif;color:var(--deep);font-variant-numeric:tabular-nums;min-width:5vw;text-align:right}
+.tag.gold{background:#ffe7a6}
+.bump{animation:bump 1.4s ease-out}
+@keyframes bump{0%{box-shadow:0 0 0 .4vw var(--gold),0 0 3vw var(--gold)}100%{}}
+.plus{position:absolute;right:1vw;top:-1vw;font:400 1.8vw Anton,Impact,sans-serif;color:var(--gold);text-shadow:0 .2vw 0 #000a;animation:up 2s ease-out forwards;pointer-events:none}
+@keyframes up{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-3vw)}}
+/* omroepband */
+.ticker{position:relative;z-index:3;height:4.2vw;background:linear-gradient(180deg,#7d1020,#5a0b17);border-top:.25vw solid var(--gold);display:flex;align-items:center;overflow:hidden}
+.ticker .lbl{flex:none;height:100%;display:flex;align-items:center;padding:0 1.6vw;background:var(--gold);color:var(--ink);font:400 1.8vw Anton,Impact,sans-serif;letter-spacing:.02em}
+.ticker .run{white-space:nowrap;font:600 1.5vw Inter;padding-left:100%;animation:run 38s linear infinite}
+.ticker .run span{margin-right:5vw}.ticker .run span::before{content:"❄  ";color:var(--gold)}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+/* wachten en aftellen */
+.center{flex:1;display:grid;grid-template-columns:1fr 34vw;gap:3vw;align-items:center;min-height:0;padding-bottom:2vw}
+.wait h2{margin:0;font:400 4.6vw/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 .4vw 0 #8e1323}
+.wait p{font-size:1.6vw;color:#dfe5ec;max-width:46vw;margin:1.2vw 0 2vw}
+.names{display:flex;flex-wrap:wrap;gap:.8vw;max-height:26vw;overflow:hidden}
+.names span{background:var(--paper);color:var(--ink);border-radius:.6vw 1.2vw 1.2vw .6vw;padding:.5vw 1.1vw .5vw 1.7vw;font:700 1.2vw Inter;position:relative;box-shadow:0 .25vw 0 #c9b68f}
+.names span::before{content:"";position:absolute;left:.55vw;top:50%;width:.55vw;height:.55vw;margin-top:-.275vw;border-radius:50%;background:var(--night)}
+.cd{font:400 22vw/0.9 Anton,Impact,sans-serif;color:#fff;text-shadow:0 1.2vw 0 #8e1323,0 0 6vw #f2c14e66;font-variant-numeric:tabular-nums}
+.cd.pulse{animation:cdp .9s ease-out}
+@keyframes cdp{0%{transform:scale(1.15);color:var(--gold)}100%{transform:scale(1)}}
+.go{font:400 16vw/0.9 Anton,Impact,sans-serif;color:var(--gold);text-shadow:0 1.2vw 0 #8e1323,0 0 6vw #f2c14e}
+.tree{width:100%;height:auto;max-height:64vh;filter:drop-shadow(0 1.5vw 2vw #000a)}
+.tree .light{animation:tw 1.4s ease-in-out infinite alternate}
+.tree .star{transform-origin:50% 50%;animation:star 3s ease-in-out infinite}
+@keyframes star{50%{filter:drop-shadow(0 0 1.2vw #f2c14e)}}
+.offline{position:fixed;right:1vw;bottom:5vw;z-index:7;background:#000a;border-radius:.6vw;padding:.4vw .8vw;font-size:.9vw;color:#ffb3ba}
+@media (prefers-reduced-motion:reduce){.bulb,.tree .light,.tree .star,.ticker .run,.cd.pulse,.bump,.plus{animation:none}.ticker .run{padding-left:2vw}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div><div class="bg2" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="garland" aria-hidden="true" id="garland"></div>
+<svg class="holly l" viewBox="0 0 200 160" aria-hidden="true"><g id="hollyG"><path d="M20 150 C60 90 90 80 150 60 C120 90 100 110 90 150 Z" fill="#1f6b44"/><path d="M40 140 C70 60 110 40 180 30 C140 70 120 100 110 140 Z" fill="#145233"/><path d="M60 120 c-10-30 10-50 30-60 c-5 20 5 40 -5 60 z" fill="#2c8a5a"/><circle cx="96" cy="118" r="12" fill="#d72638"/><circle cx="116" cy="126" r="11" fill="#b81d2f"/><circle cx="104" cy="138" r="10" fill="#e2384a"/><circle cx="92" cy="114" r="3" fill="#fff8"/><circle cx="112" cy="122" r="3" fill="#fff8"/></g></svg>
+<svg class="holly r" viewBox="0 0 200 160" aria-hidden="true"><use href="#hollyG"/></svg>
+<div class="stage" id="stage"></div><div class="tickwrap" id="tick"></div>
+<div class="offline" id="off" hidden>Verbinding kwijt, probeer opnieuw…</div>
+<script>
+{
+const API = new URL('api/board', location.href.split('#')[0].split('?')[0]).href;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let d = null, offset = 0, mode = '', prev = {}, goUntil = 0;
+const srvNow = () => Date.now() + offset;
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return s >= 60 ? `${Math.floor(s / 60)}:${pad(s % 60)}` : String(s); };
+
+/* lichtsnoer */
+(function () {
+  const n = 26, cols = ['#ffd76a', '#ff4d5e', '#7fd1ff', '#7dff9e', '#ffb347'];
+  let path = 'M0 6 ', bulbs = '';
+  for (let i = 0; i < n; i++) { const x0 = i * 100 / n, x1 = (i + 1) * 100 / n; path += `Q${(x0 + x1) / 2} 26 ${x1} 6 `; const c = cols[i % 5]; bulbs += `<g class="bulb" style="animation-delay:${(i * .29) % 1.8}s"><rect x="${(x0 + x1) / 2 - .35}" y="14.5" width=".7" height="2.4" fill="#2b3a2f"/><ellipse cx="${(x0 + x1) / 2}" cy="20.5" rx=".9" ry="3.4" fill="${c}"/><ellipse cx="${(x0 + x1) / 2}" cy="20.5" rx="2.2" ry="5" fill="${c}" opacity=".25"/></g>`; }
+  document.getElementById('garland').innerHTML = `<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="#1f6b44" stroke-width=".5"/>${bulbs}</svg>`;
+})();
+
+/* sneeuw */
+(function () {
+  const c = document.getElementById('snow'), x = c.getContext('2d'); let W, H, flakes = [];
+  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; flakes = Array.from({ length: Math.round(W / 9) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.6 + .6, s: Math.random() * .6 + .25, w: Math.random() * 2 * Math.PI })); };
+  size(); addEventListener('resize', size);
+  const draw = () => { x.clearRect(0, 0, W, H); x.fillStyle = '#ffffff'; for (const f of flakes) { x.globalAlpha = .35 + f.r / 6; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill(); } };
+  if (reduce) { draw(); return; }
+  const step = () => { for (const f of flakes) { f.y += f.s * (H / 700); f.w += .01; f.x += Math.sin(f.w) * .4; if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; } } draw(); requestAnimationFrame(step); };
+  step();
+})();
+
+/* kerstboom, optioneel met teamnamen als ballen */
+function treeSvg() {
+  const lights = [], cols = ['#ffd76a', '#ff4d5e', '#7fd1ff', '#7dff9e'];
+  const balls = [[150, 120, '#d72638'], [118, 170, '#f2c14e'], [182, 178, '#cfd6de'], [95, 240, '#d72638'], [150, 225, '#7fd1ff'], [205, 245, '#f2c14e'], [75, 315, '#f2c14e'], [130, 300, '#cfd6de'], [180, 320, '#d72638'], [228, 305, '#7dff9e']];
+  for (let i = 0; i < 26; i++) { const t = i / 25, y = 80 + t * 260, half = 22 + t * 105, xx = 150 + Math.sin(i * 2.4) * half * .9; lights.push(`<circle class="light" cx="${xx.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${cols[i % 4]}" style="animation-delay:${(i * .23) % 1.4}s"/>`); }
+  return `<svg class="tree" viewBox="0 0 300 420" aria-hidden="true">
+  <defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2c8a5a"/><stop offset="1" stop-color="#0f4128"/></linearGradient><radialGradient id="bl" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="150" cy="398" rx="120" ry="14" fill="#000" opacity=".35"/>
+  <rect x="132" y="350" width="36" height="42" rx="4" fill="#6b3f1f"/>
+  <path d="M150 40 L70 150 L105 150 L50 245 L95 245 L28 345 L272 345 L205 245 L250 245 L195 150 L230 150 Z" fill="url(#tg)"/>
+  <path d="M150 40 L70 150 L105 150 L50 245 L95 245 L28 345 L150 345 Z" fill="#000" opacity=".12"/>
+  <path d="M95 150 Q150 175 205 150 M75 245 Q150 280 225 245" stroke="#f2c14e" stroke-width="3" fill="none" opacity=".8"/>
+  ${balls.map(([cx, cy, f]) => `<circle cx="${cx}" cy="${cy}" r="11" fill="${f}"/><circle cx="${cx}" cy="${cy}" r="11" fill="url(#bl)"/>`).join('')}
+  ${lights.join('')}
+  <g class="star"><path d="M150 8 l9 20 22 2 -17 14 6 22 -20 -12 -20 12 6 -22 -17 -14 22 -2z" fill="#f2c14e" stroke="#fff3c2" stroke-width="1.5"/></g>
+  <g><rect x="56" y="352" width="46" height="34" rx="3" fill="#d72638"/><rect x="76" y="352" width="6" height="34" fill="#f2c14e"/><rect x="56" y="364" width="46" height="6" fill="#f2c14e"/>
+  <rect x="196" y="358" width="40" height="28" rx="3" fill="#1f6b44"/><rect x="213" y="358" width="6" height="28" fill="#f6eedc"/><rect x="196" y="368" width="40" height="6" fill="#f6eedc"/></g></svg>`;
+}
+
+const header = (chips = '') => `<div class="head"><div class="title"><h1>SANTA IS GEJAT!</h1><div class="sub">Live stand · <b>Albeda TLC</b> · Zuster Hennekeplein</div></div><div class="chips">${chips}</div></div>`;
+
+function paintWait() {
+  const names = d.teams.slice().sort((a, b) => a.nr - b.nr);
+  document.getElementById('stage').innerHTML = header() + `<div class="center"><div class="wait">
+    <h2>Wacht op het startsein</h2>
+    <p>Bekijk de introfilm op je telefoon, meld je team aan en speel alvast de kerstquiz. Zo meteen tellen we samen af.</p>
+    <div class="sub" style="font:1.4vw 'Special Elite',monospace;color:var(--gold);margin-bottom:1vw">${names.length === 1 ? '1 team staat klaar' : names.length + ' teams staan klaar'}</div>
+    <div class="names">${names.map(t => `<span>${esc(t.name)}</span>`).join('')}</div></div>
+    <div>${treeSvg()}</div></div>`;
+}
+function paintCountdown() {
+  document.getElementById('stage').innerHTML = header() + `<div class="center"><div class="wait" style="text-align:center">
+    <h2 style="font-size:3.4vw">De missie start over</h2><div class="cd" id="cd">${fmt(d.startAt - srvNow())}</div>
+    <p style="margin:1vw auto 0">${d.teams.length} teams · ${d.duurMinuten} minuten · vind de kerstman</p></div><div>${treeSvg()}</div></div>`;
+}
+function paintGo() { document.getElementById('stage').innerHTML = header() + `<div class="center" style="grid-template-columns:1fr"><div style="text-align:center"><div class="go">GO!</div><div class="sub" style="font:2vw 'Special Elite';color:#fff">De klok loopt. Succes, rechercheurs!</div></div></div>`; }
+
+function dots(n) { return `<span class="dots">${Array.from({ length: 11 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`; }
+function chips() {
+  const found = d.teams.filter(t => t.doneAt).length;
+  const end = d.startAt ? d.startAt + d.duurMinuten * 60000 : null; const left = end ? end - srvNow() : null;
+  return `<div class="chip time ${left !== null && left < 600000 ? 'low' : ''}"><small>Nog te spelen</small><b id="left">${left === null ? '–' : left > 0 ? fmt(left) : '0:00'}</b></div>
+  <div class="chip"><small>Kerstman gevonden</small><b>${found}<span style="font-size:.55em;color:var(--mut)"> / ${d.teams.length}</span></b></div>`;
+}
+function paintGame() {
+  const t = d.teams; const top = t.slice(0, 3), rest = t.slice(3, 21);
+  const pod = top.map((x, i) => `<div class="p r${i + 1}" data-nr="${x.nr}"><div class="orn o${i + 1}">${i + 1}</div>
+    <div class="pinfo"><div class="pname">${esc(x.name)}</div>${x.doneAt ? '<span class="found">🎅 Kerstman gevonden!</span>' : `<div class="pmeta">${x.solved} van 11 kamers</div>${dots(x.solved)}`}</div>
+    <div class="pscore">${x.total}<small>punten</small></div></div>`).join('');
+  const list = rest.map((x, i) => `<div class="tag ${x.doneAt ? 'gold' : ''}" data-nr="${x.nr}"><span class="rk">${i + 4}</span><span class="nm">${esc(x.name)}${x.doneAt ? '<small>🎅 gevonden</small>' : ''}</span>${dots(x.solved)}<span class="sc">${x.total}</span></div>`).join('');
+  document.getElementById('stage').innerHTML = header(chips()) + `<div class="main"><div class="podium">${pod || '<p style="font-size:1.6vw">Nog geen teams.</p>'}</div>
+    <div class="list ${rest.length > 9 ? 'two' : ''}" style="grid-template-rows:repeat(${Math.max(rest.length > 9 ? Math.ceil(rest.length / 2) : rest.length, 6)},minmax(0,1fr))">${list}</div></div>`;
+  // punten erbij laten oplichten
+  for (const x of t) { const was = prev[x.nr]; if (was !== undefined && x.total > was) { const el = document.querySelector(`[data-nr="${x.nr}"]`); if (el) { el.classList.add('bump'); const p = document.createElement('span'); p.className = 'plus'; p.textContent = '+' + (x.total - was); el.appendChild(p); } } prev[x.nr] = x.total; }
+}
+let lastTick = '';
+function paintTicker() { const h = ticker(); if (h !== lastTick) { lastTick = h; document.getElementById('tick').innerHTML = h; } }
+function ticker() {
+  const t = d.teams; const lines = [];
+  if (d.omroep) lines.push(esc(d.omroep));
+  if (t[0] && mode === 'game') lines.push(`Aan kop: ${esc(t[0].name)} met ${t[0].total} punten`);
+  const found = t.filter(x => x.doneAt); if (found.length) lines.push(`${esc(found.sort((a, b) => a.doneAt - b.doneAt)[0].name)} vond als eerste de kerstman`);
+  lines.push('Fout antwoord −10 · hint −25 · vraag aan de spelleiders −15', 'Snel zijn levert tijdbonus op: +5 per minuut die over is', 'Om 11.45 uur verzamelt iedereen hier in de hal', 'Operatie Chocomel: bonusmissie in lokaal 004, prijs ophalen in 005');
+  return `<div class="ticker"><span class="lbl">${d.omroep ? 'OMROEP' : 'NIEUWS'}</span><div class="run">${lines.map(l => `<span>${l}</span>`).join('')}</div></div>`;
+}
+function decide() {
+  if (!d) return;
+  const now = srvNow(); let m;
+  if (!d.startAt) m = 'wait'; else if (d.startAt > now) m = 'count'; else if (now < goUntil) m = 'go'; else m = 'game';
+  return m;
+}
+function paint(force) {
+  const m = decide(); if (!m) return;
+  if (m === 'count' && mode === 'count' && !force) return;
+  if (mode === 'count' && m === 'game') { goUntil = Date.now() + 4000; mode = 'go'; document.body.dataset.mode = 'go'; paintTicker(); return paintGo(); }
+  if (m === 'go' && mode === 'go') return;
+  mode = m; document.body.dataset.mode = m; ({ wait: paintWait, count: paintCountdown, go: paintGo, game: paintGame })[m](); paintTicker();
+}
+async function load() {
+  try { const r = await fetch(API, { cache: 'no-store' }); d = await r.json(); offset = d.serverTime - Date.now(); document.getElementById('off').hidden = true; paint(mode !== 'count'); }
+  catch (e) { document.getElementById('off').hidden = false; }
+}
+setInterval(() => {
+  if (!d) return;
+  const cd = document.getElementById('cd');
+  if (mode === 'count') { const ms = d.startAt - srvNow(); if (ms <= 0) { paint(); return; } const t = fmt(ms); if (cd && cd.textContent !== t) { cd.textContent = t; cd.classList.remove('pulse'); void cd.offsetWidth; cd.classList.add('pulse'); } }
+  if (mode === 'go' && Date.now() > goUntil) { mode = 'game'; document.body.dataset.mode = 'game'; paintGame(); paintTicker(); }
+  const lf = document.getElementById('left'); if (lf && d.startAt) { const ms = d.startAt + d.duurMinuten * 60000 - srvNow(); lf.textContent = ms > 0 ? fmt(ms) : '0:00'; }
+}, 250);
+load(); setInterval(load, 5000);
+document.addEventListener('dblclick', () => { try { document.documentElement.requestFullscreen(); } catch (e) {} });
+}
+</script>
+</body>
+</html>
