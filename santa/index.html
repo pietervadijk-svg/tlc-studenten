@@ -189,7 +189,7 @@ const CONFIG = {
   bonusLokaal: '004',
   barLokaal: '005',
   aantalTeams: 20,
-  punten: { kamer: 100, kluis: 200, fout: -10, hint: -25, perMinuutOver: 5, quiz: 5 }, // puntentelling
+  punten: { kamer: 100, kluis: 200, fout: -10, hint: -25, perMinuutOver: 5, quiz: 5, letter: -100 }, // puntentelling
   ruimtes: { '01':'', '02':'', '03':'', '04':'', '05':'', '06':'', '07':'', '08':'', '09':'', '10':'', '11':'' } // bijv. '1.12'
 };
 /* ================================================== */
@@ -296,11 +296,12 @@ function paintChrome() {
 const P = CONFIG.punten;
 function tijdbonus(at) { const left = st.start + CONFIG.duurMinuten * 60000 - (at || Date.now()); return Math.max(0, Math.floor(left / 60000)) * P.perMinuutOver; }
 function scoreParts() {
-  const n = solvedCount(), h = Object.keys(st.hints).length, f = st.fouten || 0;
+  const n = solvedCount(), h = Object.keys(st.hints).filter(k => !/^L/.test(k)).length, lg = Object.keys(st.hints).filter(k => /^L/.test(k)).length, f = st.fouten || 0;
   const parts = [
     ['Opgeloste kamers', n + ' × ' + P.kamer, n * P.kamer],
     ['Fout antwoord', f + ' × ' + P.fout, f * P.fout],
     ['Hints gebruikt', h + ' × ' + P.hint, h * P.hint]];
+  if (lg) parts.push(['Letters gekocht', lg + ' × ' + P.letter, lg * P.letter]);
   if (quizGoed()) parts.push(['Kerstquiz', quizGoed() + ' × ' + (P.quiz || 5), quizGoed() * (P.quiz || 5)]);
   if (st.done) { parts.push(['Kluis gekraakt', '', P.kluis]); parts.push(['Tijdbonus', P.perMinuutOver + ' per minuut over', st.done.bonus || 0]); }
   if (live.score && live.score.vragen) parts.push(['Vragen beantwoord', (live.score.vragen / P.vraag) + ' × ' + P.vraag, live.score.vragen]);
@@ -605,7 +606,7 @@ function viewStation(nr) {
     <div class="paper reveal pop"><b>${esc(v.l)}</b><span><strong>Bewijsstuk ${s.nr} gevonden.</strong><br>${esc(v.p)}</span></div>
     <a class="btn" href="#home">Naar de volgende kamer</a>
   ` : cl ? `
-    <div class="panel closedroom"><b class="big">Kamer gesloten</b><p>${cl.why === 'tijd' ? 'De tijd is om.' : 'Dat antwoord was fout.'} Deze kamer is dicht voor jullie team. Ga snel door naar een andere kamer!</p><p class="mut small">De letter van deze kamer mist nu. In de kluis kunnen jullie hem later kopen voor ${P.hint} punten.</p></div>
+    <div class="panel closedroom"><b class="big">Kamer gesloten</b><p>${cl.why === 'tijd' ? 'De tijd is om.' : 'Dat antwoord was fout.'} Deze kamer is dicht voor jullie team. Ga snel door naar een andere kamer!</p><p class="mut small">De letter van deze kamer mist nu. In de kluis kunnen jullie hem later raden, of kopen voor ${P.letter} punten.</p></div>
     <a class="btn" href="#home">Naar een andere kamer</a>
   ` : !opened ? `
     <div class="panel startroom"><div class="row"><span class="roommin">${roomMin(nr)}</span><div style="flex:1"><b class="big">minuten voor deze kamer</b><p class="small" style="margin:4px 0 0">Tik pas op start als jullie in de kamer staan. Jullie hebben één kans: fout of te laat betekent dat de kamer dichtgaat en jullie naar een andere kamer gaan.</p></div></div>
@@ -655,7 +656,7 @@ function viewKluis() {
     <div class="qbar"><i style="width:${n / 11 * 100}%"></i></div>
     ${tilesHtml()}
     <p class="mut small">Elke letter hoort bij het nummer van zijn kamer. Alle elf samen vormen de plek waar de kerstman zit.</p>
-    ${missing.length && !st.done ? `<p class="small">Letters gemist? Raad het woord, of koop een letter voor ${P.hint} punten:</p><div class="row" style="flex-wrap:wrap">${missing.map(s => `<button class="btn ghost" data-buy="${s.nr}" type="button" style="width:auto;flex:0 0 auto">Letter ${s.nr}</button>`).join('')}</div>` : ''}
+    ${missing.length && !st.done ? `<p class="small">Letters gemist? Raad het woord (fout ${P.fout}), of koop een letter voor <b>${P.letter} punten</b>. Dat is duur: raden loont meestal meer!</p><div class="row" style="flex-wrap:wrap">${missing.map(s => `<button class="btn ghost" data-buy="${s.nr}" type="button" style="width:auto;flex:0 0 auto">Letter ${s.nr}</button>`).join('')}</div>` : ''}
   </div>
   ${scoreTable()}
   ${n ? `<div class="list">${S.filter(s => st.solved[s.nr]).map(s => `<div class="card" style="min-height:0;padding:10px 12px"><span class="se" style="color:var(--gold)">${s.nr}</span><span class="t"><span style="color:var(--ink);font-size:15px">${esc(st.solved[s.nr].p)}</span></span></div>`).join('')}</div>` : ''}
@@ -667,7 +668,7 @@ function viewKluis() {
     <div id="fb" aria-live="polite"></div>
     <div class="msg bad ${blk ? '' : 'hide'}" data-block="FINAL">${blk ? `Te veel foute pogingen. Wacht nog ${blk} seconden.` : ''}</div>
   </form>`}`;
-  document.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { const nr = b.dataset.buy; if (ui.buy !== nr) { ui.buy = nr; b.textContent = `Zeker? ${P.hint}`; return; } st.hints['L' + nr] = true; ui.buy = null; save(); toast(`${P.hint} punten`, false); render(); });
+  document.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { const nr = b.dataset.buy; if (ui.buy !== nr) { ui.buy = nr; b.textContent = `Zeker? ${P.letter}`; return; } st.hints['L' + nr] = true; ui.buy = null; save(); toast(`${P.letter} punten`, false); render(); });
   const f = document.getElementById('finalForm'); if (!f) return;
   f.addEventListener('submit', async e => {
     e.preventDefault(); const val = document.getElementById('fin').value; if (!norm(val)) return;

@@ -314,7 +314,7 @@ function paintSpel(m) {
     <div class="row"><button class="btn" type="submit">Opslaan</button><button class="btn ${c.forceOpen ? 'ghost' : 'gold'}" type="button" id="force">${c.forceOpen ? 'Weer volgens tijd openen' : 'Nu openen voor iedereen'}</button></div>
     <span class="small mut">Nu: ${data.open ? 'open' : 'dicht'}.</span></form>
   <form class="panel ribbon" id="ptForm"><h2 style="font-size:24px">Punten</h2><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px">
-    ${num('kamer', P.kamer, 'Kamer goed')}${num('kluis', P.kluis, 'Kluis gekraakt')}${num('perMinuutOver', P.perMinuutOver, 'Bonus per minuut')}${num('fout', P.fout, 'Fout antwoord')}${num('hint', P.hint, 'Hint kopen')}${num('vraag', P.vraag, 'Vraag beantwoord')}${num('quiz', P.quiz ?? 5, 'Kerstquiz goed')}</div>
+    ${num('kamer', P.kamer, 'Kamer goed')}${num('kluis', P.kluis, 'Kluis gekraakt')}${num('perMinuutOver', P.perMinuutOver, 'Bonus per minuut')}${num('fout', P.fout, 'Fout antwoord')}${num('hint', P.hint, 'Hint kopen')}${num('vraag', P.vraag, 'Vraag beantwoord')}${num('quiz', P.quiz ?? 5, 'Kerstquiz goed')}${num('letter', P.letter ?? -100, 'Letter kopen (kluis)')}</div>
     <button class="btn" type="submit">Opslaan</button><span class="small mut">Telefoons nemen de nieuwe waarden over bij herladen; de stand rekent meteen opnieuw.</span></form>
   <form class="panel ribbon" id="rmForm"><h2 style="font-size:24px">Lokalen</h2><div class="grid" style="grid-template-columns:repeat(2,1fr);gap:8px">
     ${Object.keys(ROOMS).filter(k => k !== 'bonus').map(k => `<label class="small">${k} · ${ROOMS[k]}<br><input data-r="${k}" value="${esc(c.ruimtes[k] || '')}" placeholder="bijv. 1.12" style="width:100%"></label>`).join('')}

@@ -222,7 +222,7 @@ function ticker() {
   if (t[0] && mode === 'game') lines.push(`Aan kop: ${esc(t[0].name)} met ${t[0].total} punten`);
   const found = t.filter(x => x.doneAt); if (found.length) lines.push(`${esc(found.sort((a, b) => a.doneAt - b.doneAt)[0].name)} vond als eerste de kerstman`);
   lines.push('🏆 De prijs: een bioscoopbon voor iedereen in het winnende team!');
-  lines.push('Fout antwoord −10 · hint −25 · vraag aan de spelleiders −15', 'Snel zijn levert tijdbonus op: +5 per minuut die over is', 'Om 11.45 uur verzamelt iedereen hier in de hal', 'Operatie Chocomel: bonusmissie in lokaal 004, prijs ophalen in 005');
+  lines.push('Fout antwoord −10 · hint −25 · vraag aan de spelleiders −15 · letter kopen in de kluis −100', 'Snel zijn levert tijdbonus op: +5 per minuut die over is', 'Om 11.45 uur verzamelt iedereen hier in de hal', 'Operatie Chocomel: bonusmissie in lokaal 004, prijs ophalen in 005');
   return `<div class="ticker"><span class="lbl">${d.omroep ? 'OMROEP' : 'NIEUWS'}</span><div class="run">${lines.map(l => `<span>${l}</span>`).join('')}</div></div>`;
 }
 function decide() {
