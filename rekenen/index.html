@@ -79,13 +79,13 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
 /* raadsel */
 .lessen{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
 .lessen .pill{flex:none;scroll-snap-align:start}
-.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,3vw,32px);margin-top:18px;align-items:start}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);margin-top:18px;align-items:start}
 .rcard h2{font-size:clamp(30px,3.6vw,44px)}
 .rq{font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.4;margin:18px 0 24px;max-width:36ch}
 .rvis{margin:-6px 0 24px}
 .sq{display:grid;grid-template-columns:repeat(3,64px);width:max-content}
 .sq i{width:64px;height:64px;border:4px solid var(--blue);margin:-2px}
-.think{position:sticky;top:16px}
+.rnav{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.trow>div{min-width:0;overflow-wrap:anywhere}.trow>button,.trow>.tag{flex-shrink:0;white-space:nowrap}
 .think h3{font-size:20px;margin-bottom:14px}
 .think b{display:block;font-weight:800;font-size:48px;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums;margin:6px 0 14px}
 .think p{font-size:15px;color:var(--muted);margin:14px 0 0}
@@ -513,15 +513,8 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
       <div class="row"><button class="btn alt" id="hb">Geef een hint</button><button class="btn" id="ab">Toon het antwoord</button></div>
       <div class="fb" id="hint" hidden></div>
       <div class="fb" id="ans" hidden></div>
+      <div class="row rnav"><button class="btn alt sm" id="pv">Vorig raadsel</button><button class="btn alt sm" id="nx">Volgend raadsel</button></div>
     </article>
-    <aside class="card think">
-      <h3>Denktijd</h3>
-      <div class="bat"><div class="bin"><div class="f" id="tf" style="width:100%"></div></div></div>
-      <b id="tt">2:00</b>
-      <div class="row"><button class="btn sm" id="ts">Start</button><button class="btn alt sm" id="tr">Opnieuw</button></div>
-      <p>Eerst één minuut alleen nadenken, daarna overleggen met je buur.</p>
-      <div class="row" style="margin-top:16px"><button class="btn alt sm" id="pv">Vorig raadsel</button><button class="btn alt sm" id="nx">Volgend raadsel</button></div>
-    </aside>
   </div>
 </section>
 <section id="pS">
@@ -569,7 +562,6 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 5
       <div id="vgout" hidden><textarea id="vgcode" readonly rows="3" aria-label="Jouw voortgangscode"></textarea><div class="row"><button class="btn sm" id="vgcp">Kopieer de code</button><span class="note" id="vgmsg" role="status"></span></div><p class="note">Tip: mail de code naar jezelf of zet hem in een notitie. Maak een nieuwe code als je verder bent gekomen.</p></div>
       <details class="ovd" style="margin-top:10px"><summary>Code terugzetten</summary><textarea id="vgin" rows="3" placeholder="Plak hier je code" aria-label="Voortgangscode plakken"></textarea><button class="btn sm" id="vgzet">Zet mijn voortgang terug</button><p class="note" id="vgres" role="status"></p></details></div>
     <details class="ovd"><summary>Voor de docent</summary><p class="note" style="margin:4px 0 8px">Vul de docentcode in om 200 munten toe te voegen in deze browser.</p><div class="row"><input id="dcode" type="password" autocomplete="off" aria-label="Docentcode" style="font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)"><button class="btn sm" id="dgo">Voeg 200 munten toe</button></div><p class="note" id="dmsg"></p></details>
-    <p class="note">Laat dit overzicht aan je docent zien of maak er een screenshot van.</p>
   </section>
 </section>
 <section id="pD" hidden>
@@ -645,17 +637,12 @@ function showR(i){
   $('#hint').innerHTML=`<strong>Hint</strong><p></p>`;$('#hint').querySelector('p').textContent=r.h;
   $('#ans').innerHTML=`<strong></strong><p></p>`;$('#ans').querySelector('strong').textContent='Antwoord: '+r.a;$('#ans').querySelector('p').textContent=r.u;
   $('#les').querySelectorAll('button').forEach(b=>{const on=+b.dataset.i===i;b.setAttribute('aria-pressed',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})});
-  $('#pv').disabled=i===0;$('#nx').disabled=i===RS.length-1;resetT();paintRin(i);
+  $('#pv').disabled=i===0;$('#nx').disabled=i===RS.length-1;paintRin(i);
 }
 $('#hb').onclick=()=>{$('#hint').hidden=false};
 $('#ab').onclick=()=>{$('#ans').hidden=false;const g=store.get('raadsel-gezien',{})||{};if(!(store.get('raadsel-opgelost',{})||{})[les]){g[les]=true;store.set('raadsel-gezien',g)}};
 $('#pv').onclick=()=>les>0&&showR(les-1);
 $('#nx').onclick=()=>les<RS.length-1&&showR(les+1);
-const TT=120;let tl=TT,tOn=false,tI=null;
-function drawT(){$('#tt').textContent=Math.floor(tl/60)+':'+String(tl%60).padStart(2,'0');const f=$('#tf');f.style.width=(tl/TT*100)+'%';f.classList.toggle('low',tl<=TT*.2)}
-function resetT(){tOn=false;clearInterval(tI);tl=TT;$('#ts').textContent='Start';drawT()}
-$('#ts').onclick=()=>{if(tl===0)resetT();tOn=!tOn;$('#ts').textContent=tOn?'Pauze':'Verder';clearInterval(tI);if(tOn)tI=setInterval(()=>{tl--;if(tl<=0){tl=0;tOn=false;clearInterval(tI);$('#ts').textContent='Start'}drawT()},1000)};
-$('#tr').onclick=resetT;
 
 /* ---------- leerdoelen: opgave-generatoren ---------- */
 const G4=[
@@ -1226,7 +1213,7 @@ const CAT=[
  {k:'feest',n:'Feestdagen',slot:true,items:[{id:'kerstmuts',k:'hoofd',n:'Kerstmuts',p:40},{id:'rendier',k:'hoofd',n:'Rendieroortjes',p:35},{id:'kerst',k:'outfit',n:'Kerstpak',p:120},{id:'lampjes',k:'lampjes',n:'Kerstlampjes',p:60,d:'Om je avatar heen gewikkeld'},{id:'oliebol',k:'top',n:'Oliebollenhoodie',p:60,t:'hood',c:'#6FB3DF',pat:'oliebol',d:'Oud en nieuw'},{id:'vuurwerk',k:'top',n:'Vuurwerktrui',p:60,t:'trui',c:'#101a33',pat:'vuurwerk',d:'Oud en nieuw'},{id:'trui2027',k:'top',n:'2027-trui',p:55,t:'trui',c:'#c8102e',pat:'2027',d:'Oud en nieuw'},{id:'vwdiadeem',k:'hoofd',n:'Vuurwerkdiadeem',p:35,d:'Oud en nieuw'}]},
  {k:'dans',n:'Dansjes',slot:true,items:[{id:'zwaai',n:'Zwaaien',p:15,d:'Een vrolijke zwaai'},{id:'robot',n:'De Rekenmachine',p:50,d:'Stijve robotarmen'},{id:'shuffle',n:'Komma-Shuffle',p:60,d:'Snel voetenwerk'},{id:'pomp',n:'Procentenpomp',p:70,d:'Armen omhoog!'},{id:'wiebel',n:'Wortel-Wiebel',p:60,d:'Heen en weer wiebelen'},{id:'floss',n:'Breuken-Floss',p:80,d:'Armen heen en weer'},{id:'sprong',n:'Overwinningssprong',p:100,d:'Een sprong van blijdschap'},{id:'tijdbom',n:'Tikkende Tijdbom',p:90,d:'Armen zakken tik voor tik, net als een klok'}]},
  {k:'toppers',n:'Toppers',slot:true,items:[{id:'kroon',k:'hoofd',n:'Gouden kroon',p:400},{id:'scooter',k:'voertuig',n:'Scooter',p:450,d:'Staat naast je avatar'},{id:'fatbike',k:'voertuig',n:'Fatbike',p:400,d:'Staat naast je avatar'},{id:'step',k:'voertuig',n:'Elektrische step',p:350,d:'Staat naast je avatar'},{id:'goudxl',k:'ketting',n:'Gouden ketting XL',p:300},{id:'designer',k:'schoen',n:'Designer sneakers',p:300,t:'sneak',c:'#ece2cc',acc:'gr',d:'Groen, rood en beige'},{id:'designer',k:'tas',n:'Designer tas',p:300,d:'Met gouden details'},{id:'gaming',k:'headset',n:'Gaming-headset',p:250},{id:'hood-goud',k:'top',n:'Gouden Albeda-hoodie',p:500,t:'hood',c:'#d4a514',logo:true,d:'Limited edition'}]},
- {k:'mystery',n:'Mysterybox',items:[]},
+ {k:'mystery',n:'Titels',items:[]},
  {k:'beloning',n:'Beloningen',items:[]}];
 const DEF={sjaal:'geen',bouw:'gemiddeld',hoofdvorm:'ovaal',dans:'geen',voertuig:'geen',headset:'geen',sleeve:'geen',armtat:'geen',pols:'geen',baard:'geen',tas:'geen',lippen:'geen',ogen:'geen',wangen:'geen',lampjes:'geen',huisdier:'geen',oorbel:'geen',outfit:'geen',hand:'geen',lichaam:'m',huid:'s1',gezicht:'vrolijk',haar:'kort',haarkleur:'bruin',top:'tee-wit',broek:'jeans',schoen:'wit',hoodf:'geen',hoofd:'geen',bril:'geen',ketting:'geen',horloge:'geen'};
 const item=(k,id)=>{for(const c of CAT)for(const x of c.items)if((x.k||c.k)===k&&x.id===id)return x};
@@ -1393,53 +1380,31 @@ function spentTotal(){let t=0;const o=owned(),bt=store.get('betaald',{})||{};o.f
 const TITELS=[['g1','Reken er maar niet op','g'],['g2','Kan je rekenen?','g'],['g3','Komma-kampioen','g'],['g4','Telt voor twee','g'],['g5','Hier valt mee te rekenen','g'],['g6','Rekent op niemand','g'],
  ['z1','Leipe rekenaar','z'],['z2','Reken maar van YES!','z'],['z3','Breukenbreker','z'],['z4','Deelmeester','z'],['z5','Afrondingsartiest','z'],['z6','Keer op keer goed','z'],
  ['l1','Procentenprofessor','l'],['l2','Rekenlegende','l'],['l3','Ongeëvenaard ≠','l'],['l4','100% Rekenwonder','l']].map(([id,n,r])=>({id,n,r}));
-const TR={g:'Gewoon',z:'Zeldzaam',l:'Legendarisch'},MBPRIJS=75,MBKANS={bon:2,g:58.8,z:29.4,l:9.8};
+const TR={g:'Gewoon',z:'Zeldzaam',l:'Legendarisch'},MBPRIJS=75,TPRIJS={g:50,z:100,l:200};
 let mbLast='';
 const titOwned=()=>{const t=store.get('titels',[]);return Array.isArray(t)?t:[]};
 function paintTitle(){const id=store.get('titel-aan',''),t=TITELS.find(x=>x.id===id);{const tn=t?t.n:'';if(store.get('titel-naam','')!==tn)store.set('titel-naam',tn)}const nm=(store.get('pct4-naam','')||'').trim();
   ['#wstit','#ovtit'].forEach(sel=>{const el=$(sel);if(!el)return;if(!t){el.hidden=true;return}el.hidden=false;el.innerHTML=(sel==='#wstit'&&nm?`<b></b>`:'')+`<i class="${t.r}"></i>`;const b=el.querySelector('b');if(b)b.textContent=nm;el.querySelector('i').textContent=t.n})}
 function bonExtraMogelijk(){const bon=store.get('bonnen',[])||[];return bon.length+(+store.get('bon-extra',0)||0)<DOMS.length}
-function openMB(){
-  if(wallet()<MBPRIJS)return;const own=titOwned(),rest=TITELS.filter(t=>!own.includes(t.id));
-  if(!rest.length)return;
-  store.set('munten',wallet()-MBPRIJS);store.set('mb-gekocht',(+store.get('mb-gekocht',0)||0)+1);boekUitgave('_mysterybox',MBPRIJS);
-  const r=Math.random()*100;
-  if(r<MBKANS.bon&&bonExtraMogelijk()){store.set('bon-extra',(+store.get('bon-extra',0)||0)+1);mbLast='<b>Jackpot!</b> Je hebt een <b>bon voor 1 punt extra</b> op een rekentoets gewonnen. Kies bij Beloningen voor welke toets.';return {bon:true}}
-  let tier=r<MBKANS.bon+MBKANS.g?'g':r<MBKANS.bon+MBKANS.g+MBKANS.z?'z':'l';
-  let pool=rest.filter(t=>t.r===tier);if(!pool.length)pool=rest;
-  const t=pool[Math.floor(Math.random()*pool.length)];store.set('titels',[...own,t.id]);
-  if(!store.get('titel-aan',''))store.set('titel-aan',t.id);
-  mbLast=`Je hebt een nieuwe titel: <b>${t.n}</b> (${TR[t.r].toLowerCase()}).`+(store.get('titel-aan','')===t.id?' Hij staat nu onder je naam.':' Zet hem hieronder aan als je hem wilt laten zien.');
-  return {t};
-}
+function koopTitel(id){const t=TITELS.find(x=>x.id===id),own=titOwned();if(!t||own.includes(id))return false;const p=TPRIJS[t.r];if(wallet()<p)return false;
+  store.set('munten',wallet()-p);store.set('titels',[...own,id]);boekUitgave('_titels',p);store.set('titel-aan',id);
+  mbLast=`Gekocht! Je titel is nu <b>${t.n}</b>. Hij staat onder je naam en op de ranglijst.`;return true}
 function renderMB(w){
-  const own=titOwned(),rest=TITELS.filter(t=>!own.includes(t.id)),aan=store.get('titel-aan',''),kan=w>=MBPRIJS,klaar=!rest.length;
-  const box=`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="50" width="88" height="60" rx="6" fill="#005AA7"/><rect x="10" y="36" width="100" height="20" rx="5" fill="#0a6ac2"/><rect x="54" y="36" width="12" height="74" fill="#F39200"/><path d="M60 36 Q40 10 30 24 Q26 34 60 36 Q94 34 90 24 Q80 10 60 36Z" fill="#F39200"/><text x="60" y="92" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="34" fill="#fff">?</text></svg>`;
-  const act=klaar?`<span class="tag on">Je hebt alle titels verzameld! De Mysterybox is nu leeg.</span>`:kan?`<button class="btn sm buy" id="mbb">Open een Mysterybox voor ${MBPRIJS} munten</button>`:`<span class="tag">Nog ${MBPRIJS-w} munten nodig</span>`;
-  $('#wsitems').innerHTML=`<div class="mbox" id="mbx">${box}<div><b style="font-size:18px">Mysterybox</b><p class="wpr" style="margin:4px 0">${COIN(16)} ${MBPRIJS} munten per box. In elke box zit een titel die je onder je naam kunt zetten. Je krijgt nooit twee keer dezelfde titel.</p>
-   <table class="mbodds"><thead><tr><th>Wat zit erin?</th><th>Kans</th></tr></thead><tbody><tr><td>Gewone titel</td><td>59%</td></tr><tr><td>Zeldzame titel</td><td>29%</td></tr><tr><td>Legendarische titel</td><td>10%</td></tr><tr><td><b>Bon voor 1 punt extra op een rekentoets</b></td><td><b>2%</b></td></tr></tbody></table>
-   <p class="note"><b>Let op:</b> munten die je uitgeeft aan een Mysterybox tellen <b>niet</b> mee voor de bonnen bij Beloningen.</p>${act}${mbLast?`<div class="mbres" role="status">${mbLast}</div>`:''}</div></div>
-   <div class="tlist"><h3>Mijn titels (${own.length} van ${TITELS.length})</h3>${own.length?TITELS.filter(t=>own.includes(t.id)).map(t=>`<div class="trow${aan===t.id?' on':''}"><div><b>${t.n}</b><br><span>${TR[t.r]}</span></div>${aan===t.id?`<button class="btn alt sm" data-t="">Zet uit</button>`:`<button class="btn sm" data-t="${t.id}">Zet aan</button>`}</div>`).join(''):'<p class="note">Je hebt nog geen titels. Open een Mysterybox!</p>'}</div>`;
-  const mb=$('#mbb');if(mb)mb.onclick=()=>{mb.disabled=true;const res=openMB();paintWallet(false);paintTitle();renderShop();if(res)mbShow(res)};
+  const own=titOwned(),aan=store.get('titel-aan','');
+  const rij=t=>{const heb=own.includes(t.id),p=TPRIJS[t.r],nm=`<div><b>${t.n}</b><br><span>${TR[t.r]} · ${heb?'van jou':`${COIN(14)} ${p} munten`}</span></div>`;
+    const knop=heb?(aan===t.id?`<button class="btn alt sm" data-t="">Zet uit</button>`:`<button class="btn sm" data-t="${t.id}">Zet aan</button>`):w>=p?`<button class="btn sm buy" data-k="${t.id}">Koop voor ${p}</button>`:`<span class="tag">Nog ${p-w} munten nodig</span>`;
+    return `<div class="trow${aan===t.id?' on':''}${heb?'':' tkoop'}">${nm}${knop}</div>`};
+  $('#wsitems').innerHTML=`<div class="tlist tintro"><b style="font-size:18px">Titels</b><p class="wpr" style="margin:4px 0">Koop een titel met je munten. Je titel staat onder je naam en op de ranglijst. Je kunt steeds één titel aanzetten.</p>
+   <p class="note">Gewoon: ${TPRIJS.g} munten. Zeldzaam: ${TPRIJS.z} munten. Legendarisch: ${TPRIJS.l} munten.</p><p class="note"><b>Let op:</b> munten voor titels tellen <b>niet</b> mee voor de bonnen bij Beloningen.</p>${mbLast?`<div class="mbres" role="status">${mbLast}</div>`:''}</div>
+   <div class="tlist"><h3>Mijn titels (${own.length} van ${TITELS.length})</h3>${own.length?TITELS.filter(t=>own.includes(t.id)).map(rij).join(''):'<p class="note">Je hebt nog geen titels. Koop er hieronder een.</p>'}</div>
+   ${own.length<TITELS.length?`<div class="tlist"><h3>Te koop</h3>${['g','z','l'].map(r=>TITELS.filter(t=>t.r===r&&!own.includes(t.id))).flat().map(rij).join('')}</div>`:'<div class="tlist"><span class="tag on">Je hebt alle titels!</span></div>'}`;
+  $('#wsitems').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{b.disabled=true;if(koopTitel(b.dataset.k)){paintWallet(false);paintTitle()}renderShop()});
   $('#wsitems').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{store.set('titel-aan',b.dataset.t);mbLast='';paintTitle();renderShop()});
-}
-function mbShow(res){
-  const ov=document.createElement('div');ov.className='mbov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Mysterybox');
-  const t=res.t,cls=res.bon?'bon':t.r,kop=res.bon?'Jackpot!':t.r==='l'?'Legendarisch!':t.r==='z'?'Zeldzaam!':'Nieuwe titel!';
-  const conf=[...Array(28)].map((_,k)=>`<i style="--x:${(Math.cos(k*0.224)*(140+(k%5)*30)).toFixed(0)}px;--y:${(Math.sin(k*0.224)*(140+(k%4)*30)-40).toFixed(0)}px;--r:${k*47}deg;background:${['#F39200','#005AA7','#6FB3DF','#e8b41e','#c8102e'][k%5]}"></i>`).join('');
-  ov.innerHTML=`<div class="mbstage"><div class="mbbig"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="mbbody"><rect x="16" y="50" width="88" height="60" rx="6" fill="#005AA7"/><rect x="54" y="50" width="12" height="60" fill="#F39200"/><text x="60" y="94" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="34" fill="#fff">?</text></g><g class="mblid"><rect x="10" y="36" width="100" height="20" rx="5" fill="#0a6ac2"/><rect x="54" y="36" width="12" height="20" fill="#F39200"/><path d="M60 36 Q40 10 30 24 Q26 34 60 36 Q94 34 90 24 Q80 10 60 36Z" fill="#F39200"/></g></svg><div class="mbconf">${conf}</div></div>
-   <div class="mbwin ${cls}"><p class="mbkop">${kop}</p>${res.bon?`<p class="mbtit">Bon voor 1 punt extra</p><p class="mbsub">op een rekentoets naar keuze. Kies bij Beloningen voor welke toets.</p>`:`<p class="mbsub">Je nieuwe titel is</p><p class="mbtit"></p><p class="mbsub">${TR[t.r]}</p>`}<button class="btn buy" id="mbok">Verder</button></div></div>`;
-  if(!res.bon)ov.querySelector('.mbtit').textContent=t.n;
-  document.body.appendChild(ov);const prev=document.activeElement;
-  const close=()=>{ov.remove();document.removeEventListener('keydown',esc);if(prev&&prev.focus)prev.focus()};const esc=e=>{if(e.key==='Escape')close()};
-  document.addEventListener('keydown',esc);ov.querySelector('#mbok').onclick=close;
-  const rm=reduceMotion();requestAnimationFrame(()=>ov.classList.add('in'));
-  setTimeout(()=>{ov.classList.add('burst');setTimeout(()=>{ov.classList.add('win');ov.querySelector('#mbok').focus()},rm?0:450)},rm?50:1700);
 }
 const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function renderBon(w){
   const naam=(store.get('pct4-naam','')||'').trim(),bon=store.get('bonnen',[])||[],sp=spentTotal(),ex=+store.get('bon-extra',0)||0,nGewoon=bon.filter(b=>!b.mb).length,vrij=Math.min(DOMS.length,Math.floor(sp/BONGRENS)),kan=(nGewoon<vrij||ex>0)&&bon.length<DOMS.length,volgende=(nGewoon+1)*BONGRENS;
-  const intro=`<div class="wit bonit"><div class="bonic">+1</div><b>1 punt extra op een rekentoets</b><span class="wpr">Voor elke ${BONGRENS} munten die je in de webshop uitgeeft, krijg je 1 bon. Je kunt voor elk van de 5 domeintoetsen rekenen één bon krijgen.</span><span class="note">Je hebt ${fN(sp)} munten uitgegeven. Daarmee heb je ${vrij} ${vrij===1?'bon':'bonnen'} verdiend. Je hebt er ${bon.length} opgehaald.</span>${ex?`<span class="tag on">Je hebt ${ex===1?'een bon':ex+' bonnen'} gewonnen met de Mysterybox! Kies hieronder een toets.</span>`:''}<span class="note">Munten voor de Mysterybox tellen niet mee.</span>${bon.length>=DOMS.length?'<span class="tag on">Je hebt alle 5 bonnen!</span>':kan?'':`<div class="pbar" style="width:100%;max-width:360px"><i style="width:${Math.min(100,Math.round((sp-nGewoon*BONGRENS)/BONGRENS*100))}%"></i></div><span class="note">Nog ${fN(Math.max(0,volgende-sp))} munten uitgeven voor je volgende bon.</span>`}</div>`;
+  const intro=`<div class="wit bonit"><div class="bonic">+1</div><b>1 punt extra op een rekentoets</b><span class="wpr">Voor elke ${BONGRENS} munten die je in de webshop uitgeeft, krijg je 1 bon. Je kunt voor elk van de 5 domeintoetsen rekenen één bon krijgen.</span><span class="note">Je hebt ${fN(sp)} munten uitgegeven. Daarmee heb je ${vrij} ${vrij===1?'bon':'bonnen'} verdiend. Je hebt er ${bon.length} opgehaald.</span>${ex?`<span class="tag on">Je hebt ${ex===1?'een bon':ex+' bonnen'} extra gewonnen! Kies hieronder een toets.</span>`:''}<span class="note">Munten voor titels tellen niet mee.</span>${bon.length>=DOMS.length?'<span class="tag on">Je hebt alle 5 bonnen!</span>':kan?'':`<div class="pbar" style="width:100%;max-width:360px"><i style="width:${Math.min(100,Math.round((sp-nGewoon*BONGRENS)/BONGRENS*100))}%"></i></div><span class="note">Nog ${fN(Math.max(0,volgende-sp))} munten uitgeven voor je volgende bon.</span>`}</div>`;
   const cards=DOMS.map(([d,n])=>{const j=bon.findIndex(b=>b.domein===n),b=bon[j];
     if(b)return `<div class="bon${b.used?' used':''}"><div><b>1 punt extra op de rekentoets ${n}</b><span>${b.naam} · ontvangen op ${b.datum}</span><span>Code: <code>${b.code}</code> · ${b.bewezen} leerdoelen bewezen · ${fN(b.uitgegeven||sp)} munten uitgegeven</span></div>${b.used?`<span class="tag">Ingeleverd op ${b.used}</span>`:`<button class="btn alt sm" data-j="${j}">Ingeleverd bij docent</button>`}</div>`;
     const act=!kan?`<span class="tag">&#128274; Nog niet ontgrendeld</span>`:!naam?`<span class="note">Vul eerst je naam in bij Mijn overzicht.</span>`:`<button class="btn sm buy" data-d="${d}">Ontvang je bon</button>`;
