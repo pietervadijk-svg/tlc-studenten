@@ -192,6 +192,8 @@
 
   // ---------- ranglijst ----------
   var knop, paneel, statusTekst = "";
+  var pagina = 0;            // 0 = plek 1-20, 1 = plek 21-40, enz.
+  var laatsteMijnScore = 0;  // verdiende munten volgens de server
   function status(t) { statusTekst = t; if (knop) knop.title = "Voortgang: " + t; var tk = document.getElementById("tK"); if (tk) tk.title = "Ranglijst · voortgang: " + t; }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -209,6 +211,7 @@
   function openRanglijst() {
     if (actief && dirty()) opslaan();
     sluitRanglijst();
+    pagina = 0;
     paneel = document.createElement("div");
     paneel.id = "rsync-paneel";
     paneel.innerHTML = '<div class="rs-kaart" role="dialog" aria-label="Ranglijst">' +
@@ -231,16 +234,31 @@
   function vulRanglijst() {
     if (!paneel) return;
     var vak = paneel.querySelector(".rs-inhoud");
-    fetch(API + "/ranglijst", { credentials: "same-origin", cache: "no-store" })
+    fetch(API + "/ranglijst?pagina=" + pagina, { credentials: "same-origin", cache: "no-store" })
       .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
       .then(function (d) {
         var m = d.mijn || {};
         var adm = !!d.admin;
-        var rijen = (d.top || []).map(function (r) {
+        laatsteMijnScore = Number(m.score) || 0;
+        function rijHtml(r) {
           var ik = m.spelnaam && r.naam === m.spelnaam;
           var beheer = adm && r.id ? '<span class="rs-beheer"><button type="button" data-id="' + r.id + '" data-actie="verberg" data-naam="' + esc(r.naam) + '">Verbergen</button><button type="button" data-id="' + r.id + '" data-actie="naamwissen" data-naam="' + esc(r.naam) + '">Naam wissen</button></span>' : '';
           return '<li class="' + (ik ? "rs-ik" : "") + '"><span class="rs-plek">' + r.plek + '</span>' + avaHtml(r.avatar) + '<span class="rs-naam">' + esc(r.naam) + (r.titel ? '<span class="rs-titel">' + esc(r.titel) + '</span>' : '') + beheer + '</span><span class="rs-score">' + r.score + '</span></li>';
-        }).join("");
+        }
+        var top = d.top || [];
+        if (pagina > 0 && !top.length) { pagina = 0; vulRanglijst(); return; }
+        var rijen = top.map(rijHtml).join("");
+        var top3 = pagina > 0 ? (d.top3 || []).map(rijHtml).join("") : "";
+        var eerste = top.length ? top[0].plek : 1, laatste = top.length ? top[top.length - 1].plek : 0;
+        var lijstHtml = rijen
+          ? (top3 ? '<p class="rs-kopje">Top 3</p><ol class="rs-lijst rs-top3">' + top3 + '</ol><p class="rs-kopje">Plek ' + eerste + ' tot en met ' + laatste + '</p>' : '') +
+            '<ol class="rs-lijst">' + rijen + '</ol>'
+          : '<p class="rs-leeg">Nog niemand in de ranglijst. Wees de eerste!</p>';
+        var nav = (pagina > 0 || d.meer)
+          ? '<div class="rs-nav">' +
+            (pagina > 0 ? '<button type="button" class="rs-vorige">&larr; Vorige 20</button>' : '<span></span>') +
+            (d.meer ? '<button type="button" class="rs-volgende">Volgende 20 &rarr;</button>' : '<span></span>') + '</div>'
+          : '';
         var beheerVak = adm
           ? '<div class="rs-admin"><p class="rs-admin-kop">Beheer (alleen zichtbaar voor jou)</p>' +
             ((d.verborgen || []).length
@@ -254,7 +272,7 @@
           : 'Je staat nog niet in de ranglijst. Kies een spelnaam om mee te doen.';
         vak.innerHTML =
           '<p class="rs-mijn">' + mijnRegel + '</p>' +
-          (rijen ? '<ol class="rs-lijst">' + rijen + '</ol>' : '<p class="rs-leeg">Nog niemand in de ranglijst. Wees de eerste!</p>') +
+          lijstHtml + nav +
           '<form class="rs-form"><label for="rs-naam">Jouw spelnaam <small>(andere studenten zien deze naam, gebruik dus geen achternaam)</small></label>' +
           '<div class="rs-rij"><input id="rs-naam" maxlength="20" placeholder="bijv. Rekenkoning" value="' + esc(m.spelnaam || "") + '">' +
           '<button type="submit">Opslaan</button></div>' +
@@ -264,11 +282,52 @@
         if (adm) vak.querySelectorAll("[data-actie]").forEach(function (b) { b.addEventListener("click", function () { beheerActie(b); }); });
         if (paneel && paneel.getAttribute("data-focus") === "naam") { paneel.removeAttribute("data-focus"); var inv = vak.querySelector("#rs-naam"); if (inv) inv.focus(); }
         var form = vak.querySelector(".rs-form");
-        form.addEventListener("submit", function (e) { e.preventDefault(); zetNaam(vak.querySelector("#rs-naam").value); });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var naam = vak.querySelector("#rs-naam").value;
+          if (naam.trim() !== "" && geenMunten()) { toonGeenMunten(); return; }
+          zetNaam(naam);
+        });
+        var vorige = vak.querySelector(".rs-vorige"), volgende = vak.querySelector(".rs-volgende");
+        if (vorige) vorige.addEventListener("click", function () { naarPagina(pagina - 1); });
+        if (volgende) volgende.addEventListener("click", function () { naarPagina(pagina + 1); });
         var uit = vak.querySelector(".rs-uit");
         if (uit) uit.addEventListener("click", function () { zetNaam(""); });
       })
       .catch(function () { vak.innerHTML = '<p class="rs-leeg">De ranglijst kon niet worden geladen. Probeer het later opnieuw.</p>'; });
+  }
+
+  function naarPagina(p) {
+    pagina = Math.max(0, p);
+    if (!paneel) return;
+    var kaart = paneel.querySelector(".rs-kaart");
+    var lijst = paneel.querySelector(".rs-lijst");
+    if (lijst) lijst.style.opacity = ".5";
+    vulRanglijst();
+    if (kaart) kaart.scrollTop = 0;
+  }
+
+  // 0 munten verdiend? (lokaal en op de server)
+  function geenMunten() {
+    var lokaal = 0;
+    try { lokaal = score(lokaleData()); } catch (e) { lokaal = 0; }
+    return Math.max(lokaal, laatsteMijnScore) <= 0;
+  }
+  function toonGeenMunten() {
+    if (!paneel) return;
+    var oud = paneel.querySelector(".rs-pop"); if (oud) oud.parentNode.removeChild(oud);
+    var pop = document.createElement("div");
+    pop.className = "rs-pop";
+    pop.innerHTML = '<div class="rs-pop-kaart" role="alertdialog" aria-modal="true" aria-labelledby="rs-pop-kop" aria-describedby="rs-pop-tekst">' +
+      '<p class="rs-pop-ico" aria-hidden="true">🪙</p>' +
+      '<h3 id="rs-pop-kop">Verdien eerst munten</h3>' +
+      '<p id="rs-pop-tekst">Je hebt nog geen munten verdiend. Maak eerst een paar opgaven. Daarna kun je in de ranglijst verschijnen.</p>' +
+      '<button type="button" class="rs-pop-ok">Oké</button></div>';
+    function dicht() { if (pop.parentNode) pop.parentNode.removeChild(pop); var inv = paneel && paneel.querySelector("#rs-naam"); if (inv) inv.focus(); }
+    pop.addEventListener("click", function (e) { e.stopPropagation(); if (e.target === pop || e.target.classList.contains("rs-pop-ok")) dicht(); });
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); dicht(); } });
+    paneel.appendChild(pop);
+    var ok = pop.querySelector(".rs-pop-ok"); if (ok) ok.focus();
   }
 
   var ACTIE_TEKST = { verberg: "verbergen", naamwissen: "naam wissen", terug: "terugzetten" };
@@ -348,6 +407,17 @@
       '#rsync-paneel .rs-uit{margin-top:8px;border:0;background:none;color:#666;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px;padding:0}' +
       '#rsync-paneel .rs-melding{color:#b00020;min-height:1em;margin:6px 0 0}' +
       '#rsync-paneel .rs-uitleg,#rsync-paneel .rs-leeg{color:#666;font-size:13px}' +
+      '#rsync-paneel .rs-kopje{margin:12px 0 -6px;font-weight:700;font-size:13px;color:#005AA7}' +
+      '#rsync-paneel .rs-top3{margin-bottom:4px}' +
+      '#rsync-paneel .rs-top3 li{background:#e6f0f8!important}' +
+      '#rsync-paneel .rs-nav{display:flex;justify-content:space-between;gap:8px;margin:4px 0 8px}' +
+      '#rsync-paneel .rs-nav button{border:2px solid #005AA7;background:#fff;color:#005AA7;border-radius:10px;padding:10px 14px;min-height:44px;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer}' +
+      '#rsync-paneel .rs-volgende{background:#005AA7!important;color:#fff!important}' +
+      '#rsync-paneel .rs-pop{position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}' +
+      '#rsync-paneel .rs-pop-kaart{background:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px 20px;text-align:center;font:15px/1.45 Montserrat,system-ui,sans-serif;color:#1d1d1b;border-top:6px solid #005AA7;box-shadow:0 12px 30px rgba(0,0,0,.25)}' +
+      '#rsync-paneel .rs-pop-ico{font-size:34px;margin:0}' +
+      '#rsync-paneel .rs-pop h3{margin:6px 0 8px;font-size:20px;color:#005AA7}' +
+      '#rsync-paneel .rs-pop-ok{margin-top:10px;border:0;border-radius:10px;padding:0 28px;min-height:44px;background:#005AA7;color:#fff;font:700 15px Montserrat,system-ui,sans-serif;cursor:pointer}' +
       '@media print{#rsync-knop{display:none}}';
     document.head.appendChild(css);
   }
