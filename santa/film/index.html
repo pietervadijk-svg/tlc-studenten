@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Santa is gejat! · Beveiligingsbeelden</title>
+<meta name="description" content="De kerstman is ontvoerd in ons gebouw. Bekijk de beveiligingsbeelden. Do 17 december · aanwezig 09.45 · start exact 10.00.">
+<meta property="og:title" content="🚨 Santa is gejat! · Beveiligingsbeelden">
+<meta property="og:description" content="De kerstman is ontvoerd in ons gebouw. Bekijk de beelden. Do 17 dec · aanwezig 09.45 · start exact 10.00">
+<meta property="og:image" content="https://studenten.tlctools.nl/santa/film/cctv_poster.jpg">
+<meta property="og:type" content="video.other">
+<meta name="theme-color" content="#07101c">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2)}
+@font-face{font-family:SE;src:url(se.woff2)}
+@font-face{font-family:Inter;src:url(inter4.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(inter7.woff2);font-weight:700}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#07101c;color:#fff;font-family:Inter,system-ui,sans-serif;
+background-image:radial-gradient(ellipse at 50% -10%,#2a3f62 0,transparent 60%),radial-gradient(ellipse at 50% 110%,#5c0c18aa 0,transparent 55%),radial-gradient(#ffffff22 1.2px,transparent 1.8px);
+background-size:auto,auto,34px 34px;background-attachment:fixed}
+.lights{height:34px;border-top:8px solid #7d1020;position:relative;overflow:hidden}
+.lights::before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:#1f6b44}
+.lights i{position:absolute;top:5px;width:11px;height:16px;border-radius:50%;animation:tw 1.6s infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.kick{display:flex;align-items:center;gap:10px;font:15px SE,monospace;color:#ffb3ba;letter-spacing:.05em}
+.kick b{background:#d72638;color:#fff;font:400 15px Anton,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:6px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{background:#8e1323}}
+h1{margin:10px 0 4px;font:400 clamp(54px,15vw,96px)/.9 Anton,sans-serif;background:linear-gradient(180deg,#fff6d8,#f2c14e 55%,#d48f1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #8e1323)}
+.lead{font:400 clamp(20px,5.2vw,28px)/1.2 Anton,sans-serif;margin:8px 0 16px}
+.mon{border:6px solid #f6eedc;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 18px 40px #000c;position:relative}
+.mon video{display:block;width:100%;aspect-ratio:4/3;background:#000}
+.rec{position:absolute;top:10px;right:12px;font:13px SE,monospace;color:#fff;background:#000a;padding:3px 8px;border-radius:4px;pointer-events:none}
+.rec::before{content:"● ";color:#ff3b4a}
+.hint{font:14px SE,monospace;color:#b9c3cf;text-align:center;margin:10px 0 18px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#f6eedc;color:#14110f;border-radius:14px;padding:12px 14px;box-shadow:0 5px 0 #c9b68f}
+.card small{display:block;font:13px SE,monospace;color:#7d1020}
+.card b{display:block;font:400 clamp(22px,6vw,30px)/1.05 Anton,sans-serif;margin-top:2px}
+.card span{font-size:13px;color:#3d342a}
+.card.hot{background:linear-gradient(135deg,#d72638,#8e1323);color:#fff;box-shadow:0 5px 0 #5c0c18}
+.card.hot small{color:#ffd877}.card.hot span{color:#ffe0e4}
+.prize{margin-top:14px;display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,#f2c14e,#ffd877);color:#14110f;border-radius:14px;padding:12px 16px;font-weight:700;font-size:15px}
+.prize i{font-style:normal;font-size:30px}
+.tip{margin-top:14px;background:#ffffff12;border:1.5px solid #ffffff30;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.45}
+.tip b{color:#f2c14e}
+.foot{text-align:center;margin-top:22px;font:400 26px Anton,sans-serif}
+.foot span{color:#f2c14e}
+.foot small{display:block;font:13px SE,monospace;color:#b9c3cf;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="lights" id="lights"></div>
+<main>
+  <div class="kick"><b>BREAKING</b>CASE 2412 · STRIKT GEHEIM</div>
+  <h1>SANTA IS GEJAT!</h1>
+  <p class="lead">De kerstman is ontvoerd in ons gebouw. Onze camera's hebben alles gezien.</p>
+
+  <div class="mon">
+    <video src="cctv.mp4" poster="cctv_poster.jpg" controls playsinline preload="metadata"></video>
+  </div>
+  <p class="hint">▶ Tik op het beeld om af te spelen · zet je geluid aan</p>
+
+  <div class="info">
+    <div class="card"><small>WANNEER</small><b>Do 17 december</b><span>Kerst-escaperoom TLC</span></div>
+    <div class="card"><small>WAAR</small><b>Albeda TLC</b><span>Zuster Hennekeplein 80</span></div>
+    <div class="card hot"><small>AANWEZIG</small><b>09.45 uur</b><span>Niet later, echt niet!</span></div>
+    <div class="card hot"><small>START</small><b>10.00 exact</b><span>Dan loopt de klok</span></div>
+  </div>
+
+  <div class="tip"><b>Tip:</b> kijk goed naar de beelden. Wie zie je, hoe laat is het en waar gaan ze heen? Het kan je donderdag helpen. 👀<br><br>📱 Neem een opgeladen telefoon mee (één per team).</div>
+
+  <div class="prize"><i>🏆</i><div>Het winnende team krijgt een bioscoopbon voor iedereen. Met Chocomel als bonus!</div></div>
+
+  <div class="foot">Kun jij de kerstman <span>redden?</span><small>Travel &amp; Leisure College · Albeda</small></div>
+</main>
+<script>
+const c=['#ffd76a','#ff4d5e','#7fd1ff','#7dff9e','#ffb347'],L=document.getElementById('lights');
+for(let k=0;k<40;k++){const i=document.createElement('i');i.style.left=(1+k*4.9)+'%';i.style.background=c[k%5];i.style.boxShadow='0 0 8px '+c[k%5];i.style.animationDelay=(k%3*.5)+'s';L.appendChild(i)}
+</script>
+</body>
+</html>
