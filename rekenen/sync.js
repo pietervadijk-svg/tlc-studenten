@@ -225,6 +225,14 @@
   }
   function sluitRanglijst() { if (paneel && paneel.parentNode) paneel.parentNode.removeChild(paneel); paneel = null; }
 
+  // ranglijstkaart: alleen bekende opmaak (r1-r5 rand, a1-a30 achtergrond)
+  function kaartKlas(k) {
+    if (typeof k !== "string") return "";
+    var uit = "";
+    k.split("-").forEach(function (id) { if (/^(r[1-5]|a([1-9]|[12][0-9]|30))$/.test(id)) uit += " rk-" + id; });
+    return uit ? " rk" + uit : "";
+  }
+
   function avaHtml(a) {
     var svg = "";
     try { if (typeof window.rekenAvatarKop === "function") svg = window.rekenAvatarKop(a || {}) || ""; } catch (e) { svg = ""; }
@@ -243,7 +251,7 @@
         function rijHtml(r) {
           var ik = m.spelnaam && r.naam === m.spelnaam;
           var beheer = adm && r.id ? '<span class="rs-beheer"><button type="button" data-id="' + r.id + '" data-actie="verberg" data-naam="' + esc(r.naam) + '">Verbergen</button><button type="button" data-id="' + r.id + '" data-actie="naamwissen" data-naam="' + esc(r.naam) + '">Naam wissen</button></span>' : '';
-          return '<li class="' + (ik ? "rs-ik" : "") + '"><span class="rs-plek">' + r.plek + '</span>' + avaHtml(r.avatar) + '<span class="rs-naam">' + esc(r.naam) + (r.titel ? '<span class="rs-titel">' + esc(r.titel) + '</span>' : '') + beheer + '</span><span class="rs-score">' + r.score + '</span></li>';
+          return '<li class="' + (ik ? "rs-ik" : "") + kaartKlas(r.kaart) + '"><span class="rs-plek">' + r.plek + '</span>' + avaHtml(r.avatar) + '<span class="rs-naam">' + esc(r.naam) + (r.titel ? '<span class="rs-titel">' + esc(r.titel) + '</span>' : '') + beheer + '</span><span class="rs-score">' + r.score + '</span></li>';
         }
         var top = d.top || [];
         if (pagina > 0 && !top.length) { pagina = 0; vulRanglijst(); return; }
@@ -361,6 +369,7 @@
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok) { if (melding) melding.textContent = res.j.fout || "Dat lukte niet."; return; }
+        if (window.rsyncInfo) window.rsyncInfo.spelnaam = res.j.spelnaam || null;
         vulRanglijst();
       })
       .catch(function () { if (melding) melding.textContent = "Dat lukte niet. Probeer het opnieuw."; });
