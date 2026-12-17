@@ -87,6 +87,13 @@ input.bad{border-color:var(--red)}
 .omroep{background:var(--gold);color:var(--dark);font-weight:700;text-align:center;padding:8px 16px;font-size:15px}
 .bar .btn.gold{background:var(--gold);color:var(--dark)}
 textarea{width:100%;min-height:96px;border-radius:12px;border:2px solid var(--line);background:#0f141b;color:#fff;font:16px Inter,sans-serif;padding:12px}
+.nflash{position:fixed;left:12px;right:12px;top:64px;z-index:30;background:linear-gradient(135deg,#d72638,#8e1323);color:#fff;border:3px solid #f2c14e;border-radius:16px;padding:12px 14px 14px;box-shadow:0 14px 40px #000c;animation:pop .4s ease-out;cursor:pointer}
+.nflash .k{display:flex;align-items:center;gap:8px;font:400 15px Anton,sans-serif;letter-spacing:.08em;color:#ffd877}
+.nflash .k b{background:#f2c14e;color:#14110f;padding:2px 8px;border-radius:6px;font-weight:400}
+.nflash p{margin:6px 0 0;font:700 17px/1.35 Inter,sans-serif}
+.nflash small{display:block;margin-top:6px;opacity:.75;font-size:12px}
+.news .it{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin-top:8px}
+.news .it span{display:block;font-size:11px;letter-spacing:.06em;color:var(--gold)}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:20;padding:10px 18px;border-radius:999px;font:700 17px Inter,sans-serif;animation:pop .4s ease-out;box-shadow:0 8px 24px #0008}
 .toast.good{background:var(--gold);color:var(--dark)}.toast.badt{background:var(--red);color:#fff}
 @media print{body{background:#fff;color:#000}.bar,.noprint{display:none!important}.wrap{max-width:none}.qrgrid{grid-template-columns:repeat(3,1fr)}}
@@ -230,7 +237,7 @@ function noteWrong(key) { if (!/^B/.test(key)) st.fouten = (st.fouten || 0) + 1;
 
 /* ---------- live (database) ---------- */
 const API = new URL('api/', location.href.split('#')[0]).href;
-let live = { startAt: null, offset: 0, ok: null, open: null, score: null, rank: null, teams: 0, questions: [], omroep: '', conflict: '' };
+let live = { startAt: null, offset: 0, ok: null, open: null, score: null, rank: null, teams: 0, questions: [], omroep: '', conflict: '', nieuws: [] };
 let pinValue = '';
 async function api(path, body, pin) {
   const headers = { 'content-type': 'application/json' }; if (pin) headers['x-pin'] = pin;
@@ -252,10 +259,10 @@ function checkStart() {
     if (location.hash === '#' + go) render(); else location.hash = go;
   }
 }
-setInterval(async () => { if (!waiting() || live.ok === false) return; try { const before = live.startAt; const c = await api('config'); setStart(c); live.omroep = c.omroep || ''; paintChrome(); if (before !== live.startAt && document.querySelector('.wait')) render(); } catch (e) {} }, 3000);
+setInterval(async () => { if (!waiting() || live.ok === false) return; try { const before = live.startAt; const c = await api('config'); setStart(c); live.omroep = c.omroep || ''; paintChrome(); const nb = (live.nieuws || []).length; handleNews(c.nieuws); if ((live.nieuws || []).length !== nb && document.querySelector('.wait')) render(); if (before !== live.startAt && document.querySelector('.wait')) render(); } catch (e) {} }, 3000);
 async function loadConfig() {
   try {
-    const c = await api('config'); live.ok = true; live.open = c.open; live.omroep = c.omroep || ''; setStart(c);
+    const c = await api('config'); live.ok = true; live.open = c.open; live.omroep = c.omroep || ''; setStart(c); handleNews(c.nieuws);
     for (const k of ['openVanaf', 'duurMinuten', 'bonusLokaal', 'barLokaal', 'aantalTeams']) if (c[k] != null) CONFIG[k] = c[k];
     Object.assign(CONFIG.punten, c.punten || {}); Object.assign(CONFIG.ruimtes, c.ruimtes || {});
   } catch (e) { live.ok = false; }
@@ -263,15 +270,15 @@ async function loadConfig() {
 }
 function summary() {
   const detail = {}; for (const [k, v] of Object.entries(st.solved)) detail[k] = { l: v.l, p: v.p, at: v.at };
-  return { start: st.start, solved: Object.keys(st.solved), hints: Object.keys(st.hints), closed: Object.keys(st.closed || {}), closedAt: Object.fromEntries(Object.entries(st.closed || {}).map(([k, v]) => [k, v.at || 1])), fouten: st.fouten || 0, quiz: quizGoed(), doneAt: st.done ? st.done.at : null, bonusStep: st.bonus.step, detail };
+  return { start: st.start, solved: Object.keys(st.solved), hints: Object.keys(st.hints), closed: Object.keys(st.closed || {}), closedAt: Object.fromEntries(Object.entries(st.closed || {}).map(([k, v]) => [k, v.at || 1])), fouten: st.fouten || 0, quiz: quizGoed(), doneAt: st.done ? st.done.at : null, bonusStep: st.bonus.step, detail, openRooms: Object.keys(st.open || {}).filter(k => !st.solved[k] && !(st.closed || {})[k]) };
 }
 let syncing = false, lastSnap = '';
 async function sync() {
   if (!st.team || syncing || !isOpen()) return; syncing = true;
   try {
-    if (!st.token) { const d = await api('register', { name: st.team.name, nr: st.team.nr, start: st.start }); st.token = d.token; live.conflict = ''; save(); }
+    if (!st.token) { const d = await api('register', { name: st.team.name }); st.token = d.token; st.team.nr = d.nr; live.conflict = ''; save(); }
     const d = await api('sync', { token: st.token, state: summary() });
-    live.ok = true; setStart(d); live.score = d.score; live.rank = d.rank; live.teams = d.teams; live.omroep = d.omroep || ''; live.open = d.open;
+    live.ok = true; setStart(d); live.score = d.score; live.rank = d.rank; live.teams = d.teams; live.omroep = d.omroep || ''; live.open = d.open; handleNews(d.nieuws);
     const fresh = d.questions.filter(q => q.status !== 'open' && !q.seen).map(q => q.id);
     if (fresh.some(id => !(live.notified || []).includes(id))) { if (route() !== 'vragen') toast('Antwoord van de spelleiders!', true); try { navigator.vibrate && navigator.vibrate(200); } catch (e) {} }
     live.notified = fresh; live.questions = d.questions;
@@ -279,7 +286,7 @@ async function sync() {
     if (d.teamStart && !st.start) { st.start = d.teamStart - live.offset; const go = st.pending || 'home'; st.pending = null; save(); toast('Jullie mogen beginnen!', true); location.hash = go; changed = true; }
     for (const [nr, at] of Object.entries(d.reopened || {})) if (st.closed && st.closed[nr] && (st.closed[nr].at || 0) < at) { delete st.closed[nr]; toast(`Kamer ${nr} is weer open`, true); changed = true; }
     if (changed) { save(); render(); }
-    const snap = JSON.stringify([d.score, d.rank, d.teams, d.omroep, d.questions]);
+    const snap = JSON.stringify([d.score, d.rank, d.teams, d.omroep, d.questions, (d.nieuws || []).map(n => n.id)]);
     if (snap !== lastSnap) { lastSnap = snap; const a = document.activeElement; if (!(a && a.matches('input,textarea,select')) && ['home', 'vragen', 'kluis', 'gevonden'].includes(route())) render(); else paintChrome(); }
   } catch (e) {
     if (e.status === 409) { live.conflict = e.message; render(); }
@@ -293,6 +300,33 @@ function unread() { return (live.questions || []).filter(q => q.status !== 'open
 function paintChrome() {
   const o = document.getElementById('omroep'); if (o) { o.textContent = live.omroep || ''; o.classList.toggle('hide', !live.omroep || !st.team); }
   const v = document.getElementById('vragenBtn'); if (v) { v.classList.toggle('hide', !st.team || live.ok === false); const n = unread(); v.textContent = n ? `Vragen (${n})` : 'Vraag'; v.classList.toggle('gold', n > 0); }
+}
+
+
+/* ---------- nieuwsflitsen uit de hal ---------- */
+function handleNews(list) {
+  if (!Array.isArray(list)) return;
+  live.nieuws = list.slice().sort((a, b) => (b.at || 0) - (a.at || 0));
+  if (!st.team) return;
+  const ids = live.nieuws.map(n => n.id);
+  if (!Array.isArray(st.nseen)) { st.nseen = ids; save(); return; }   // pas aangemeld: oude flitsen niet opnieuw laten knallen
+  const fresh = live.nieuws.filter(n => !st.nseen.includes(n.id)).reverse();
+  if (!fresh.length) return;
+  st.nseen = [...st.nseen, ...fresh.map(n => n.id)].slice(-50); save();
+  newsQ.push(...fresh); showNews();
+  try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {} beep(880, 120); setTimeout(() => beep(1175, 160), 150);
+}
+let newsQ = [], newsOn = false;
+function showNews() {
+  if (newsOn || !newsQ.length) return; newsOn = true; const n = newsQ.shift();
+  const el = document.createElement('div'); el.className = 'nflash'; el.setAttribute('role', 'alert');
+  el.innerHTML = `<div class="k"><b>📰 ${esc(n.soort || 'NIEUWSFLITS')}</b>uit de hal</div><p>${esc(n.text)}</p><small>Tik om te sluiten</small>`;
+  const done = () => { if (!el.isConnected) return; el.remove(); newsOn = false; setTimeout(showNews, 400); };
+  el.onclick = done; document.body.appendChild(el); setTimeout(done, 12000);
+}
+function newsHtml() {
+  const l = (live.nieuws || []).slice(0, 3); if (!l.length || !st.team) return '';
+  return `<div class="panel news"><b>📰 Nieuws uit de hal</b>${l.map(n => `<div class="it"><span>${esc(n.soort || 'NIEUWSFLITS')}</span>${esc(n.text)}</div>`).join('')}</div>`;
 }
 
 /* ---------- punten ---------- */
@@ -371,7 +405,6 @@ function render() {
 
 /* ---------- start ---------- */
 function viewStart() {
-  const opts = Array.from({ length: CONFIG.aantalTeams }, (_, i) => `<option value="${i + 1}">Team ${pad(i + 1)}</option>`).join('');
   const media = CONFIG.videoUrl
     ? `<figure class="cctv"><div class="cctvlab"><span class="dot"></span>BEVEILIGINGSBEELDEN · 16 DECEMBER · TIK OM AF TE SPELEN</div><video class="photo" src="${esc(CONFIG.videoUrl)}" controls playsinline preload="metadata" poster="film/cctv_poster.jpg"></video><figcaption>De camera's van Zuster Hennekeplein legden de ontvoering vast. Kijk goed: wie zie je, waar gaan ze heen, wat dragen ze?</figcaption></figure>`
     : `<img class="photo" src="img/hal.jpg" alt="Beveiligingsbeeld: de kerstman tussen twee mannen in pak in de hal">`;
@@ -388,19 +421,37 @@ function viewStart() {
   <form class="panel" id="startForm">
     <label for="tname">Teamnaam</label>
     <input id="tname" maxlength="30" required placeholder="Bijv. De Rendierrechercheurs" autocomplete="off">
-    <label for="tnr">Teamnummer <span class="mut small">(krijg je van de spelleider)</span></label>
-    <select id="tnr">${opts}</select>
-    <button class="btn" type="submit">Start de missie</button>
-    <p class="mut small">Eén telefoon per team. Fictieve missie: blijf in de speelruimtes en loop rustig.</p>
-  </form>`;
-  document.getElementById('startForm').addEventListener('submit', e => {
+    <button class="btn" type="submit" id="regBtn">Meld ons team aan</button>
+    <div id="regFb" aria-live="polite"></div>
+    <p class="mut small"><b>Eén telefoon per team.</b> Jullie teamnummer krijgen jullie automatisch. Daarna wachten alle teams samen op het startsein.</p>
+  </form>
+  <details class="panel" id="takeBox"><summary class="small" style="cursor:pointer">Speelt jullie team al op een andere telefoon?</summary>
+    <form id="takeStartForm" style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+      <p class="small mut">Vraag de spelleider om een overdrachtcode. Vul jullie teamnummer en die code in, dan gaan jullie hier verder waar je was.</p>
+      <input id="tsnr" inputmode="numeric" placeholder="Teamnummer" autocomplete="off">
+      <input id="tscode" placeholder="Overdrachtcode" autocomplete="off" style="text-transform:uppercase">
+      <button class="btn ghost" type="submit">Verder op deze telefoon</button><div id="tsfb"></div>
+    </form></details>`;
+  document.getElementById('startForm').addEventListener('submit', async e => {
     e.preventDefault();
     const name = document.getElementById('tname').value.trim(); if (!name) return;
-    st.team = { name, nr: +document.getElementById('tnr').value }; st.start = live.ok ? null : Date.now(); save();
+    const btn = document.getElementById('regBtn'), fb = document.getElementById('regFb');
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (er) {}
-    if (!st.start) { sync(); location.hash = 'home'; return render(); }
-    const go = st.pending || 'home'; st.pending = null; save(); sync();
-    if (location.hash === '#' + go) render(); else location.hash = go;
+    btn.disabled = true; btn.textContent = 'Bezig met aanmelden…'; fb.innerHTML = '';
+    try {
+      const d = await api('register', { name });
+      setStart(d); st.team = { name: d.name, nr: d.nr }; st.token = d.token; st.start = null; st.nseen = null; save();
+      toast(`Aangemeld als team ${pad(d.nr)}`, true); sync();
+      location.hash = 'home'; render();
+    } catch (er) {
+      btn.disabled = false; btn.textContent = 'Meld ons team aan';
+      fb.innerHTML = `<div class="msg bad">${esc(er.status ? er.message : 'Geen verbinding. Controleer je internet en probeer het opnieuw.')}</div>`;
+    }
+  });
+  document.getElementById('takeStartForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { await doTakeover(+document.getElementById('tsnr').value, document.getElementById('tscode').value.trim()); location.hash = 'home'; render(); }
+    catch (er) { document.getElementById('tsfb').innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
   });
 }
 
@@ -506,11 +557,15 @@ function uitlegHtml() {
 function viewWait() {
   const left = live.startAt ? Math.ceil((live.startAt - srvNow()) / 1000) : null;
   app.innerHTML = `
-  <span class="kick">Team ${pad(st.team.nr)} staat klaar</span>
-  <h2>${esc(st.team.name)}</h2>
+  <span class="kick">Aangemeld · jullie staan klaar</span>
+  <div class="panel" style="flex-direction:row;align-items:center;gap:14px">
+    <div style="flex:none;width:84px;height:84px;border-radius:18px;background:linear-gradient(135deg,#f2c14e,#d48f1c);color:#14110f;display:grid;place-items:center;text-align:center;line-height:1"><span><small style="display:block;font:700 11px Inter;letter-spacing:.08em">TEAM</small><b style="font:400 44px Anton,sans-serif">${pad(st.team.nr)}</b></span></div>
+    <div style="flex:1"><h2 style="margin:0">${esc(st.team.name)}</h2><span class="mut small">Dit is jullie teamnummer. Noem het als de spelleiders ernaar vragen.</span></div>
+  </div>
   <div class="panel wait">${left > 0
     ? `<span class="se">De missie start over</span><div id="cd" class="cd" aria-live="off">${left >= 60 ? `${Math.floor(left / 60)}:${pad(left % 60)}` : left}</div><span class="mut small">Zet je geluid aan. Bij nul gaat de klok lopen.</span>`
-    : `<div class="bell" aria-hidden="true">🔔</div><b class="big">Wacht op het startsein</b><p class="mut">De spelleiders starten het aftellen. Op deze telefoon zie je dan precies wanneer jullie mogen beginnen.</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>`}</div>
+    : `<div class="bell" aria-hidden="true">🔔</div><b class="big">Wacht op het startsein</b><p class="mut">Alle teams starten tegelijk. De spelleiders geven het startsein; op deze telefoon zie je dan precies wanneer jullie mogen beginnen.</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>`}</div>
+  ${newsHtml()}
   <div id="kquiz">${kquizHtml()}</div>
   ${uitlegHtml()}`;
   bindKquiz();
@@ -528,6 +583,7 @@ function viewHome() {
   <h2>Jullie onderzoek</h2>
   ${live.conflict ? `<form class="panel" id="takeForm" style="border-color:var(--red)"><b>Dit teamnummer is al in gebruik</b><p class="small">${esc(live.conflict)} Hebben jullie een overdrachtcode van de spelleider? Vul die hier in, dan gaan jullie verder waar je was.</p><input id="tcode" placeholder="Overdrachtcode" autocomplete="off" style="text-transform:uppercase"><button class="btn" type="submit">Verder op deze telefoon</button><div id="tfb"></div></form>` : ''}
   ${live.rank ? `<div class="msg" style="background:#1d2530;text-align:center">Live stand: jullie staan op plek <b style="color:var(--gold)">${live.rank}</b> van ${live.teams}</div>` : ''}
+  ${newsHtml()}
   ${st.done ? '' : `<div class="panel" style="flex-direction:row;align-items:center;gap:14px">
     <div style="flex:1"><span class="mut small">Tijd over</span><div id="bigclock" class="se" style="font-size:34px;color:var(--gold);line-height:1.1">--:--</div></div>
     <div style="text-align:right"><span class="mut small">Punten</span><div class="big">${score()}</div><span class="small mut">tijdbonus nu <b id="tbonus" style="color:var(--gold)">+${tijdbonus()}</b></span></div></div>
@@ -556,19 +612,21 @@ function viewHome() {
   bindTakeover(); bindKquiz();
 }
 
+async function doTakeover(nr, code) {
+  if (!(nr >= 1) || !code) throw new Error('Vul het teamnummer en de overdrachtcode in.');
+  const d = await api('takeover', { nr, code });
+  st.token = d.token; st.team = { name: d.name, nr: d.nr }; if (d.state && d.state.start) st.start = d.state.start;
+  for (const [k, v] of Object.entries((d.state && d.state.detail) || {})) st.solved[k] = v;
+  for (const k of (d.state && d.state.hints) || []) st.hints[k] = true;
+  st.closed = st.closed || {}; for (const k of (d.state && d.state.closed) || []) if (!st.solved[k]) st.closed[k] = { at: Date.now(), why: 'tijd' };
+  st.fouten = Math.max(st.fouten || 0, (d.state && d.state.fouten) || 0);
+  live.conflict = ''; save(); toast('Welkom terug!', true); sync();
+}
 function bindTakeover() {
   const f = document.getElementById('takeForm'); if (!f) return;
   f.addEventListener('submit', async e => {
     e.preventDefault();
-    try {
-      const d = await api('takeover', { nr: st.team.nr, code: document.getElementById('tcode').value.trim() });
-      st.token = d.token; st.team = { name: d.name, nr: d.nr }; if (d.state && d.state.start) st.start = d.state.start;
-      for (const [k, v] of Object.entries((d.state && d.state.detail) || {})) st.solved[k] = v;
-      for (const k of (d.state && d.state.hints) || []) st.hints[k] = true;
-      st.closed = st.closed || {}; for (const k of (d.state && d.state.closed) || []) if (!st.solved[k]) st.closed[k] = { at: Date.now(), why: 'tijd' };
-      st.fouten = Math.max(st.fouten || 0, (d.state && d.state.fouten) || 0);
-      live.conflict = ''; save(); toast('Welkom terug!', true); sync(); render();
-    } catch (er) { document.getElementById('tfb').innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
+    try { await doTakeover(st.team.nr, document.getElementById('tcode').value.trim()); render(); } catch (er) { document.getElementById('tfb').innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
   });
 }
 

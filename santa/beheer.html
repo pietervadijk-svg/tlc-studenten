@@ -86,6 +86,14 @@ tr.top1 td{background:#f2c14e14}
 .brow.r1{border:2px solid var(--gold);box-shadow:0 0 30px #f2c14e40}
 .close{position:fixed;top:14px;right:14px;z-index:51}
 @media(max-width:600px){.brow{grid-template-columns:44px 1fr 90px}.brow .k{display:none}}
+.rooms{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;min-width:240px}
+.rooms i{font:700 11px Inter,sans-serif;font-style:normal;text-align:center;padding:5px 0;border-radius:5px;background:#ffffff14;color:#ffffff70;border:1px solid #ffffff20}
+.rooms i.ok{background:#1f8a4c;color:#fff;border-color:#2fbf6b}
+.rooms i.x{background:#a3192a;color:#fff;border-color:#e0434f}
+.rooms i.on{background:#f2c14e;color:#14110f;border-color:#ffd877;animation:blink 1.2s infinite alternate}
+.rooms.big i{font-size:13px;padding:8px 0}
+@keyframes blink{to{opacity:.55}}
+.rlegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#ffffffa0}.rlegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -176,15 +184,22 @@ function paint() {
   ({ stand: x => { paintStand(x); bindStart(); }, vragen: paintVragen, nieuws: paintNieuws, qr: paintQR, teams: paintTeams, bar: paintBar, spel: paintSpel })[tab](m);
 }
 
+const NRS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'];
+function roomsHtml(t, big) {
+  const ok = new Set(t.solvedList || []), x = new Set(t.closed || []), on = new Set(t.openList || []);
+  return `<div class="rooms${big ? ' big' : ''}">${NRS.map(n => { const c = ok.has(n) ? 'ok' : x.has(n) ? 'x' : on.has(n) ? 'on' : ''; const w = { ok: 'opgelost', x: 'gesloten', on: 'bezig', '': 'nog niet gedaan' }[c]; return `<i class="${c}" title="Kamer ${n}: ${w}">${n}</i>`; }).join('')}</div>`;
+}
+const ROOMLEGEND = `<div class="rlegend"><span><i style="background:#1f8a4c"></i>opgelost</span><span><i style="background:#a3192a"></i>gesloten (fout of tijd)</span><span><i style="background:#f2c14e"></i>nu bezig</span><span><i style="background:#ffffff30"></i>nog niet gedaan</span></div>`;
 function paintStand(m) {
   const b = data.board;
   m.innerHTML = startPanel() + `<div class="panel ribbon"><div class="row"><h2 style="font-size:28px;flex:1">Live stand</h2><span class="mut small">ververst elke 5 seconden · ${time(Date.now())}</span></div>
+  ${b.length ? ROOMLEGEND : ''}
   ${b.length ? `<div class="scroll"><table><thead><tr><th>#</th><th>Team</th><th>Kamers</th><th class="num">Fouten</th><th class="num">Hints</th><th class="num">Quiz</th><th class="num">Vragen</th><th class="num">Tijdbonus</th><th>Kerstman</th><th class="num">Punten</th><th>Laatst gezien</th></tr></thead><tbody>
   ${b.map((t, i) => `<tr class="${i === 0 ? 'top1' : ''}"><td><span class="medal ${i < 3 ? 'm' + (i + 1) : ''}">${i + 1}</span></td><td><b>${esc(t.name)}</b><br><span class="mut small">team ${pad(t.nr)}${t.openQ ? ` · <span class="pill red">${t.openQ} vraag</span>` : ''}</span></td>
-  <td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${t.solved / 11 * 100}%"></i></div><span class="small">${t.solved}/11</span></div></td>
+  <td>${roomsHtml(t)}<span class="small mut">${t.solved}/11 opgelost</span></td>
   <td class="num">${t.fouten}</td><td class="num">${t.hints}</td><td class="num">${t.quiz ? '+' + t.quiz * (data.config.punten.quiz || 0) : '–'}</td><td class="num">${t.vragenBeantwoord}</td><td class="num">${t.bonus ? '+' + t.bonus : '–'}</td>
   <td>${t.doneAt ? `<span class="pill ok">${dur(t.start, t.doneAt)}</span>` : '<span class="pill">bezig</span>'}</td><td class="num"><b style="font-size:20px;color:var(--gold)">${t.total}</b></td><td class="small mut">${ago(t.last_seen)}</td></tr>`).join('')}
-  </tbody></table></div>` : '<p class="mut">Nog geen teams gestart. Zodra een team op “Start de missie” tikt, verschijnt het hier.</p>'}</div>`;
+  </tbody></table></div>` : '<p class="mut">Nog geen teams aangemeld. Zodra een team zich aanmeldt, verschijnt het hier met een automatisch teamnummer.</p>'}</div>`;
 }
 
 function startPanel() {
@@ -239,10 +254,10 @@ function paintNieuws(m) {
     'De Chocomelbar in lokaal ' + data.config.barLokaal + ' is open!',
     'Om 11.45 uur verzamelt iedereen in de hal voor de finale.'].filter(Boolean);
   m.innerHTML = `<div class="grid"><form class="panel ribbon" id="nwForm"><h2 style="font-size:28px">Nieuwsflits plaatsen</h2>
-    <p class="small mut">Verschijnt op het scorebord in de hal eerst groot in beeld, daarna in de lopende balk onderaan.</p>
+    <p class="small mut">Verschijnt op het scorebord in de hal eerst groot in beeld, daarna in de lopende balk onderaan. Op alle teamtelefoons komt hij binnen 15 seconden als melding binnen.</p>
     <label for="nwSoort">Soort</label><select id="nwSoort"><option>NIEUWSFLITS</option><option>BREAKING</option><option>TIP</option><option>SHOUT-OUT</option><option>LAATSTE NIEUWS</option></select>
     <label for="nwTxt">Bericht</label><textarea id="nwTxt" maxlength="140" placeholder="Bijv. Team Kerstbal heeft al 8 kamers opgelost!"></textarea>
-    <div class="row"><button class="btn" type="submit">Plaatsen op het scorebord</button><span class="small mut" id="nwCnt">0/140</span></div>
+    <div class="row"><button class="btn" type="submit">Plaatsen op scorebord en telefoons</button><span class="small mut" id="nwCnt">0/140</span></div>
     <div class="small mut">Snel invullen:</div><div class="row">${ideas.map((t, i) => `<button type="button" class="btn ghost" data-idea="${i}" style="min-height:36px;font-size:13px">${esc(t.length > 42 ? t.slice(0, 40) + '…' : t)}</button>`).join('')}</div></form>
   <div class="panel"><b>Geplaatst (${list.length})</b>${list.length ? list.map(n => `<div class="q done" style="flex-direction:row;align-items:center"><div style="flex:1"><span class="meta" style="display:block">${esc(n.soort || 'NIEUWSFLITS')} · ${time(n.at)}</span><b>${esc(n.text)}</b></div><button class="btn ghost" data-del-n="${n.id}" type="button">Weghalen</button></div>`).join('') : '<p class="mut">Nog geen nieuwsflitsen.</p>'}</div></div>`;
   const ta = document.getElementById('nwTxt'); ta.oninput = () => { document.getElementById('nwCnt').textContent = ta.value.length + '/140'; };
@@ -269,6 +284,7 @@ function paintTeams(m) {
   <div class="grid">${b.map(t => `<div class="panel ribbon">
     <div class="row"><span class="medal m1">${pad(t.nr)}</span><b style="flex:1;font-size:17px">${esc(t.name)}</b><b style="color:var(--gold);font-size:22px">${t.total}</b></div>
     <div class="small mut">${t.solved}/11 kamers · ${t.fouten} fout · ${t.hints} hints · ${t.vragenBeantwoord} vragen · ${t.doneAt ? 'kerstman gevonden in ' + dur(t.start, t.doneAt) : 'nog bezig'} · bonus ${t.bonusStep}/3 · ${ago(t.last_seen)}</div>
+    ${roomsHtml(t, true)}
     ${t.adj ? `<div class="small">Correcties: ${esc(t.adj_note)} (${t.adj > 0 ? '+' : ''}${t.adj})</div>` : ''}
     <form class="row" data-adj="${t.id}"><input name="d" type="number" step="5" placeholder="+/−" aria-label="Punten" style="width:90px"><input name="n" placeholder="Reden, bijv. creatief" aria-label="Reden" style="flex:1"><button class="btn ghost" type="submit">Punten</button></form>
     ${!t.start ? `<button class="btn gold" data-cmd-start="${t.id}">Dit team nu laten starten</button>` : ''}
