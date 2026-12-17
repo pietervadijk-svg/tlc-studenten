@@ -165,6 +165,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .startroom{border-color:var(--gold)}
 .roomtimer #roomtime{font-size:30px;color:var(--gold)}.roomtimer #roomtime.late{color:#ff8b96}
 .closedroom{border-color:var(--red);background:linear-gradient(180deg,#3a1418,#1d1015)}
+.cctv{margin:0;display:flex;flex-direction:column;gap:8px}.cctv video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
+.cctvlab{font:12px 'Special Elite',monospace;color:#ffb3ba;letter-spacing:.06em;display:flex;align-items:center;gap:8px}.cctvlab .dot{width:9px;height:9px;border-radius:50%;background:#d72638;animation:blink 1s steps(2) infinite}
+.cctv figcaption{font-size:13px;color:var(--mut)}
 .gobanner{background:linear-gradient(180deg,#ffd877,#e3a92f);color:var(--dark);font:400 34px Anton,Impact,sans-serif;text-align:center;border-radius:16px;padding:12px;box-shadow:0 6px 20px #f2c14e55}
 @media (prefers-reduced-motion:reduce){.cd.pulse,.bell,.dots i{animation:none}}
 @media (prefers-reduced-motion:reduce){.snow{animation:none;opacity:.25}.garland i{animation:none;opacity:1}}
@@ -184,7 +187,7 @@ const CONFIG = {
   openVanaf: '2026-12-17T08:00', // vóór dit moment is de app dicht (behalve testtelefoons via Beheer)
   duurMinuten: 90,          // speeltijd per team vanaf "Start de missie"
   pin: '1211',              // pincode voor Beheer
-  videoUrl: '',             // introfilm, bijv. 'film/intro.mp4' (leeg = foto en tekst)
+  videoUrl: 'film/cctv.mp4', // CCTV-beelden van de ontvoering (leeg = foto en tekst)
   audio08: '',              // geluidsfragment kamer 8, bijv. 'audio/gesprek.mp3'
   bonusLokaal: '004',
   barLokaal: '005',
@@ -370,7 +373,7 @@ function render() {
 function viewStart() {
   const opts = Array.from({ length: CONFIG.aantalTeams }, (_, i) => `<option value="${i + 1}">Team ${pad(i + 1)}</option>`).join('');
   const media = CONFIG.videoUrl
-    ? `<video class="photo" src="${esc(CONFIG.videoUrl)}" controls playsinline poster="img/hal.jpg"></video>`
+    ? `<figure class="cctv"><div class="cctvlab"><span class="dot"></span>BEVEILIGINGSBEELDEN · 16 DECEMBER · TIK OM AF TE SPELEN</div><video class="photo" src="${esc(CONFIG.videoUrl)}" controls playsinline preload="metadata" poster="film/cctv_poster.jpg"></video><figcaption>De camera's van Zuster Hennekeplein legden de ontvoering vast. Kijk goed: wie zie je, waar gaan ze heen, wat dragen ze?</figcaption></figure>`
     : `<img class="photo" src="img/hal.jpg" alt="Beveiligingsbeeld: de kerstman tussen twee mannen in pak in de hal">`;
   app.innerHTML = `
   <span class="kick">CASE 2412 · Albeda Zuster Hennekeplein</span>
@@ -378,7 +381,7 @@ function viewStart() {
   <div class="tape" aria-hidden="true"></div>
   ${media}
   <div class="paper">
-    <span class="se small">Onbekende afzender · camera 3 · 07:42</span>
+    <span class="se small">Onbekende afzender · 16 december · 14:02</span>
     <p class="se">“Beste studenten van Zuster Hennekeplein. De kerstman is verdwenen. Elf bewijsstukken liggen verspreid door jullie school. Iedere opdracht brengt jullie dichter bij hem. Vertrouw op elkaar, niet op je eerste indruk. Jullie hebben negentig minuten.”</p>
   </div>
   ${uitlegHtml()}
@@ -448,14 +451,15 @@ function kqOrder() { if (!Array.isArray(st.quizOrder) || !st.quizOrder.length) {
 const kqNextIdx = () => kqOrder().find(i => !(i in (st.quiz || {})));
 const quizGoed = () => Object.values(st.quiz || {}).filter(Boolean).length;
 const KQ_SEC = 15;
+const kqAllowed = () => !!st.team;
 function kqActive() { const a = st.quizAt; return a && !(a.i in (st.quiz || {})) ? a : null; }
 function kquizHtml() {
   st.quiz = st.quiz || {}; const ord = kqOrder(); const N = ord.length; const done = ord.filter(i => i in st.quiz).length; const goed = quizGoed(); const pq = P.quiz || 5;
   const head = `<div class="row"><b class="big" style="flex:1">🎄 Kerstquiz</b><span class="badge ok">${goed} goed · +${goed * pq}</span></div>`;
   const fb = ui.kqFb || '';
-  if (done >= N) return `<div class="panel kq">${head}${fb}<p>Alle ${N} vragen gedaan. Jullie hebben er ${goed} goed: <b>+${goed * pq} punten</b> als opwarmertje. Nu wachten op het startsein!</p></div>`;
+  if (done >= N) return `<div class="panel kq">${head}${fb}<p>Alle ${N} vragen gedaan. Jullie hebben er ${goed} goed: <b>+${goed * pq} punten</b> ${waiting() ? 'als opwarmertje. Nu wachten op het startsein!' : 'extra. Goed gedaan!'}</p></div>`;
   const act = kqActive();
-  if (!act) return `<div class="panel kq">${head}<p class="small mut">Wachten? Speel alvast mee. ${N} vragen, elk goed antwoord: <b>+${pq}</b>. Je hebt <b>${KQ_SEC} seconden</b> per vraag, dus geen tijd om op te zoeken! Fout of te laat kost niets. Bij het startsein stopt de quiz.</p>
+  if (!act) return `<div class="panel kq">${head}<p class="small mut">${waiting() ? 'Wachten? Speel alvast mee.' : st.done ? 'Klaar? Verdien nog extra punten met de kerstquiz.' : 'Extra punten verdienen? Doe de kerstquiz tussen de kamers door.'} ${N} vragen, elk goed antwoord: <b>+${pq}</b>. Je hebt <b>${KQ_SEC} seconden</b> per vraag, dus geen tijd om op te zoeken! Fout of te laat kost niets.</p>
     <div class="qbar"><i style="width:${done / N * 100}%"></i></div>${fb}
     <button class="btn gold" id="kqNext" type="button">${done ? `Volgende vraag (${done + 1} van ${N})` : 'Start de kerstquiz'}</button></div>`;
   const [q, opts] = KQ[act.i]; const left = Math.max(0, Math.ceil((act.at + KQ_SEC * 1000 - Date.now()) / 1000));
@@ -466,18 +470,18 @@ function kquizHtml() {
   <div class="opts">${opts.map((o, n) => `<button class="btn ghost" data-kq="${n}" type="button">${esc(o)}</button>`).join('')}</div></div>`;
 }
 function kqAnswer(n) {
-  const act = kqActive(); if (!act || !waiting()) return; const i = act.i;
+  const act = kqActive(); if (!act || !kqAllowed()) return; const i = act.i;
   const late = Date.now() > act.at + KQ_SEC * 1000 + 300; const ok = !late && n === KQ[i][2];
   st.quiz[i] = ok; st.quizAt = null; save();
   const goodAns = esc(KQ[i][1][KQ[i][2]]);
   ui.kqFb = ok ? `<div class="msg win">Goed! +${P.quiz || 5}</div>` : `<div class="msg bad">${late ? 'Tijd is om!' : 'Helaas.'} Het goede antwoord was: <b>${goodAns}</b>.</div>`;
   if (ok) toast(`Goed! +${P.quiz || 5}`, true);
-  kqPaint();
+  if (route() === 'gevonden') render(); else kqPaint();
 }
 function kqPaint() { const box = document.getElementById('kquiz'); if (box) { box.innerHTML = kquizHtml(); bindKquiz(); } }
 function bindKquiz() {
   document.querySelectorAll('[data-kq]').forEach(b => b.onclick = () => kqAnswer(+b.dataset.kq));
-  const nx = document.getElementById('kqNext'); if (nx) nx.onclick = () => { const i = kqNextIdx(); if (i === undefined || !waiting()) return; st.quizAt = { i, at: Date.now() }; ui.kqFb = ''; save(); kqPaint(); };
+  const nx = document.getElementById('kqNext'); if (nx) nx.onclick = () => { const i = kqNextIdx(); if (i === undefined || !kqAllowed()) return; st.quizAt = { i, at: Date.now() }; ui.kqFb = ''; save(); kqPaint(); };
 }
 function kqTick() {
   const act = kqActive(); const el = document.getElementById('kqsec'); if (!act || !el) return;
@@ -534,6 +538,7 @@ function viewHome() {
     ${doneRooms() === 11 && !st.done ? `<a class="btn gold" href="#kluis">${n === 11 ? 'Alle letters gevonden!' : 'Alle kamers gehad!'} Kraak de kluis</a>` : ''}
     ${st.done ? `<a class="btn gold" href="#gevonden">Jullie hebben de kerstman gevonden</a>` : ''}
   </div>
+  <div id="kquiz">${kquizHtml()}</div>
   <p class="mut small">Scan de QR-code bij de deur van een kamer, of kies hieronder de kamer waar jullie nu zijn.</p>
   <div class="list">${S.map(s => `
     <a class="card" href="#station-${s.nr}">
@@ -548,7 +553,7 @@ function viewHome() {
       <span class="badge${b.step ? ' ok' : ''}">${b.stopped || b.step === 3 ? 'Klaar' : b.step ? `${b.step}/3` : 'Bonus'}</span>
     </a>
   </div>`;
-  bindTakeover();
+  bindTakeover(); bindKquiz();
 }
 
 function bindTakeover() {
@@ -686,8 +691,10 @@ async function viewFound() {
   <img class="photo" src="img/finale.jpg" alt="De kerstman in het bergingshok">
   <div class="paper pop"><span class="se">${esc(st.done.word)}</span><p class="big">${esc(st.done.p)}</p></div>
   <div class="paper" style="align-items:center;text-align:center"><span>Eindscore team ${pad(st.team.nr)}</span><div class="codebox" style="font-size:44px">${sc}</div><span class="small">Tijd nodig ${fmt(used)} · controlecode <b class="se">${code}</b></span></div>
+  <div id="kquiz">${kquizHtml()}</div>
   ${scoreTable()}
   <p class="mut small">Laat dit scherm zien aan de spelleiders in de hal.</p>`;
+  bindKquiz();
 }
 
 /* ---------- Operatie Chocomel ---------- */
